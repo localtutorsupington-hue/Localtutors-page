@@ -16,7 +16,7 @@ const WHATSAPP_NUMBER = "";
     "WhatsApp us": "WhatsApp ons",
     "Built by pros with years of experience.": "Gebou deur vakmanne met jare se ondervinding.",
     "Not someone trying it for the first time.": "Nie iemand wat dit vir die eerste keer probeer nie.",
-    "Cupboards, kitchens, backyard rooms, patios and bathrooms in Upington, Kimberley and Bloemfontein. One of our experienced pros calls you within 48 hours.": "Kaste, kombuise, buitekamers, patio's en badkamers in Upington, Kimberley en Bloemfontein. Een van ons ervare vakmanne bel jou binne 48 uur.",
+    "Cupboards, kitchens, backyard rooms, patios and bathrooms in Upington. One of our experienced pros calls you within 48 hours.": "Kaste, kombuise, buitekamers, patio's en badkamers in Upington. Een van ons ervare vakmanne bel jou binne 48 uur.",
     "Free quote": "Gratis kwotasie",
     "Back": "Terug",
     "Get your free quote": "Kry jou gratis kwotasie",
@@ -116,11 +116,11 @@ const WHATSAPP_NUMBER = "";
     "Independent, experienced local pros. We check every one before they work with us: at least 3 years of experience, photos of real jobs and calls to past clients.": "Onafhanklike, ervare plaaslike vakmanne. Ons gaan elkeen na voordat hulle met ons werk: minstens 3 jaar ondervinding, foto's van regte werk en oproepe na vorige kliënte.",
     "What if I'm not happy with the pro?": "Wat as ek nie tevrede is met die vakman nie?",
     "Tell us on WhatsApp and we send another of our pros.": "Laat weet ons op WhatsApp en ons stuur nog een van ons vakmanne.",
-    "Which towns do you work in?": "In watter dorpe werk julle?",
-    "Upington, Kimberley and Bloemfontein for now.": "Vir nou Upington, Kimberley en Bloemfontein.",
+    "Which areas do you work in?": "In watter areas werk julle?",
+    "All of Upington for now, from Paballelo to Flora Park and Louisvale.": "Vir nou die hele Upington, van Paballelo tot Flora Park en Louisvale.",
     "Do I pay BouReg?": "Betaal ek vir BouReg?",
     "No. The quote is free for you.": "Nee. Die kwotasie is gratis vir jou.",
-    "Towns": "Dorpe",
+    "Where we work": "Waar ons werk",
     "For pros": "Vir vakmanne",
     "Are you a pro? Work with us": "Is jy 'n vakman? Werk saam met ons",
     "Our pros are independent businesses checked by BouReg.": "Ons vakmanne is onafhanklike besighede wat deur BouReg nagegaan is.",
@@ -153,7 +153,7 @@ const WHATSAPP_NUMBER = "";
     "Tick the box so we can send your job.": "Merk die blokkie sodat ons jou werk kan stuur.",
     "Hi BouReg, I'd like a free quote for a job at my home.": "Hallo BouReg, ek wil graag 'n gratis kwotasie hê vir werk by my huis."
   };
-  var TITLE_AF = document.documentElement.getAttribute("data-title-af") || "BouReg | Ervare vakmanne vir jou huis in Upington, Kimberley en Bloemfontein";
+  var TITLE_AF = document.documentElement.getAttribute("data-title-af") || "BouReg | Ervare vakmanne vir jou huis in Upington";
   var TITLE_EN = document.title;
   var lang = "en";
 
@@ -411,16 +411,14 @@ const WHATSAPP_NUMBER = "";
 
   /* ---------- Suburb picker ---------- */
 
-  // Suburbs from postcode and property listings (Upington) and Wikipedia / property portals (Kimberley, Bloemfontein).
+  // Upington suburbs from postcode and property listings. BouReg works in Upington only for now.
   // A town page (body data-town="...") only shows its own town.
   var SUBURBS = {
-    Upington: ["Bellvue", "Blikkies", "Blydeville", "Die Rand", "Flora Park", "Hillside", "Keidebees", "Lemoendraai", "Louisvale", "Louisvaleweg", "Morning Glory", "Oosterville", "Paballelo", "Progress", "Rainbow", "Riverside", "Rosedale", "Straussburg", "Upington Central"],
-    Kimberley: ["Albertynshof", "Ashburnham", "Beaconsfield", "Belgravia", "Camelot", "Carters Glen", "Cassandra", "Colville", "De Beers", "Diamant Park", "El Toro Park", "Ernestville", "Floors", "Galeshewe", "Gemdene", "Greenside", "Hadison Park", "Herlear", "Heuwelsig", "Hillcrest", "Homestead", "Homevale", "Kimberley Central", "Kimberley North", "Klisserville", "Labram", "Lerato Park", "Memorial Golf Estate", "Minerva Gardens", "Moghul Park", "Monument Heights", "New Park", "Northview", "Rhodesdene", "Riviera", "Roodepan", "Royldene", "Roylglen", "Verwoerdpark"],
-    Bloemfontein: ["Arboretum", "Ashbury", "Bayswater", "Baysvalley", "Bloemfontein Central", "Bloemside", "Brandwag", "Dan Pienaar", "Ehrlich Park", "Fauna", "Fichardt Park", "Fleurdal", "Gardenia Park", "Generaal De Wet", "Grasslands", "Heidedal", "Heuwelsig", "Hospitaalpark", "Langenhoven Park", "Lourierpark", "Navalsig", "Noordhoek", "Pellissier", "Rodenbeck", "Uitsig", "Universitas", "Westdene", "Wilgehof", "Willows"]
+    Upington: ["Bellvue", "Blikkies", "Blydeville", "Die Rand", "Flora Park", "Hillside", "Keidebees", "Lemoendraai", "Louisvale", "Louisvaleweg", "Morning Glory", "Oosterville", "Paballelo", "Progress", "Rainbow", "Riverside", "Rosedale", "Straussburg", "Upington Central"]
   };
-  var ALSO = { "Bellvue": "bellevue", "Upington Central": "sentraal middedorp cbd", "Kimberley Central": "sentraal cbd", "Bloemfontein Central": "sentraal cbd bloem", "Langenhoven Park": "langenhovenpark", "Hospitaalpark": "hospital park", "Lourierpark": "lourier park", "Straussburg": "strausburg", "Louisvaleweg": "louisvale road" };
+  var ALSO = { "Bellvue": "bellevue", "Upington Central": "sentraal middedorp cbd", "Straussburg": "strausburg", "Louisvaleweg": "louisvale road" };
   var TOWN = document.body.getAttribute("data-town") || "";
-  var TOWNS = TOWN ? [TOWN] : ["Upington", "Kimberley", "Bloemfontein"];
+  var TOWNS = TOWN ? [TOWN] : ["Upington"];
   var PLACES = [];
   TOWNS.forEach(function (town) {
     SUBURBS[town].forEach(function (suburb) { PLACES.push({ suburb: suburb, town: town, also: ALSO[suburb] || "" }); });
