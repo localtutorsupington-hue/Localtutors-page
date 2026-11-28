@@ -639,6 +639,9 @@ button { font: inherit; color: inherit; }
   .hero h1 { font-size: 60px; line-height: 64px; }
 }
 
+/* Afrikaans first pages: hidden only until the swap, see the head script */
+.lang-wait body { opacity: 0; }
+
 /* ---------- Town pages (Layout 3: attention line, headline, sub, picture, form, three bullets) ---------- */
 .hero--town { padding: 24px 0 48px; }
 .town { max-width: 600px; margin: 0 auto; display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "flow" "bullets"; }

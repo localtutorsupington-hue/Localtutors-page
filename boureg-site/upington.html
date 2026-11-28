@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-title-af="BouReg Upington | Gratis kwotasie van ervare vakmanne">
+<html lang="en" data-default-lang="af" data-title-af="BouReg Upington | Gratis kwotasie van ervare vakmanne">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,7 +16,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add("js");</script>
+<script>
+  document.documentElement.classList.add("js");
+  // This page opens in Afrikaans. Hide the English text for the moment it takes to swap it (never longer than 1.5s).
+  (function () {
+    var d = document.documentElement, saved = null;
+    try { saved = localStorage.getItem("boureg-lang"); } catch (err) {}
+    if (!/[?&]lang=en\b/.test(location.search) && saved !== "en") {
+      d.classList.add("lang-wait");
+      setTimeout(function () { d.classList.remove("lang-wait"); }, 1500);
+    }
+  })();
+</script>
 <link rel="stylesheet" href="assets/boureg.css">
 </head>
 <body data-town="Upington">

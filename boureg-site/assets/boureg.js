@@ -202,6 +202,9 @@ const WHATSAPP_NUMBER = "";
     var fromUrl = (location.search.match(/[?&]lang=(af|en)\b/) || [])[1];
     if (fromUrl) return fromUrl;
     try { var saved = localStorage.getItem("boureg-lang"); if (saved === "af" || saved === "en") return saved; } catch (err) {}
+    // A page can set its own starting language, e.g. the Upington page opens in Afrikaans
+    var pageDefault = document.documentElement.getAttribute("data-default-lang");
+    if (pageDefault === "af" || pageDefault === "en") return pageDefault;
     return /^af\b/i.test(navigator.language || "") ? "af" : "en";
   }
 
@@ -605,6 +608,7 @@ const WHATSAPP_NUMBER = "";
   });
 
   setLanguage(pickStartLanguage(), false);
+  document.documentElement.classList.remove("lang-wait");
 
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
