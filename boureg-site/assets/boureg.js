@@ -127,12 +127,6 @@ const WHATSAPP_NUMBER = "";
     "Get my free quote": "Kry my gratis kwotasie",
     // Town pages
     "Upington homeowners: read this before you pay any builder a deposit.": "Huiseienaars in Upington: lees dit voordat jy enige bouer 'n deposito betaal.",
-    "Kimberley homeowners: read this before you pay any builder a deposit.": "Huiseienaars in Kimberley: lees dit voordat jy enige bouer 'n deposito betaal.",
-    "Bloemfontein homeowners: read this before you pay any builder a deposit.": "Huiseienaars in Bloemfontein: lees dit voordat jy enige bouer 'n deposito betaal.",
-    "Cupboards, kitchens, backyard rooms, patios and bathrooms anywhere in Upington. One of our experienced pros calls you within 48 hours.": "Kaste, kombuise, buitekamers, patio's en badkamers enige plek in Upington. Een van ons ervare vakmanne bel jou binne 48 uur.",
-    "Cupboards, kitchens, backyard rooms, patios and bathrooms anywhere in Kimberley. One of our experienced pros calls you within 48 hours.": "Kaste, kombuise, buitekamers, patio's en badkamers enige plek in Kimberley. Een van ons ervare vakmanne bel jou binne 48 uur.",
-    "Cupboards, kitchens, backyard rooms, patios and bathrooms anywhere in Bloemfontein. One of our experienced pros calls you within 48 hours.": "Kaste, kombuise, buitekamers, patio's en badkamers enige plek in Bloemfontein. Een van ons ervare vakmanne bel jou binne 48 uur.",
-    "At least 3 years doing this exact work. Not a first try.": "Minstens 3 jaar in presies hierdie werk. Nie 'n eerste probeerslag nie.",
     "We look at photos of their real jobs and phone 2 past clients.": "Ons kyk na foto's van hul regte werk en bel 2 vorige kliënte.",
     "Written quote first. Fair deposit, never the full amount upfront.": "Eers 'n skriftelike kwotasie. Billike deposito, nooit die volle bedrag vooraf nie.",
     "Upington homes, built by pros with years of experience.": "Huise in Upington, gebou deur vakmanne met jare se ondervinding.",
