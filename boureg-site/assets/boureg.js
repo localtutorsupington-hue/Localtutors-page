@@ -141,9 +141,10 @@ const WHATSAPP_NUMBER = "";
     "Local Upington pros with at least 3 years doing this exact work.": "Plaaslike vakmanne in Upington met minstens 3 jaar in presies hierdie werk.",
     "Serving homes across Upington. Our pros are independent businesses checked by BouReg.": "Ons werk in heel Upington. Ons vakmanne is onafhanklike besighede wat deur BouReg nagegaan is.",
     "Built by experienced builders and contractors.": "Gebou deur ervare bouers en kontrakteurs.",
-    "From built-in cupboards and kitchens to backyard rooms, patios and bathrooms. We help you get the right people for the job in Upington.": "Van ingeboude kaste en kombuise tot buitekamers, patio's en badkamers. Ons help jou om die regte mense vir die werk te kry in Upington.",
-    "Fill in your details and we will contact you within 24 hours to talk it through.": "Vul jou details in en ons kontak jou binne 24 uur om verder te gesels.",
-    "WhatsApp is opening with your job details. Press send in the chat and BouReg has your job. We contact you within 24 hours to talk it through.": "WhatsApp maak oop met die besonderhede van jou werk. Druk stuur in die gesprek en BouReg het jou werk. Ons kontak jou binne 24 uur om verder te gesels.",
+    "From built-in cupboards and kitchens to backyard rooms, patios and bathrooms.": "Van ingeboude kaste en kombuise tot buitekamers, patio's en badkamers.",
+    "We help you get the right people for the job in Upington.": "Ons help jou om die regte mense vir die werk te kry in Upington.",
+    "Fill in your details and we will contact you within 24 hours to talk it through.": "Vul jou details in en ons kontak jou in 24\u00a0uur om verder te gesels.",
+    "WhatsApp is opening with your job details. Press send in the chat and BouReg has your job. We contact you within 24 hours to talk it through.": "WhatsApp maak oop met die besonderhede van jou werk. Druk stuur in die gesprek en BouReg het jou werk. Ons kontak jou in 24\u00a0uur om verder te gesels.",
     "We call you on this number.": "Ons bel jou op hierdie nommer.",
     "QUOTE": "KWOTASIE",
     "FREE": "GRATIS",
@@ -198,10 +199,12 @@ const WHATSAPP_NUMBER = "";
     });
   }
 
+  var LANG_KEY = "boureg-lang:" + location.pathname;
+
   function pickStartLanguage() {
     var fromUrl = (location.search.match(/[?&]lang=(af|en)\b/) || [])[1];
     if (fromUrl) return fromUrl;
-    try { var saved = localStorage.getItem("boureg-lang"); if (saved === "af" || saved === "en") return saved; } catch (err) {}
+    try { var saved = localStorage.getItem(LANG_KEY); if (saved === "af" || saved === "en") return saved; } catch (err) {}
     // A page can set its own starting language, e.g. the Upington page opens in Afrikaans
     var pageDefault = document.documentElement.getAttribute("data-default-lang");
     if (pageDefault === "af" || pageDefault === "en") return pageDefault;
@@ -601,7 +604,7 @@ const WHATSAPP_NUMBER = "";
     checks.forEach(function (check) {
       if (check.input.getAttribute("aria-invalid") === "true") showError(check, true);
     });
-    if (save) { try { localStorage.setItem("boureg-lang", lang); } catch (err) {} }
+    if (save) { try { localStorage.setItem(LANG_KEY, lang); } catch (err) {} }
   }
   document.querySelectorAll(".lang__btn").forEach(function (b) {
     b.addEventListener("click", function () { setLanguage(b.getAttribute("data-lang"), true); });
