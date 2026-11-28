@@ -658,11 +658,11 @@ text-wrap: balance;
 }
 .town__attn svg { width: 18px; height: 18px; flex: none; margin-top: 1px; color: var(--sun); }
 .town__art svg { width: 112px; height: 112px; }
-.hero--town .step[data-step="0"] > .step__q,
-.hero--town .step[data-step="0"] > .step__hint {
+.hero--town .step[data-step="0"] > .step__q {
 position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
 .hero.hero--town.is-quiz .hero__intro { display: none; }
+.hero--town .step[data-step="0"] > .step__hint { margin: 0 0 8px; color: var(--ink); font-weight: 600; }
 .town__bullets { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 12px; max-width: 520px; }
 .town__bullets li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; }
 .footer--town { padding-bottom: 32px; }
