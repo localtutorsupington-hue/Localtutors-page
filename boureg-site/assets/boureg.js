@@ -35,9 +35,9 @@ const WHATSAPP_NUMBER = "";
     "Something else": "Iets anders",
     "Next": "Volgende",
     "Rough budget?": "Rowwe begroting?",
-    "Which suburb do you stay in?": "In watter voorstad bly jy?",
+    "Which suburb do you stay in?": "In watter woonbuurt bly jy?",
     "Search, or pick it from the list.": "Soek, of kies dit uit die lys.",
-    "Search your suburb": "Soek jou voorstad",
+    "Search your suburb": "Soek jou woonbuurt",
     "Slide to roughly what you want to spend. A rough idea helps our pro plan the visit.": "Skuif na omtrent wat jy wil spandeer. 'n Rowwe idee help ons vakman om die besoek te beplan.",
     "About": "Omtrent",
     "about": "omtrent",
@@ -131,7 +131,7 @@ const WHATSAPP_NUMBER = "";
     "Written quote first. Fair deposit, never the full amount upfront.": "Eers 'n skriftelike kwotasie. Billike deposito, nooit die volle bedrag vooraf nie.",
     "Upington homes, built by pros with years of experience.": "Huise in Upington, gebou deur vakmanne met jare se ondervinding.",
     "Cupboards, kitchens, backyard rooms, patios and bathrooms, from Paballelo to Flora Park and Louisvale. One of our experienced Upington pros calls you within 48 hours.": "Kaste, kombuise, buitekamers, patio's en badkamers, van Paballelo tot Flora Park en Louisvale. Een van ons ervare vakmanne in Upington bel jou binne 48 uur.",
-    "Which Upington suburb do you stay in?": "In watter voorstad in Upington bly jy?",
+    "Which Upington suburb do you stay in?": "In watter woonbuurt in Upington bly jy?",
     "Local Upington pros with at least 3 years doing this exact work.": "Plaaslike vakmanne in Upington met minstens 3 jaar in presies hierdie werk.",
     "Serving homes across Upington. Our pros are independent businesses checked by BouReg.": "Ons werk in heel Upington. Ons vakmanne is onafhanklike besighede wat deur BouReg nagegaan is.",
     "Built by experienced builders and contractors.": "Gebou deur ervare bouers en kontrakteurs.",
@@ -441,14 +441,14 @@ const WHATSAPP_NUMBER = "";
     function row(p, own) {
       var on = samePlace(p, state.place);
       var name = own ? '<span class="pick__own">' + esc(t("Use") + " “" + p.suburb + "”") + "</span>" : "<span>" + esc(p.suburb) + "</span>";
-      var town = TOWN && !own ? "" : '<span class="pick__town">' + esc(p.town) + "</span>";
+      var town = TOWNS.length === 1 ? "" : '<span class="pick__town">' + esc(p.town) + "</span>";
       return '<button type="button" class="pick" aria-pressed="' + on + '" data-suburb="' + esc(p.suburb) + '" data-town="' + esc(p.town) + '">' +
         name + '<span style="display:flex;align-items:center;gap:8px">' + town + TICK + "</span></button>";
     }
     var html = "";
     TOWNS.forEach(function (town) {
       var mine = hits.filter(function (p) { return p.town === town; });
-      if (mine.length) html += '<p class="picker__group">' + esc(town) + "</p>" + mine.map(function (p) { return row(p); }).join("");
+      if (mine.length) html += (TOWNS.length === 1 ? "" : '<p class="picker__group">' + esc(town) + "</p>") + mine.map(function (p) { return row(p); }).join("");
     });
     // Not on the list: let them use what they typed
     var typed = placeSearch.value.trim().replace(/\s+/g, " ");
@@ -508,7 +508,7 @@ const WHATSAPP_NUMBER = "";
   function buildMessage() {
     var details = detailsInput.value.trim().replace(/\s+/g, " ");
     var L = lang === "af"
-      ? { hi: "Hallo BouReg, ek is ", num: "Nommer", sub: "Voorstad", want: "Ek wil hê", town: "Dorp", budget: "Begroting", timing: "Wanneer", more: "Meer", notSure: "Nog nie seker nie", nothing: "Niks ekstra nie" }
+      ? { hi: "Hallo BouReg, ek is ", num: "Nommer", sub: "Woonbuurt", want: "Ek wil hê", town: "Dorp", budget: "Begroting", timing: "Wanneer", more: "Meer", notSure: "Nog nie seker nie", nothing: "Niks ekstra nie" }
       : { hi: "Hi BouReg, I'm ", num: "Number", sub: "Suburb", want: "I want", town: "Town", budget: "Budget", timing: "Timing", more: "More", notSure: "Not sure yet", nothing: "Nothing extra" };
     return L.hi + nameInput.value.trim().replace(/\s+/g, " ") +
       ". " + L.num + ": " + (cleanPhone(phoneInput.value) || phoneInput.value.trim()) +
