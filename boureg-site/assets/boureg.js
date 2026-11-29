@@ -45,6 +45,11 @@ const WHATSAPP_NUMBER = "";
     "to": "tot",
     "More than": "Meer as",
     "Not sure yet": "Nog nie seker nie",
+    "Typical prices for built-in cupboards": "Gewone pryse vir ingeboude kaste",
+    "Typical prices for kitchens": "Gewone pryse vir kombuise",
+    "Typical prices for backyard rooms and flatlets": "Gewone pryse vir buitekamers en woonstelletjies",
+    "Typical prices for patios and lapas": "Gewone pryse vir patio's en lapas",
+    "Typical prices for bathrooms": "Gewone pryse vir badkamers",
     "Use": "Gebruik",
     "Not on the list?": "Nie op die lys nie?",
     "When do you want it done?": "Wanneer wil jy dit klaar hê?",
@@ -482,23 +487,40 @@ const WHATSAPP_NUMBER = "";
 
   /* ---------- Rough estimate: type an amount or pick a range ---------- */
 
-  var RANGES = [[1000, 5000], [5000, 10000], [10000, 15000], [15000, 20000], [20000, 30000], [30000, 50000], [50000, 75000], [75000, 100000], [100000, 150000], [150000, 250000], [250000, 0]];
+  // Ranges per job, from South African price guides (2025/2026), set toward the lower middle for Upington.
+  // [from, to]; to = 0 means "more than".
+  var RANGES_BY_JOB = {
+    "Cupboards and built-ins": [[5000, 10000], [10000, 20000], [20000, 35000], [35000, 60000], [60000, 0]],
+    "Kitchen": [[20000, 50000], [50000, 90000], [90000, 150000], [150000, 250000], [250000, 0]],
+    "Backyard room or flatlet": [[80000, 150000], [150000, 250000], [250000, 400000], [400000, 600000], [600000, 0]],
+    "Patio or lapa": [[10000, 20000], [20000, 40000], [40000, 70000], [70000, 120000], [120000, 0]],
+    "Bathroom": [[10000, 25000], [25000, 45000], [45000, 70000], [70000, 120000], [120000, 0]]
+  };
+  var RANGES_ANY = [[1000, 5000], [5000, 10000], [10000, 15000], [15000, 20000], [20000, 30000], [30000, 50000], [50000, 75000], [75000, 100000], [100000, 150000], [150000, 250000], [250000, 0]];
+  var RANGE_TITLE = {
+    "Cupboards and built-ins": "Typical prices for built-in cupboards",
+    "Kitchen": "Typical prices for kitchens",
+    "Backyard room or flatlet": "Typical prices for backyard rooms and flatlets",
+    "Patio or lapa": "Typical prices for patios and lapas",
+    "Bathroom": "Typical prices for bathrooms"
+  };
+  function currentRanges() { return RANGES_BY_JOB[state.job] || RANGES_ANY; }
+
   var budgetInput = document.getElementById("budget-input");
   var budgetList = document.getElementById("budget-list");
   var budgetBox = budgetInput.closest(".estimate");
-  state.budget = null; // { type: "amount", value } | { type: "range", i } | { type: "unsure" }
+  state.budget = null; // { type: "amount", value } | { type: "range", from, to } | { type: "unsure" }
 
   // R25 000 with a space between thousands; non-breaking on screen so it never splits
   function rands(n, plain) { return "R" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, plain ? " " : " "); }
-  function rangeText(i, plain) {
-    var r = RANGES[i];
-    return r[1] ? rands(r[0], plain) + " " + t("to") + " " + rands(r[1], plain) : t("More than") + " " + rands(r[0], plain);
+  function rangeText(from, to, plain) {
+    return to ? rands(from, plain) + " " + t("to") + " " + rands(to, plain) : t("More than") + " " + rands(from, plain);
   }
   function budgetLabel(plain) {
     var b = state.budget;
     if (!b) return "";
     if (b.type === "amount") return (plain ? t("about") + " " : "") + rands(b.value, plain);
-    if (b.type === "range") return rangeText(b.i, plain);
+    if (b.type === "range") return rangeText(b.from, b.to, plain);
     return t("Not sure yet");
   }
   function typedAmount() {
@@ -513,10 +535,11 @@ const WHATSAPP_NUMBER = "";
     if (n && (!b || b.type === "amount")) {
       html += '<button type="button" class="pick" data-kind="amount" data-value="' + n + '" aria-pressed="false"><span class="pick__own">' + esc(t("Use") + " " + rands(n)) + "</span>" + TICK + "</button>";
     }
-    RANGES.forEach(function (r, i) {
-      var on = b && b.type === "range" && b.i === i;
+    if (RANGE_TITLE[state.job]) html += '<p class="picker__group">' + esc(t(RANGE_TITLE[state.job])) + "</p>";
+    currentRanges().forEach(function (r) {
+      var on = b && b.type === "range" && b.from === r[0] && b.to === r[1];
       var fits = n && n >= r[0] && (!r[1] || n <= r[1]);
-      html += '<button type="button" class="pick' + (fits ? " is-near" : "") + '" data-kind="range" data-i="' + i + '" aria-pressed="' + !!on + '"><span>' + esc(rangeText(i)) + "</span>" + TICK + "</button>";
+      html += '<button type="button" class="pick' + (fits ? " is-near" : "") + '" data-kind="range" data-from="' + r[0] + '" data-to="' + r[1] + '" aria-pressed="' + !!on + '"><span>' + esc(rangeText(r[0], r[1])) + "</span>" + TICK + "</button>";
     });
     html += '<button type="button" class="pick" data-kind="unsure" aria-pressed="' + !!(b && b.type === "unsure") + '"><span>' + esc(t("Not sure yet")) + "</span>" + TICK + "</button>";
     budgetList.innerHTML = html;
@@ -531,7 +554,7 @@ const WHATSAPP_NUMBER = "";
   function openBudgetList(open) {
     budgetList.hidden = !open;
     budgetInput.setAttribute("aria-expanded", open ? "true" : "false");
-    if (open) renderBudget();
+    if (open) { renderBudget(); budgetList.scrollTop = 0; }
   }
 
   budgetInput.addEventListener("focus", function () {
@@ -541,7 +564,7 @@ const WHATSAPP_NUMBER = "";
     // Phones: lift the box up so the options sit above the keyboard
     if (window.innerWidth < 900) setTimeout(function () { budgetInput.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }); }, 250);
   });
-  budgetInput.addEventListener("click", function () { openBudgetList(true); });
+  budgetInput.addEventListener("click", function () { if (budgetList.hidden) openBudgetList(true); });
   budgetInput.addEventListener("input", function () {
     var n = typedAmount();
     state.budget = n ? { type: "amount", value: n } : null;
@@ -565,7 +588,7 @@ const WHATSAPP_NUMBER = "";
     if (!btn) return;
     var kind = btn.getAttribute("data-kind");
     if (kind === "amount") state.budget = { type: "amount", value: Number(btn.getAttribute("data-value")) };
-    else if (kind === "range") state.budget = { type: "range", i: Number(btn.getAttribute("data-i")) };
+    else if (kind === "range") state.budget = { type: "range", from: Number(btn.getAttribute("data-from")), to: Number(btn.getAttribute("data-to")) };
     else state.budget = { type: "unsure" };
     budgetList.querySelectorAll(".pick").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
     budgetInput.blur();
@@ -581,7 +604,6 @@ const WHATSAPP_NUMBER = "";
   document.addEventListener("click", function (e) {
     if (!budgetBox.contains(e.target)) openBudgetList(false);
   });
-
 
   // The message goes out in the language the person is reading
   function buildMessage() {
