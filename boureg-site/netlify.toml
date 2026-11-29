@@ -1,0 +1,10 @@
+# Netlify settings for the BouReg site (deployed from this folder on its own).
+# Plain HTML, CSS and JS: no build step, publish the folder as it is.
+[build]
+  publish = "."
+  command = ""
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
