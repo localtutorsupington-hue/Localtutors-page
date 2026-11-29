@@ -38,10 +38,13 @@ const WHATSAPP_NUMBER = "";
     "Which suburb do you stay in?": "In watter woonbuurt bly jy?",
     "Search, or pick it from the list.": "Soek, of kies dit uit die lys.",
     "Search your suburb": "Soek jou woonbuurt",
-    "Slide to roughly what you want to spend. A rough idea helps our pro plan the visit.": "Skuif na omtrent wat jy wil spandeer. 'n Rowwe idee help ons vakman om die besoek te beplan.",
-    "About": "Omtrent",
     "about": "omtrent",
-    "or more": "of meer",
+    "What is your rough estimate?": "Wat is jou rowwe skatting?",
+    "Type an amount, or tap the box to choose a range.": "Tik 'n bedrag in, of tik op die blokkie om 'n reeks te kies.",
+    "E.g. R25 000": "Bv. R25 000",
+    "to": "tot",
+    "More than": "Meer as",
+    "Not sure yet": "Nog nie seker nie",
     "Use": "Gebruik",
     "Not on the list?": "Nie op die lys nie?",
     "When do you want it done?": "Wanneer wil jy dit klaar hê?",
@@ -397,7 +400,7 @@ const WHATSAPP_NUMBER = "";
     pickedEl.hidden = !state.job;
     pickedJob.textContent = t(state.job);
 
-    var ready = consentInput.checked && state.job && state.place && !detailsValid(false);
+    var ready = consentInput.checked && state.job && state.place && state.budget && !detailsValid(false);
     sendBtn.disabled = !ready;
     if (ready) {
       statusEl.textContent = t("All set. Tap the button to open WhatsApp.");
@@ -477,32 +480,108 @@ const WHATSAPP_NUMBER = "";
     advanceTimer = setTimeout(function () { if (current === 2) go(3); }, reduceMotion ? 150 : 320);
   });
 
-  /* ---------- Budget slider ---------- */
+  /* ---------- Rough estimate: type an amount or pick a range ---------- */
 
-  var BUDGETS = [5000, 10000, 15000, 20000, 25000, 30000, 40000, 50000, 60000, 75000, 100000, 150000, 200000, 250000];
-  var budgetInput = document.getElementById("budget");
-  var budgetValue = document.getElementById("budget-value");
-  var budgetFill = document.getElementById("budget-fill");
-  state.budget = Number(budgetInput.value);
+  var RANGES = [[1000, 5000], [5000, 10000], [10000, 15000], [15000, 20000], [20000, 30000], [30000, 50000], [50000, 75000], [75000, 100000], [100000, 150000], [150000, 250000], [250000, 0]];
+  var budgetInput = document.getElementById("budget-input");
+  var budgetList = document.getElementById("budget-list");
+  var budgetBox = budgetInput.closest(".estimate");
+  state.budget = null; // { type: "amount", value } | { type: "range", i } | { type: "unsure" }
 
-  function rands(n, space) { return "R" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, space); }
-  function budgetText(i, forMessage) {
-    var last = i === BUDGETS.length - 1;
-    var amount = rands(BUDGETS[i], forMessage ? " " : " ");
-    if (forMessage) return last ? amount + " " + t("or more") : t("about") + " " + amount;
-    return last ? amount + "+" : amount;
+  // R25 000 with a space between thousands; non-breaking on screen so it never splits
+  function rands(n, plain) { return "R" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, plain ? " " : " "); }
+  function rangeText(i, plain) {
+    var r = RANGES[i];
+    return r[1] ? rands(r[0], plain) + " " + t("to") + " " + rands(r[1], plain) : t("More than") + " " + rands(r[0], plain);
   }
-  function paintBudget() {
-    var i = state.budget;
-    budgetValue.textContent = budgetText(i, false);
-    budgetFill.style.transform = "scaleX(" + i / (BUDGETS.length - 1) + ")";
-    budgetInput.setAttribute("aria-valuetext", budgetText(i, true));
+  function budgetLabel(plain) {
+    var b = state.budget;
+    if (!b) return "";
+    if (b.type === "amount") return (plain ? t("about") + " " : "") + rands(b.value, plain);
+    if (b.type === "range") return rangeText(b.i, plain);
+    return t("Not sure yet");
   }
-  budgetInput.addEventListener("input", function () {
-    state.budget = Number(budgetInput.value);
-    paintBudget();
+  function typedAmount() {
+    var n = parseInt(budgetInput.value.replace(/\D/g, ""), 10);
+    return n > 0 ? n : 0;
+  }
+
+  function renderBudget() {
+    var n = typedAmount();
+    var b = state.budget;
+    var html = "";
+    if (n && (!b || b.type === "amount")) {
+      html += '<button type="button" class="pick" data-kind="amount" data-value="' + n + '" aria-pressed="false"><span class="pick__own">' + esc(t("Use") + " " + rands(n)) + "</span>" + TICK + "</button>";
+    }
+    RANGES.forEach(function (r, i) {
+      var on = b && b.type === "range" && b.i === i;
+      var fits = n && n >= r[0] && (!r[1] || n <= r[1]);
+      html += '<button type="button" class="pick' + (fits ? " is-near" : "") + '" data-kind="range" data-i="' + i + '" aria-pressed="' + !!on + '"><span>' + esc(rangeText(i)) + "</span>" + TICK + "</button>";
+    });
+    html += '<button type="button" class="pick" data-kind="unsure" aria-pressed="' + !!(b && b.type === "unsure") + '"><span>' + esc(t("Not sure yet")) + "</span>" + TICK + "</button>";
+    budgetList.innerHTML = html;
+  }
+
+  function showBudgetText() {
+    // Put the chosen option back in the box, in the language on screen
+    if (document.activeElement === budgetInput && state.budget && state.budget.type === "amount") return;
+    budgetInput.value = budgetLabel(false).replace(/ /g, " ");
+  }
+
+  function openBudgetList(open) {
+    budgetList.hidden = !open;
+    budgetInput.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) renderBudget();
+  }
+
+  budgetInput.addEventListener("focus", function () {
+    // A range or "not sure" in the box gets replaced as soon as they type
+    if (state.budget && state.budget.type !== "amount") budgetInput.select();
+    openBudgetList(true);
+    // Phones: lift the box up so the options sit above the keyboard
+    if (window.innerWidth < 900) setTimeout(function () { budgetInput.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }); }, 250);
   });
-  budgetInput.max = String(BUDGETS.length - 1);
+  budgetInput.addEventListener("click", function () { openBudgetList(true); });
+  budgetInput.addEventListener("input", function () {
+    var n = typedAmount();
+    state.budget = n ? { type: "amount", value: n } : null;
+    openBudgetList(true);
+    // Keep the range that fits the typed amount in view inside the list
+    var near = budgetList.querySelector(".is-near");
+    if (near) budgetList.scrollTop = Math.max(0, near.offsetTop - budgetList.clientHeight / 2);
+    update();
+  });
+  budgetInput.addEventListener("blur", function () {
+    if (state.budget && state.budget.type === "amount") budgetInput.value = rands(state.budget.value, true);
+  });
+  budgetInput.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { openBudgetList(false); return; }
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    if (state.budget) { openBudgetList(false); budgetInput.blur(); go(4); }
+  });
+  budgetList.addEventListener("click", function (e) {
+    var btn = e.target.closest(".pick");
+    if (!btn) return;
+    var kind = btn.getAttribute("data-kind");
+    if (kind === "amount") state.budget = { type: "amount", value: Number(btn.getAttribute("data-value")) };
+    else if (kind === "range") state.budget = { type: "range", i: Number(btn.getAttribute("data-i")) };
+    else state.budget = { type: "unsure" };
+    budgetList.querySelectorAll(".pick").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+    budgetInput.blur();
+    showBudgetText();
+    update();
+    clearTimeout(advanceTimer);
+    advanceTimer = setTimeout(function () {
+      openBudgetList(false);
+      if (current === 3) go(4);
+    }, reduceMotion ? 150 : 320);
+  });
+  // Tapping anywhere else closes the options
+  document.addEventListener("click", function (e) {
+    if (!budgetBox.contains(e.target)) openBudgetList(false);
+  });
+
 
   // The message goes out in the language the person is reading
   function buildMessage() {
@@ -514,7 +593,7 @@ const WHATSAPP_NUMBER = "";
       ". " + L.num + ": " + (cleanPhone(phoneInput.value) || phoneInput.value.trim()) +
       ". " + L.want + ": " + t(state.job) +
       ". " + L.sub + ": " + (state.place ? placeLabel(state.place) : "") +
-      ". " + L.budget + ": " + budgetText(state.budget, true) +
+      ". " + L.budget + ": " + (budgetLabel(true) || L.notSure) +
       ". " + L.timing + ": " + (state.timing ? t(state.timing) : L.notSure) +
       ". " + L.more + ": " + (details || L.nothing);
   }
@@ -590,7 +669,8 @@ const WHATSAPP_NUMBER = "";
     paintLanguage();
     setHeaderLink();
     renderPlaces();
-    paintBudget();
+    renderBudget();
+    showBudgetText();
     updateChrome();
     update();
     checks.forEach(function (check) {

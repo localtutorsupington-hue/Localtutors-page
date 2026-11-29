@@ -150,19 +150,14 @@
             </div>
           </div>
           <div class="step" data-step="3" hidden>
-            <h2 class="step__q" id="q-budget" tabindex="-1">Rough budget?</h2>
-            <p class="step__hint">Slide to roughly what you want to spend. A rough idea helps our pro plan the visit.</p>
-            <div class="budget">
-              <p class="budget__about" aria-hidden="true">About</p>
-              <p class="budget__value" id="budget-value" aria-hidden="true">R30 000</p>
-              <div class="slider">
-                <div class="slider__track" aria-hidden="true"><span class="slider__fill" id="budget-fill"></span></div>
-                <input class="slider__input" id="budget" type="range" min="0" max="13" step="1" value="5" aria-labelledby="q-budget">
-              </div>
-              <div class="budget__ends" aria-hidden="true"><span>R5k</span><span>R250k+</span></div>
+            <h2 class="step__q" id="q-budget" tabindex="-1">What is your rough estimate?</h2>
+            <p class="step__hint" id="budget-hint">Type an amount, or tap the box to choose a range.</p>
+            <div class="estimate">
+              <input class="input estimate__input" id="budget-input" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="next" maxlength="24" placeholder="E.g. R25 000" aria-labelledby="q-budget" aria-describedby="budget-hint" aria-controls="budget-list" aria-expanded="false">
+              <div class="picker__list estimate__list" id="budget-list" role="group" aria-labelledby="q-budget" hidden></div>
             </div>
             <div class="step__foot">
-              <button type="button" class="btn btn--primary" data-next="4">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              <button type="button" class="btn btn--primary js-step-next" data-field="budget" data-next="4" hidden>Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             </div>
           </div>
           <div class="step" data-step="4" hidden>

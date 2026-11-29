@@ -339,42 +339,12 @@ button { font: inherit; color: inherit; }
 .pick[aria-pressed="true"] .pick__tick { opacity: 1; }
 .pick__own { color: var(--rust-deep); font-weight: 600; }
 
-/* Budget slider */
-.budget { margin-top: 24px; padding: 24px 16px 16px; background: #FFFFFF; border: 1px solid var(--line); border-radius: var(--r-sm); text-align: center; }
-.budget__about { font-size: 14px; line-height: 20px; color: var(--muted); }
-.budget__value { font-family: var(--font-head); font-stretch: 112.5%; font-weight: 800; font-size: 36px; line-height: 40px; color: var(--ink); font-variant-numeric: tabular-nums; }
-.slider { position: relative; height: 44px; margin-top: 16px; }
-.slider__track { position: absolute; left: 14px; right: 14px; top: 18px; height: 8px; border-radius: var(--r-pill); background: var(--line); overflow: hidden; }
-.slider__fill { display: block; height: 100%; background: var(--rust); transform-origin: left center; transform: scaleX(0.3846); }
-.slider__input {
-  position: relative; z-index: 1;
-  width: 100%; height: 44px; margin: 0;
-  background: transparent;
-  -webkit-appearance: none; appearance: none;
-  cursor: pointer;
-  touch-action: pan-y;
-}
-.slider__input:focus-visible { outline: none; }
-.slider__input::-webkit-slider-runnable-track { height: 44px; background: transparent; }
-.slider__input::-moz-range-track { height: 44px; background: transparent; }
-.slider__input::-webkit-slider-thumb {
-  -webkit-appearance: none; appearance: none;
-  width: 28px; height: 28px; margin-top: 8px;
-  border-radius: var(--r-pill);
-  background: var(--rust); border: 4px solid #FFFFFF;
-  box-shadow: 0 0 0 1px var(--rust-deep);
-  transition: transform 160ms var(--ease-out);
-}
-.slider__input::-moz-range-thumb {
-  width: 28px; height: 28px; box-sizing: border-box;
-  border-radius: var(--r-pill);
-  background: var(--rust); border: 4px solid #FFFFFF;
-  box-shadow: 0 0 0 1px var(--rust-deep);
-}
-.slider__input:active::-webkit-slider-thumb { transform: scale(1.1); }
-.slider__input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 1px var(--rust-deep), 0 0 0 4px var(--sun); }
-.slider__input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 1px var(--rust-deep), 0 0 0 4px var(--sun); }
-.budget__ends { display: flex; justify-content: space-between; margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--muted); }
+/* Rough estimate: type an amount or pick a range */
+.estimate { margin-top: 24px; }
+.estimate__input { min-height: 56px; font-size: 20px; line-height: 28px; font-weight: 600; }
+.estimate__input::placeholder { font-weight: 400; }
+.estimate__list { margin-top: 8px; max-height: 288px; }
+.pick.is-near:not([aria-pressed="true"]) { background: var(--bone); }
 .opt { font-family: var(--font-body); font-weight: 400; font-size: 14px; color: var(--muted); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 /* Chips keep the same width when chosen: the ring is always there and fills in. */
@@ -575,7 +545,6 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal] { transform: none; transition: opacity 300ms ease; transition-delay: 0s; }
   .btn:active:not([disabled]), .chip:active, .card:active, .flow__back:active, .lang__btn:active { transform: none; }
-  .slider__input:active::-webkit-slider-thumb { transform: none; }
   .card__arrow, .chip__dot svg { transform: none !important; }
   .faq summary svg { transition: none; }
   .mbar { transition: opacity 200ms ease, visibility 0s; }
