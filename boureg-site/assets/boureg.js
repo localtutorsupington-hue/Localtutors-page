@@ -705,6 +705,14 @@ const WHATSAPP_NUMBER = "";
   });
 
   setLanguage(pickStartLanguage(), false);
+
+  // A link like upington.html?job=Kitchen fills in the job (used by the About page's service cards)
+  var jobParam = (new URLSearchParams(location.search)).get("job");
+  if (jobParam) {
+    form.querySelectorAll('.chips[data-field="job"] .chip').forEach(function (chip) {
+      if (chip.getAttribute("data-value") === jobParam) setChoice("job", jobParam);
+    });
+  }
   document.documentElement.classList.remove("lang-wait");
 
   var yearEl = document.getElementById("year");

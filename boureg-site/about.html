@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="af">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F3EADC">
+<title>BouReg | Oor ons: ervare vakmanne in Upington</title>
+<meta name="description" content="BouReg stuur ervare, nagegaande vakmanne na huiseienaars in Upington vir ingeboude kaste, kombuise en meer. Gratis, skriftelike kwotasie. Ons kontak jou in 24 uur.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BouReg">
+<meta property="og:title" content="BouReg Upington: Ervare vakmanne. Reg gebou.">
+<meta property="og:description" content="Wie ons is, wat ons bou, hoe ons vakmanne nagaan en hoe om ons te kontak.">
+<meta property="og:locale" content="af_ZA">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/boureg-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<script>
+  // Language before first paint: ?lang=, then this page's saved choice, else Afrikaans (Upington page)
+  (function () {
+    var d = document.documentElement, l = "af";
+    var q = (location.search.match(/[?&]lang=(af|en)\b/) || [])[1];
+    try { var s = localStorage.getItem("boureg-lang:" + location.pathname); if (s === "af" || s === "en") l = s; } catch (err) {}
+    if (q) l = q;
+    d.lang = l;
+    d.classList.add("js");
+  })();
+</script>
+<link rel="stylesheet" href="assets/boureg.css">
+<style>
+  /* About page. Builds on assets/boureg.css (tokens, buttons, header, language switch, FAQ, footer). */
+
+  /* One language at a time: every text has an Afrikaans and an English twin */
+  html[lang="af"] [data-l="en"], html[lang="en"] [data-l="af"] { display: none !important; }
+
+  body { background: var(--sand); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Header */
+  .header { background: var(--sand); }
+  .brand { display: inline-flex; align-items: center; min-height: 44px; }
+  .brand img { height: 32px; width: auto; }
+  .nav { display: none; }
+  .nav a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+    border-radius: var(--r-sm);
+    font-weight: 600; font-size: 14px; line-height: 20px; color: var(--ink); text-decoration: none;
+    transition: color 150ms ease, background-color 150ms ease;
+  }
+  .btn--quote { white-space: nowrap; }
+
+  /* Shared section bits */
+  .sec { padding: 64px 0; }
+  .sec--bone { background: var(--bone); }
+  .sec--ink { background: var(--ink); color: var(--bone); }
+  .sec--olive { background: var(--olive); color: var(--bone); }
+  .kicker { font-family: var(--font-head); font-stretch: 125%; font-weight: 700; font-size: 14px; line-height: 20px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rust); margin: 0 0 12px; }
+  .sec--ink .kicker, .sec--olive .kicker { color: var(--sun); }
+  .h2 { max-width: 760px; }
+  .intro { margin-top: 16px; max-width: 620px; font-size: 18px; line-height: 28px; color: var(--muted); }
+  .sec--ink .intro, .sec--olive .intro { color: #D9D2C4; }
+
+  /* Hero */
+  .hero-a { padding: 32px 0 48px; }
+  .hero-a__grid { display: grid; gap: 40px; align-items: center; }
+  .hero-a__place { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 16px; font-weight: 600; font-size: 14px; line-height: 20px; color: var(--muted); }
+  .hero-a__place svg { width: 18px; height: 18px; color: var(--rust); }
+  .hero-a h1 { font-size: 36px; line-height: 40px; max-width: 12ch; }
+  .hero-a h1 .soft { display: block; color: var(--rust); }
+  .hero-a__sub { margin-top: 20px; max-width: 560px; font-size: 18px; line-height: 28px; color: var(--muted); }
+  .hero-a__ctas { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-a__ctas .btn { flex: 1 1 auto; }
+  .btn--outline { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .btn--light { background: var(--bone); color: var(--ink); }
+
+  /* Hero card: the BouReg "job card" */
+  .jobcard {
+    position: relative;
+    background: var(--bone);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    padding: 24px;
+  }
+  .jobcard__top { display: flex; align-items: center; gap: 16px; padding-bottom: 16px; box-shadow: inset 0 -2px 0 var(--ink); }
+  .jobcard__top img { width: 56px; height: 56px; flex: none; }
+  .jobcard__title { font-family: var(--font-head); font-stretch: 125%; font-weight: 800; font-size: 18px; line-height: 24px; letter-spacing: 0.02em; }
+  .jobcard__meta { font-size: 14px; line-height: 20px; color: var(--muted); }
+  .jobcard dl { margin: 0; display: grid; }
+  .jobcard dl div { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 14px 0; box-shadow: inset 0 -1px 0 var(--line); }
+  .jobcard dt { color: var(--muted); }
+  .jobcard dd { margin: 0; font-weight: 600; text-align: right; }
+  .stamp {
+    position: absolute; right: 16px; bottom: -14px;
+    padding: 4px 10px;
+    border: 2px solid var(--olive); border-radius: 4px;
+    background: var(--bone); color: var(--olive);
+    font-family: var(--font-head); font-stretch: 125%; font-weight: 800; font-size: 12px; line-height: 16px; letter-spacing: 0.14em; text-transform: uppercase;
+    transform: rotate(-4deg);
+  }
+
+  /* Facts strip */
+  .facts { display: grid; gap: 1px; background: var(--line); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .facts div { background: var(--sand); padding: 16px; display: flex; gap: 12px; align-items: center; }
+  .facts svg { width: 22px; height: 22px; color: var(--rust); flex: none; }
+  .facts p { font-weight: 600; }
+  .facts span { display: block; font-weight: 400; font-size: 14px; line-height: 20px; color: var(--muted); }
+
+  /* Who we are */
+  .who { display: grid; gap: 32px; }
+  .who__body p + p { margin-top: 16px; }
+  .who__body p { font-size: 18px; line-height: 28px; }
+  .pull {
+    margin: 0; padding: 24px;
+    border-radius: var(--r-card);
+    background: var(--sand);
+    font-family: var(--font-head); font-stretch: 112.5%; font-weight: 800; font-size: 24px; line-height: 32px;
+  }
+  .pull cite { display: block; margin-top: 12px; font-family: var(--font-body); font-style: normal; font-weight: 600; font-size: 14px; line-height: 20px; color: var(--muted); }
+  .name-note { margin-top: 24px; padding-top: 16px; box-shadow: inset 0 1px 0 var(--line); color: var(--muted); }
+
+  /* Mission and vision */
+  .mv { margin-top: 40px; display: grid; gap: 16px; }
+  .mv article { padding: 24px; border: 1px solid #3A403B; border-radius: var(--r-card); }
+  .mv h3 { font-family: var(--font-body); font-weight: 600; font-size: 14px; line-height: 20px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sun); }
+  .mv p { margin-top: 12px; font-family: var(--font-head); font-stretch: 112.5%; font-weight: 800; font-size: 24px; line-height: 32px; }
+  .values { margin-top: 40px; list-style: none; padding: 0; display: grid; gap: 0; }
+  .values li { display: grid; grid-template-columns: 40px 1fr; gap: 4px 16px; padding: 16px 0; box-shadow: inset 0 1px 0 #3A403B; }
+  .values .n { grid-row: span 2; font-family: var(--font-head); font-stretch: 125%; font-weight: 800; font-size: 24px; line-height: 28px; color: var(--sun); }
+  .values strong { font-size: 18px; line-height: 28px; }
+  .values span:last-child { color: #D9D2C4; }
+
+  /* Services */
+  .svc { margin-top: 32px; display: grid; gap: 16px; }
+  .svc article {
+    display: grid; gap: 12px; align-content: start;
+    padding: 24px;
+    background: var(--bone);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+  }
+  .svc__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .svc__icon { width: 40px; height: 40px; color: var(--rust); }
+  .chip-status { padding: 2px 10px; border-radius: var(--r-pill); font-size: 12px; line-height: 20px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+  .chip-status--now { background: #E3E8D9; color: var(--olive); }
+  .chip-status--soon { background: var(--sand); color: var(--muted); }
+  .svc h3 { font-family: var(--font-head); font-stretch: 112.5%; font-weight: 800; font-size: 20px; line-height: 28px; }
+  .svc p { color: var(--muted); }
+  .svc__price { margin-top: 4px; padding-top: 12px; box-shadow: inset 0 1px 0 var(--line); display: flex; justify-content: space-between; gap: 12px; font-size: 14px; line-height: 20px; }
+  .svc__price b { font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .svc__link { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-weight: 600; color: var(--rust-deep); text-decoration: none; }
+  .svc__link svg { width: 18px; height: 18px; transition: transform 160ms var(--ease-out); }
+  .fine { margin-top: 16px; font-size: 14px; line-height: 20px; color: var(--muted); }
+
+  /* Steps */
+  .steps { margin-top: 32px; list-style: none; padding: 0; display: grid; gap: 16px; counter-reset: s; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 56px 1fr; gap: 4px 16px; padding: 20px 0; box-shadow: inset 0 1px 0 var(--line); }
+  .steps li::before { content: counter(s); grid-row: span 2; font-family: var(--font-head); font-stretch: 125%; font-weight: 800; font-size: 48px; line-height: 48px; color: var(--rust); }
+  .steps strong { font-family: var(--font-head); font-stretch: 112.5%; font-weight: 800; font-size: 20px; line-height: 28px; }
+  .steps span { color: var(--muted); }
+
+  /* The 3-Toets */
+  .test { margin-top: 32px; background: var(--bone); border-radius: var(--r-card); padding: 24px; }
+  .test__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; padding-bottom: 12px; box-shadow: inset 0 -2px 0 var(--ink); }
+  .test__title { font-family: var(--font-head); font-stretch: 125%; font-weight: 800; font-size: 18px; line-height: 28px; letter-spacing: 0.02em; }
+  .test__grid { display: grid; }
+  .test__item { display: grid; grid-template-columns: 96px 1fr; gap: 4px 16px; align-items: center; padding: 20px 0; box-shadow: inset 0 -1px 0 var(--line); }
+  .test__num { grid-row: span 2; font-family: var(--font-head); font-stretch: 125%; font-weight: 800; font-size: 72px; line-height: 72px; color: var(--rust); }
+  .test__item strong { font-size: 18px; line-height: 28px; }
+  .test__item > span:last-child { color: var(--muted); }
+  .test__foot { margin-top: 16px; font-weight: 600; }
+
+  /* Promise */
+  .promises { margin-top: 32px; display: grid; gap: 16px; }
+  .promises article { padding: 24px; border-radius: var(--r-card); background: var(--sand); display: grid; gap: 8px; align-content: start; }
+  .promises svg { width: 32px; height: 32px; color: var(--olive); }
+  .promises h3 { font-family: var(--font-head); font-stretch: 112.5%; font-weight: 800; font-size: 20px; line-height: 28px; }
+  .promises p { color: var(--muted); }
+
+  /* Area */
+  .area { display: grid; gap: 32px; }
+  .area__facts { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; }
+  .area__facts li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; }
+  .area__facts svg { width: 22px; height: 22px; color: var(--rust); margin-top: 1px; }
+  .suburbs { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .suburbs li { padding: 8px 14px; border-radius: var(--r-pill); background: var(--bone); border: 1px solid var(--line); font-size: 15px; line-height: 20px; }
+  .suburbs__label { margin-bottom: 12px; font-weight: 600; }
+
+  /* For pros */
+  .pros { display: grid; gap: 32px; align-items: start; }
+  .pros ul { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; }
+  .pros li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; }
+  .pros li svg { width: 22px; height: 22px; color: var(--sun); margin-top: 1px; }
+  .pros__card { padding: 24px; border-radius: var(--r-card); background: rgba(255, 251, 244, 0.08); border: 1px solid rgba(255, 251, 244, 0.25); }
+  .pros__card p { color: #E6E9DD; }
+  .pros__card .btn { margin-top: 20px; width: 100%; }
+
+  /* FAQ on sand */
+  .faq summary { color: var(--ink); }
+
+  /* Contact */
+  .contact { display: grid; gap: 32px; }
+  .contact h2 { font-size: 36px; line-height: 40px; }
+  .contact__ctas { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .contact__ctas .btn { flex: 1 1 auto; }
+  .contact dl { margin: 0; display: grid; background: var(--bone); border: 1px solid var(--line); border-radius: var(--r-card); padding: 8px 24px; }
+  .contact dl div { padding: 16px 0; box-shadow: inset 0 -1px 0 var(--line); display: grid; gap: 2px; }
+  .contact dl div:last-child { box-shadow: none; }
+  .contact dt { font-size: 14px; line-height: 20px; color: var(--muted); }
+  .contact dd { margin: 0; font-weight: 600; }
+
+  .footer__links { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+  .footer__links a { display: inline-flex; min-height: 32px; align-items: center; color: var(--bone); text-underline-offset: 4px; text-decoration-color: var(--rust); }
+  .footer .brand img { height: 36px; }
+  .footer { padding-bottom: 32px; }
+
+  /* Headings revealed word by word (only when motion is allowed and JS runs) */
+  .split .w { display: inline-block; opacity: 0; transform: translateY(0.35em); transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out); transition-delay: calc(var(--wi) * 45ms); }
+  .split.is-in .w { opacity: 1; transform: none; }
+
+  /* Hero arrival: the card settles in after the words */
+  .js .jobcard { opacity: 0; transform: translateY(12px); transition: opacity 600ms var(--ease-out) 250ms, transform 600ms var(--ease-out) 250ms; }
+  .js .is-ready .jobcard { opacity: 1; transform: none; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .nav a:hover { background: var(--bone); color: var(--rust-deep); }
+    .btn--outline:hover { background: var(--ink); color: var(--bone); }
+    .btn--light:hover { background: #FFFFFF; }
+    .svc__link:hover svg { transform: translateX(4px); }
+    .footer__links a:hover { color: var(--sun); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .split .w { opacity: 1; transform: none; transition: none; }
+    .js .jobcard { opacity: 1; transform: none; transition: opacity 300ms ease; }
+  }
+
+  @media (min-width: 600px) {
+    .hero-a h1 { font-size: 48px; line-height: 52px; }
+    .facts { grid-template-columns: repeat(3, 1fr); }
+    .svc { grid-template-columns: 1fr 1fr; }
+    .promises { grid-template-columns: repeat(3, 1fr); }
+    .mv { grid-template-columns: 1fr 1fr; }
+    .test { padding: 32px; }
+    .test__grid { grid-template-columns: repeat(3, 1fr); column-gap: 24px; }
+    .test__item { grid-template-columns: 1fr; align-items: start; box-shadow: none; padding: 24px 0 0; }
+    .test__num { grid-row: auto; font-size: 96px; line-height: 96px; }
+    .hero-a__ctas .btn, .contact__ctas .btn { flex: 0 0 auto; }
+  }
+
+  @media (min-width: 900px) {
+    .sec { padding: 96px 0; }
+    .nav { display: flex; gap: 4px; }
+    .hero-a { padding: 64px 0 80px; }
+    .hero-a__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; }
+    .hero-a h1 { font-size: 72px; line-height: 72px; }
+    .who { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; }
+    .mv p { font-size: 30px; line-height: 36px; }
+    .values { grid-template-columns: repeat(4, 1fr); column-gap: 32px; }
+    .values li { grid-template-columns: 1fr; }
+    .values .n { grid-row: auto; }
+    .svc { grid-template-columns: repeat(6, 1fr); }
+    .svc article { grid-column: span 2; }
+    .svc article:nth-child(-n+2) { grid-column: span 3; }
+    .steps { grid-template-columns: repeat(4, 1fr); gap: 32px; }
+    .steps li { grid-template-columns: 1fr; }
+    .steps li::before { grid-row: auto; font-size: 72px; line-height: 72px; }
+    .area { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; }
+    .pros { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; }
+    .contact { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: center; }
+    .contact h2 { font-size: 48px; line-height: 52px; }
+  }
+  @media (max-width: 399px) {
+    .btn--quote .q-long { display: none; }
+  }
+  @media (min-width: 400px) {
+    .btn--quote .q-short { display: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main"><span data-l="af">Gaan na inhoud</span><span data-l="en">Skip to content</span></a>
+<span class="scroll-sentinel" aria-hidden="true"></span>
+
+<header class="header" id="top">
+  <div class="wrap header__in">
+    <a class="brand" href="#top"><img src="assets/boureg-logo.svg" alt="BouReg" width="125" height="32"></a>
+    <nav class="nav" aria-label="Page">
+      <a href="#oor-ons"><span data-l="af">Oor ons</span><span data-l="en">About</span></a>
+      <a href="#dienste"><span data-l="af">Dienste</span><span data-l="en">Services</span></a>
+      <a href="#hoe"><span data-l="af">Hoe ons werk</span><span data-l="en">How it works</span></a>
+      <a href="#vakmanne"><span data-l="af">Vir vakmanne</span><span data-l="en">For pros</span></a>
+      <a href="#kontak"><span data-l="af">Kontak</span><span data-l="en">Contact</span></a>
+    </nav>
+    <div class="header__actions">
+      <div class="lang" role="group" aria-label="Language / Taal">
+        <button type="button" class="lang__btn" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+        <button type="button" class="lang__btn" data-lang="af" aria-pressed="true" lang="af" title="Afrikaans">AF</button>
+      </div>
+      <a class="btn btn--primary btn--sm btn--quote" href="upington.html">
+        <span class="q-long"><span data-l="af">Gratis kwotasie</span><span data-l="en">Free quote</span></span>
+        <span class="q-short"><span data-l="af">Kwotasie</span><span data-l="en">Quote</span></span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero-a" aria-labelledby="hero-title">
+    <div class="wrap hero-a__grid">
+      <div>
+        <p class="hero-a__place">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <span data-l="af">Upington, Noord-Kaap</span><span data-l="en">Upington, Northern Cape</span>
+        </p>
+        <h1 id="hero-title">
+          <span data-l="af" class="js-split">Ervare vakmanne. <span class="soft">Reg gebou.</span></span>
+          <span data-l="en" class="js-split">Experienced pros. <span class="soft">Built right.</span></span>
+        </h1>
+        <p class="hero-a__sub">
+          <span data-l="af">BouReg stuur ervare, nagegaande vakmanne na huiseienaars in Upington. Ingeboude kaste, kombuise en meer, met 'n gratis, skriftelike kwotasie. Jy betaal nooit alles vooruit nie.</span>
+          <span data-l="en">BouReg sends experienced, checked pros to homeowners in Upington. Built-in cupboards, kitchens and more, with a free written quote. You never pay the full amount upfront.</span>
+        </p>
+        <div class="hero-a__ctas">
+          <a class="btn btn--primary" href="upington.html">
+            <span data-l="af">Kry 'n gratis kwotasie</span><span data-l="en">Get a free quote</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--outline js-wa" href="https://wa.me/" target="_blank" rel="noopener" data-msg-af="Hallo BouReg, ek wil graag meer weet oor werk by my huis." data-msg-en="Hi BouReg, I'd like to know more about a job at my home.">
+            <span data-l="af">WhatsApp ons</span><span data-l="en">WhatsApp us</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="jobcard" aria-labelledby="jobcard-title">
+        <div class="jobcard__top">
+          <img src="assets/boureg-mark.svg" alt="" width="56" height="56">
+          <div>
+            <p class="jobcard__title" id="jobcard-title">BOUREG UPINGTON</p>
+            <p class="jobcard__meta"><span data-l="af">Wat jy by ons kry</span><span data-l="en">What you get from us</span></p>
+          </div>
+        </div>
+        <dl>
+          <div><dt><span data-l="af">Vakmanne</span><span data-l="en">Pros</span></dt><dd><span data-l="af">3+ jaar ervaring</span><span data-l="en">3+ years experience</span></dd></div>
+          <div><dt><span data-l="af">Kwotasie</span><span data-l="en">Quote</span></dt><dd><span data-l="af">Gratis, op skrif</span><span data-l="en">Free, in writing</span></dd></div>
+          <div><dt><span data-l="af">Ons kontak jou</span><span data-l="en">We contact you</span></dt><dd><span data-l="af">In 24 uur</span><span data-l="en">In 24 hours</span></dd></div>
+          <div><dt><span data-l="af">Deposito</span><span data-l="en">Deposit</span></dt><dd><span data-l="af">Billik, nooit alles</span><span data-l="en">Fair, never everything</span></dd></div>
+        </dl>
+        <p class="stamp" aria-hidden="true"><span data-l="af">Nagegaan</span><span data-l="en">Checked</span></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="facts">
+    <div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+      <p><span data-l="af">Ma tot Sa, 08:00 tot 18:00</span><span data-l="en">Mon to Sat, 08:00 to 18:00</span>
+        <span><span data-l="af">WhatsApp-antwoord binne 'n uur</span><span data-l="en">WhatsApp replies within the hour</span></span></p>
+    </div>
+    <div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      <p><span data-l="af">Upington en 30 km rondom</span><span data-l="en">Upington and 30 km around it</span>
+        <span><span data-l="af">Van Paballelo tot Louisvale</span><span data-l="en">From Paballelo to Louisvale</span></span></p>
+    </div>
+    <div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v5.5c0 4.6-3.3 8.3-8 9.5-4.7-1.2-8-4.9-8-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+      <p><span data-l="af">Gratis vir huiseienaars</span><span data-l="en">Free for homeowners</span>
+        <span><span data-l="af">Jy betaal net vir die werk</span><span data-l="en">You only pay for the work</span></span></p>
+    </div>
+  </div>
+
+  <!-- Who we are -->
+  <section class="sec sec--bone" id="oor-ons" aria-labelledby="who-title">
+    <div class="wrap who">
+      <div>
+        <p class="kicker"><span data-l="af">Wie is ons</span><span data-l="en">Who we are</span></p>
+        <h2 class="h2" id="who-title">
+          <span data-l="af" class="js-split">"Bou reg" is presies wat ons doen.</span>
+          <span data-l="en" class="js-split">"Build it right" is exactly what we do.</span>
+        </h2>
+      </div>
+      <div class="who__body">
+        <p>
+          <span data-l="af">Ons is BouReg, van Upington. Ons stuur ervare vakmanne na huiseienaars vir ingeboude kaste en kombuise, en binnekort ook buitekamers, patio's en badkamers.</span>
+          <span data-l="en">We are BouReg, from Upington. We send experienced pros to homeowners for built-in cupboards and kitchens, and soon backyard rooms, patios and bathrooms too.</span>
+        </p>
+        <p>
+          <span data-l="af">Hoekom? Omdat amper almal iemand ken wat 'n deposito betaal het en toe nooit weer van die ou gehoor het nie. Of wie se kaste na 'n jaar begin sak.</span>
+          <span data-l="en">Why? Because almost everyone knows someone who paid a deposit and never heard from the builder again. Or whose cupboards started to sag after a year.</span>
+        </p>
+        <p>
+          <span data-l="af">Ons werk net met vakmanne wat dit al jare doen. Ons kyk na hul werk en bel hul vorige kliënte, voordat hulle ooit by jou aankom.</span>
+          <span data-l="en">We only work with pros who have done this for years. We look at their work and phone their past clients before they ever arrive at your door.</span>
+        </p>
+        <p class="name-note">
+          <span data-l="af">Die naam: "bou reg" beteken om dit reg te bou. Afrikaans, omdat ons van hier is.</span>
+          <span data-l="en">The name: "bou reg" is Afrikaans for "build it right", because we are from here.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission and vision -->
+  <section class="sec sec--ink" id="missie" aria-labelledby="mv-title">
+    <div class="wrap">
+      <p class="kicker"><span data-l="af">Missie en visie</span><span data-l="en">Mission and vision</span></p>
+      <h2 class="h2" id="mv-title">
+        <span data-l="af" class="js-split">Jy moet net een keer betaal. Vir werk wat hou.</span>
+        <span data-l="en" class="js-split">You should only pay once. For work that lasts.</span>
+      </h2>
+      <div class="mv">
+        <article>
+          <h3><span data-l="af">Ons visie</span><span data-l="en">Our vision</span></h3>
+          <p><span data-l="af">Elke huis in Upington verdien werk wat reg gebou is.</span><span data-l="en">Every home in Upington deserves work that is built right.</span></p>
+        </article>
+        <article>
+          <h3><span data-l="af">Ons missie</span><span data-l="en">Our mission</span></h3>
+          <p><span data-l="af">Om elke werk te laat doen deur 'n vakman wat ons self nagegaan het, met alles op skrif van die begin af.</span><span data-l="en">To have every job done by a pro we have checked ourselves, with everything in writing from the start.</span></p>
+        </article>
+      </div>
+      <ol class="values" aria-label="Waarde / Values">
+        <li><span class="n" aria-hidden="true">1</span><strong><span data-l="af">Ervaring, nie beloftes nie</span><span data-l="en">Experience, not promises</span></strong><span><span data-l="af">Minstens 3 jaar in presies die werk wat jy wil hê.</span><span data-l="en">At least 3 years in exactly the work you want done.</span></span></li>
+        <li><span class="n" aria-hidden="true">2</span><strong><span data-l="af">Alles op skrif</span><span data-l="en">Everything in writing</span></strong><span><span data-l="af">Prys en materiaal op papier voordat werk begin.</span><span data-l="en">Price and materials on paper before work starts.</span></span></li>
+        <li><span class="n" aria-hidden="true">3</span><strong><span data-l="af">Nooit alles vooruit nie</span><span data-l="en">Never everything upfront</span></strong><span><span data-l="af">'n Billike deposito, en die res soos die werk klaar kom.</span><span data-l="en">A fair deposit, and the rest as the work gets done.</span></span></li>
+        <li><span class="n" aria-hidden="true">4</span><strong><span data-l="af">Ons antwoord</span><span data-l="en">We answer</span></strong><span><span data-l="af">Ons kontak jou in 24 uur. Niemand hoef ons agterna te loop nie.</span><span data-l="en">We contact you in 24 hours. Nobody has to chase us.</span></span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="sec" id="dienste" aria-labelledby="svc-title">
+    <div class="wrap">
+      <p class="kicker"><span data-l="af">Dienste</span><span data-l="en">Services</span></p>
+      <h2 class="h2" id="svc-title">
+        <span data-l="af" class="js-split">Ons begin by jou kaste.</span>
+        <span data-l="en" class="js-split">We start with your cupboards.</span>
+      </h2>
+      <p class="intro"><span data-l="af">Ons groei een diens op 'n slag, sodat elke vakman wat ons stuur die werk ken.</span><span data-l="en">We grow one service at a time, so every pro we send knows the work.</span></p>
+
+      <div class="svc">
+        <article>
+          <div class="svc__head">
+            <svg class="svc__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="17" rx="1"/><path d="M12 3v17M10 10.5v2M14 10.5v2M6 20v1.5M18 20v1.5"/></svg>
+            <span class="chip-status chip-status--now"><span data-l="af">Nou beskikbaar</span><span data-l="en">Available now</span></span>
+          </div>
+          <h3><span data-l="af">Ingeboude kaste</span><span data-l="en">Built-in cupboards</span></h3>
+          <p><span data-l="af">Slaapkamerkaste, muureenhede en bergplek, gemaak om presies in jou spasie te pas.</span><span data-l="en">Bedroom cupboards, wall units and storage, made to fit your space exactly.</span></p>
+          <p class="svc__price"><span><span data-l="af">Gewone prys</span><span data-l="en">Typical price</span></span><b><span data-l="af">R10 000 tot R35 000</span><span data-l="en">R10 000 to R35 000</span></b></p>
+          <a class="svc__link" href="upington.html?job=Cupboards%20and%20built-ins"><span data-l="af">Kry 'n kwotasie</span><span data-l="en">Get a quote</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article>
+          <div class="svc__head">
+            <svg class="svc__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="1"/><rect x="3" y="12" width="18" height="9" rx="1"/><path d="M12 12v9M3 15h18M8 17.5h1M15 17.5h1M7.5 5.5h1M15.5 5.5h1"/></svg>
+            <span class="chip-status chip-status--now"><span data-l="af">Nou beskikbaar</span><span data-l="en">Available now</span></span>
+          </div>
+          <h3><span data-l="af">Kombuise</span><span data-l="en">Kitchens</span></h3>
+          <p><span data-l="af">Nuwe kombuise en opknappings: kaste, werkblaaie, teëls en die aansluitings, reg gedoen.</span><span data-l="en">New kitchens and makeovers: cupboards, tops, tiling and the connections, done properly.</span></p>
+          <p class="svc__price"><span><span data-l="af">Gewone prys</span><span data-l="en">Typical price</span></span><b><span data-l="af">R50 000 tot R150 000</span><span data-l="en">R50 000 to R150 000</span></b></p>
+          <a class="svc__link" href="upington.html?job=Kitchen"><span data-l="af">Kry 'n kwotasie</span><span data-l="en">Get a quote</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article>
+          <div class="svc__head">
+            <svg class="svc__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 4l9 6.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/><rect x="15" y="11.5" width="2.5" height="2.5"/></svg>
+            <span class="chip-status chip-status--soon"><span data-l="af">Binnekort</span><span data-l="en">Coming soon</span></span>
+          </div>
+          <h3><span data-l="af">Buitekamers en woonstelletjies</span><span data-l="en">Backyard rooms and flatlets</span></h3>
+          <p><span data-l="af">'n Ekstra kamer vir familie, gaste of 'n huurder. Met bouplanne wat deur die munisipaliteit goedgekeur word.</span><span data-l="en">An extra room for family, guests or a tenant. With building plans approved by the municipality.</span></p>
+          <p class="svc__price"><span><span data-l="af">Gewone prys</span><span data-l="en">Typical price</span></span><b><span data-l="af">R150 000 tot R400 000</span><span data-l="en">R150 000 to R400 000</span></b></p>
+        </article>
+        <article>
+          <div class="svc__head">
+            <svg class="svc__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11L12 4l10 7z"/><path d="M5 11v9M19 11v9M3 20h18"/><path d="M7 8.5l2 2.5M10 6.5l2.5 4.5M14 6.5l-2 4.5M17 8.5l-2 2.5"/></svg>
+            <span class="chip-status chip-status--soon"><span data-l="af">Binnekort</span><span data-l="en">Coming soon</span></span>
+          </div>
+          <h3><span data-l="af">Patio's en lapas</span><span data-l="en">Patios and lapas</span></h3>
+          <p><span data-l="af">Koelte vir die braai en die lang Kalahari-somers.</span><span data-l="en">Shade for the braai and the long Kalahari summers.</span></p>
+          <p class="svc__price"><span><span data-l="af">Gewone prys</span><span data-l="en">Typical price</span></span><b><span data-l="af">R20 000 tot R70 000</span><span data-l="en">R20 000 to R70 000</span></b></p>
+        </article>
+        <article>
+          <div class="svc__head">
+            <svg class="svc__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M6 12V5.5A2 2 0 0 1 8 3.5h.5A2 2 0 0 1 10.5 5.5"/><path d="M9 7.5h3M7 19l-1 2M17 19l1 2"/></svg>
+            <span class="chip-status chip-status--soon"><span data-l="af">Binnekort</span><span data-l="en">Coming soon</span></span>
+          </div>
+          <h3><span data-l="af">Badkamers</span><span data-l="en">Bathrooms</span></h3>
+          <p><span data-l="af">'n Volledige opknapping, of net 'n nuwe stort, wasbak en teëls.</span><span data-l="en">A full redo, or just a new shower, basin and tiles.</span></p>
+          <p class="svc__price"><span><span data-l="af">Gewone prys</span><span data-l="en">Typical price</span></span><b><span data-l="af">R25 000 tot R70 000</span><span data-l="en">R25 000 to R70 000</span></b></p>
+        </article>
+      </div>
+      <p class="fine"><span data-l="af">Gewone pryse is 'n gids uit Suid-Afrikaanse prysgidse. Jou skriftelike kwotasie gee die regte prys vir jou werk.</span><span data-l="en">Typical prices are a guide from South African price guides. Your written quote gives the real price for your job.</span></p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="sec sec--bone" id="hoe" aria-labelledby="how-title">
+    <div class="wrap">
+      <p class="kicker"><span data-l="af">Hoe ons werk</span><span data-l="en">How it works</span></p>
+      <h2 class="h2" id="how-title">
+        <span data-l="af" class="js-split">Vier stappe. Geen raaiwerk nie.</span>
+        <span data-l="en" class="js-split">Four steps. No guesswork.</span>
+      </h2>
+      <ol class="steps">
+        <li><strong><span data-l="af">Vul die kort vorm in</span><span data-l="en">Fill in the short form</span></strong><span><span data-l="af">Een minuut: wat jy wil bou, waar, en jou rowwe begroting.</span><span data-l="en">One minute: what you want built, where, and your rough budget.</span></span></li>
+        <li><strong><span data-l="af">Ons kontak jou</span><span data-l="en">We contact you</span></strong><span><span data-l="af">In 24 uur, om verder te gesels. Een van ons vakmanne bel jou binne 48 uur.</span><span data-l="en">In 24 hours, to talk it through. One of our pros calls you within 48 hours.</span></span></li>
+        <li><strong><span data-l="af">Gratis, skriftelike kwotasie</span><span data-l="en">A free written quote</span></strong><span><span data-l="af">Die vakman kom meet en sit die prys en materiaal op skrif.</span><span data-l="en">The pro comes to measure and puts the price and materials in writing.</span></span></li>
+        <li><strong><span data-l="af">Dit word reg gebou</span><span data-l="en">It gets built right</span></strong><span><span data-l="af">'n Billike deposito, nooit alles vooruit nie.</span><span data-l="en">A fair deposit, never the full amount upfront.</span></span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- The 3-Toets -->
+  <section class="sec" id="toets" aria-labelledby="test-title">
+    <div class="wrap">
+      <p class="kicker"><span data-l="af">Die 3-Toets</span><span data-l="en">The 3-Check</span></p>
+      <h2 class="h2" id="test-title">
+        <span data-l="af" class="js-split">Niemand kom by jou huis aan voordat hy al drie slaag nie.</span>
+        <span data-l="en" class="js-split">Nobody arrives at your home before passing all three.</span>
+      </h2>
+      <div class="test">
+        <div class="test__head">
+          <p class="test__title"><span data-l="af">BOUREG VAKMANTOETS</span><span data-l="en">BOUREG PRO CHECK</span></p>
+          <p class="jobcard__meta"><span data-l="af">Elke vakman. Elke keer.</span><span data-l="en">Every pro. Every time.</span></p>
+        </div>
+        <div class="test__grid">
+          <div class="test__item"><span class="test__num" aria-hidden="true">3</span><strong><span data-l="af">Jaar in presies hierdie werk</span><span data-l="en">Years in this exact work</span></strong><span><span data-l="af">Nie iemand wat 'n bietjie van alles doen nie.</span><span data-l="en">Not someone who does a bit of everything.</span></span></div>
+          <div class="test__item"><span class="test__num" aria-hidden="true">6</span><strong><span data-l="af">Foto's van klaar werk</span><span data-l="en">Photos of finished jobs</span></strong><span><span data-l="af">Sy eie werk, in regte huise.</span><span data-l="en">Their own work, in real homes.</span></span></div>
+          <div class="test__item"><span class="test__num" aria-hidden="true">2</span><strong><span data-l="af">Vorige kliënte, self gebel</span><span data-l="en">Past clients, phoned by us</span></strong><span><span data-l="af">Was die werk goed, betyds en teen die prys?</span><span data-l="en">Was the work good, on time and at the price?</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promise -->
+  <section class="sec sec--bone" id="belofte" aria-labelledby="promise-title">
+    <div class="wrap">
+      <p class="kicker"><span data-l="af">Ons belofte</span><span data-l="en">Our promise</span></p>
+      <h2 class="h2" id="promise-title">
+        <span data-l="af" class="js-split">As ons vakman nie binne 48 uur bel nie, stuur ons 'n ander een. Gratis.</span>
+        <span data-l="en" class="js-split">If our pro doesn't call within 48 hours, we send another one. Free.</span>
+      </h2>
+      <div class="promises">
+        <article>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6.5a1.5 1.5 0 0 0-1.5 1.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5M8.5 13h7M8.5 16.5h4.5"/></svg>
+          <h3><span data-l="af">Alles op skrif</span><span data-l="en">Everything in writing</span></h3>
+          <p><span data-l="af">Die kwotasie noem die prys, die materiaal en wanneer dit klaar sal wees.</span><span data-l="en">The quote names the price, the materials and when it will be done.</span></p>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v5.5c0 4.6-3.3 8.3-8 9.5-4.7-1.2-8-4.9-8-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+          <h3><span data-l="af">Nooit alles vooruit nie</span><span data-l="en">Never everything upfront</span></h3>
+          <p><span data-l="af">Die deposito word op skrif gestel voordat enige werk begin.</span><span data-l="en">The deposit is set in writing before any work starts.</span></p>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.5l2 5-2.5 1.5a11 11 0 0 0 6 6l1.5-2.5 5 2V19a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></svg>
+          <h3><span data-l="af">Ons bly in kontak</span><span data-l="en">We stay in touch</span></h3>
+          <p><span data-l="af">Ons kontak jou in 24 uur, en ons vra na 48 uur of die vakman gebel het.</span><span data-l="en">We contact you in 24 hours, and after 48 hours we check that the pro has called.</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Area -->
+  <section class="sec" id="area" aria-labelledby="area-title">
+    <div class="wrap area">
+      <div>
+        <p class="kicker"><span data-l="af">Waar ons werk</span><span data-l="en">Where we work</span></p>
+        <h2 class="h2" id="area-title">
+          <span data-l="af" class="js-split">Heel Upington, en 30 km rondom.</span>
+          <span data-l="en" class="js-split">All of Upington, and 30 km around it.</span>
+        </h2>
+        <ul class="area__facts">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span><span data-l="af">Maandag tot Saterdag, 08:00 tot 18:00</span><span data-l="en">Monday to Saturday, 08:00 to 18:00</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5l1.1-3.9A8 8 0 1 1 8.6 18.6z"/></svg><span><span data-l="af">WhatsApp-antwoord binne 'n uur in werksure</span><span data-l="en">WhatsApp replies within the hour during working hours</span></span></li>
+        </ul>
+      </div>
+      <div>
+        <p class="suburbs__label"><span data-l="af">Woonbuurte waar ons werk</span><span data-l="en">Suburbs we work in</span></p>
+        <ul class="suburbs" aria-label="Upington">
+          <li>Bellvue</li><li>Blikkies</li><li>Blydeville</li><li>Die Rand</li><li>Flora Park</li><li>Hillside</li><li>Keidebees</li><li>Lemoendraai</li><li>Louisvale</li><li>Louisvaleweg</li><li>Morning Glory</li><li>Oosterville</li><li>Paballelo</li><li>Progress</li><li>Rainbow</li><li>Riverside</li><li>Rosedale</li><li>Straussburg</li><li>Upington Central</li>
+        </ul>
+        <p class="fine"><span data-l="af">Nie op die lys nie? Vra ons gerus op WhatsApp.</span><span data-l="en">Not on the list? Ask us on WhatsApp.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- For pros -->
+  <section class="sec sec--olive" id="vakmanne" aria-labelledby="pros-title">
+    <div class="wrap pros">
+      <div>
+        <p class="kicker"><span data-l="af">Vir vakmanne</span><span data-l="en">For pros</span></p>
+        <h2 class="h2" id="pros-title">
+          <span data-l="af" class="js-split">Bou jy al 3+ jaar kaste in Upington?</span>
+          <span data-l="en" class="js-split">Have you built cupboards in Upington for 3+ years?</span>
+        </h2>
+        <p class="intro"><span data-l="af">Ons soek net 2 Founding-vakmanne in Upington. Ons bring die kliënte, jy doen die werk.</span><span data-l="en">We are looking for only 2 Founding Pros in Upington. We bring the clients, you do the work.</span></p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span data-l="af">Jou eerste 3 navrae is gratis.</span><span data-l="en">Your first 3 enquiries are free.</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span data-l="af">Net kliënte met 'n begroting, 'n woonbuurt en 'n tydlyn.</span><span data-l="en">Only clients with a budget, a suburb and a timeline.</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span data-l="af">Swak navraag? Ons vervang dit gratis.</span><span data-l="en">A bad enquiry? We replace it free.</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span data-l="af">'n Gratis portefeuljebladsy op die BouReg-webwerf.</span><span data-l="en">A free portfolio page on the BouReg website.</span></span></li>
+        </ul>
+      </div>
+      <div class="pros__card">
+        <p><span data-l="af">Stuur vir ons 'n WhatsApp met jou naam, hoeveel jaar jy die werk doen, en 3 foto's van jou werk. Ons bel jou terug.</span><span data-l="en">Send us a WhatsApp with your name, how many years you have done this work, and 3 photos of your work. We will call you back.</span></p>
+        <a class="btn btn--light js-wa" href="https://wa.me/" target="_blank" rel="noopener" data-msg-af="Hallo BouReg, ek is 'n vakman in Upington en wil graag saamwerk. Naam: . Jare ervaring: ." data-msg-en="Hi BouReg, I'm a pro in Upington and would like to work with you. Name: . Years of experience: .">
+          <span data-l="af">WhatsApp ons as vakman</span><span data-l="en">WhatsApp us as a pro</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" id="vrae" aria-labelledby="faq-title">
+    <div class="wrap">
+      <p class="kicker"><span data-l="af">Vrae</span><span data-l="en">Questions</span></p>
+      <h2 class="h2" id="faq-title"><span data-l="af">Goed om te weet</span><span data-l="en">Good to know</span></h2>
+      <div class="faq">
+        <details>
+          <summary><span><span data-l="af">Is die kwotasie gratis?</span><span data-l="en">Is the quote free?</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p class="faq__a"><span data-l="af">Ja. Ons vakman kom meet en gee jou 'n gratis, skriftelike kwotasie. Jy besluit dan of jy voortgaan.</span><span data-l="en">Yes. Our pro comes to measure and gives you a free written quote. Then you decide if you go ahead.</span></p>
+        </details>
+        <details>
+          <summary><span><span data-l="af">Hoe kies julle vakmanne?</span><span data-l="en">How do you choose your pros?</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p class="faq__a"><span data-l="af">Elkeen slaag eers ons 3-Toets: 3+ jaar ervaring, 6 foto's van klaar werk, en 2 vorige kliënte wat ons self bel.</span><span data-l="en">Each one first passes our 3-Check: 3+ years of experience, 6 photos of finished work, and 2 past clients we phone ourselves.</span></p>
+        </details>
+        <details>
+          <summary><span><span data-l="af">Betaal ek vir BouReg?</span><span data-l="en">Do I pay BouReg?</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p class="faq__a"><span data-l="af">Nee. BouReg is gratis vir huiseienaars. Jy betaal net vir die werk, soos in jou skriftelike kwotasie.</span><span data-l="en">No. BouReg is free for homeowners. You only pay for the work, as set out in your written quote.</span></p>
+        </details>
+        <details>
+          <summary><span><span data-l="af">Wat as ek nie tevrede is met die vakman nie?</span><span data-l="en">What if I'm not happy with the pro?</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p class="faq__a"><span data-l="af">Laat weet ons op WhatsApp en ons stuur nog een van ons vakmanne.</span><span data-l="en">Tell us on WhatsApp and we send another of our pros.</span></p>
+        </details>
+        <details>
+          <summary><span><span data-l="af">Kan ek foto's stuur?</span><span data-l="en">Can I send photos?</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p class="faq__a"><span data-l="af">Ja, asseblief. 'n Foto van die plek help die vakman om vinniger 'n prys te gee. Stuur dit in die WhatsApp-gesprek.</span><span data-l="en">Yes, please. A photo of the space helps the pro price it faster. Send it in the WhatsApp chat.</span></p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="sec sec--bone" id="kontak" aria-labelledby="contact-title">
+    <div class="wrap contact">
+      <div>
+        <p class="kicker"><span data-l="af">Kontak</span><span data-l="en">Contact</span></p>
+        <h2 id="contact-title">
+          <span data-l="af" class="js-split">Kom ons bou dit reg.</span>
+          <span data-l="en" class="js-split">Let's build it right.</span>
+        </h2>
+        <p class="intro"><span data-l="af">Vul jou details in en ons kontak jou in 24 uur om verder te gesels.</span><span data-l="en">Fill in your details and we will contact you in 24 hours to talk it through.</span></p>
+        <div class="contact__ctas">
+          <a class="btn btn--primary" href="upington.html"><span data-l="af">Kry 'n gratis kwotasie</span><span data-l="en">Get a free quote</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--outline js-wa" href="https://wa.me/" target="_blank" rel="noopener" data-msg-af="Hallo BouReg, ek wil graag meer weet oor werk by my huis." data-msg-en="Hi BouReg, I'd like to know more about a job at my home."><span data-l="af">WhatsApp ons</span><span data-l="en">WhatsApp us</span></a>
+        </div>
+      </div>
+      <dl>
+        <div><dt><span data-l="af">Area</span><span data-l="en">Area</span></dt><dd><span data-l="af">Upington en 30 km rondom</span><span data-l="en">Upington and 30 km around it</span></dd></div>
+        <div><dt><span data-l="af">Ure</span><span data-l="en">Hours</span></dt><dd><span data-l="af">Ma tot Sa, 08:00 tot 18:00</span><span data-l="en">Mon to Sat, 08:00 to 18:00</span></dd></div>
+        <div><dt>WhatsApp</dt><dd><span data-l="af">Antwoord binne 'n uur in werksure</span><span data-l="en">Replies within the hour in working hours</span></dd></div>
+        <div><dt>Facebook</dt><dd>BouReg Upington</dd></div>
+      </dl>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="#top"><img src="assets/boureg-logo-reversed.svg" alt="BouReg" width="140" height="36"></a>
+        <p class="footer__tag">Ervare vakmanne. Reg gebou.<span>Experienced pros. Built right.</span></p>
+      </div>
+      <div>
+        <p class="footer__h"><span data-l="af">Op hierdie blad</span><span data-l="en">On this page</span></p>
+        <ul class="footer__links">
+          <li><a href="#oor-ons"><span data-l="af">Oor ons</span><span data-l="en">About</span></a></li>
+          <li><a href="#dienste"><span data-l="af">Dienste</span><span data-l="en">Services</span></a></li>
+          <li><a href="#hoe"><span data-l="af">Hoe ons werk</span><span data-l="en">How it works</span></a></li>
+          <li><a href="#vakmanne"><span data-l="af">Vir vakmanne</span><span data-l="en">For pros</span></a></li>
+          <li><a href="#kontak"><span data-l="af">Kontak</span><span data-l="en">Contact</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__h"><span data-l="af">Kwotasie</span><span data-l="en">Quote</span></p>
+        <ul class="footer__links">
+          <li><a href="upington.html"><span data-l="af">Gratis kwotasie in Upington</span><span data-l="en">Free quote in Upington</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__small">
+      <p><span data-l="af">Ons vakmanne is onafhanklike besighede wat deur BouReg nagegaan is.</span><span data-l="en">Our pros are independent businesses checked by BouReg.</span></p>
+      <p>&copy; <span id="year">2026</span> BouReg</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // TODO: Add BouReg's WhatsApp number before going live (same number as WHATSAPP_NUMBER in assets/boureg.js).
+  // Format: country code + number, no "+", no spaces, no leading 0. Example: 27821234567
+  var WHATSAPP_NUMBER = "";
+
+  (function () {
+    "use strict";
+    var root = document.documentElement;
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var LANG_KEY = "boureg-lang:" + location.pathname;
+
+    function waHref(msg) {
+      return "https://wa.me/" + WHATSAPP_NUMBER.replace(/\D/g, "") + (msg ? "?text=" + encodeURIComponent(msg) : "");
+    }
+
+    /* ---------- Language ---------- */
+    var TITLES = {
+      af: "BouReg | Oor ons: ervare vakmanne in Upington",
+      en: "BouReg | About us: experienced pros in Upington"
+    };
+    function setLang(l, save) {
+      root.lang = l;
+      document.title = TITLES[l];
+      document.querySelectorAll(".lang__btn").forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-lang") === l ? "true" : "false");
+      });
+      document.querySelectorAll(".js-wa").forEach(function (a) {
+        a.href = waHref(a.getAttribute("data-msg-" + l));
+      });
+      if (save) { try { localStorage.setItem(LANG_KEY, l); } catch (err) {} }
+      replayVisibleSplits();
+    }
+    document.querySelectorAll(".lang__btn").forEach(function (b) {
+      b.addEventListener("click", function () { setLang(b.getAttribute("data-lang"), true); });
+    });
+
+    // iPhone Safari only shows :active press styles when a touch listener exists
+    document.addEventListener("touchstart", function () {}, { passive: true });
+
+    /* ---------- Headings revealed word by word ---------- */
+    // The full sentence stays in the page for screen readers; the split words are decoration.
+    var splits = [];
+    function split(el) {
+      var text = el.textContent.replace(/\s+/g, " ").trim();
+      var html = '<span class="sr-only">' + text.replace(/</g, "&lt;") + "</span>";
+      var i = 0;
+      var parts = [];
+      el.childNodes.forEach(function (node) {
+        var isSoft = node.nodeType === 1 && node.classList.contains("soft");
+        var words = node.textContent.replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
+        var spans = words.map(function (w) { return '<span class="w" style="--wi:' + (i++) + '">' + w.replace(/</g, "&lt;") + "</span>"; }).join(" ");
+        parts.push(isSoft ? '<span class="soft">' + spans + "</span>" : spans);
+      });
+      el.innerHTML = html + '<span aria-hidden="true">' + parts.join(" ") + "</span>";
+      el.classList.add("split");
+      splits.push(el);
+    }
+
+    var io = null;
+    function replayVisibleSplits() {
+      // After a language switch, the newly shown twin reveals at once if it is already on screen
+      splits.forEach(function (el) {
+        if (el.offsetParent === null) return;
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) el.classList.add("is-in");
+      });
+    }
+
+    if (!reduceMotion && "IntersectionObserver" in window) {
+      document.querySelectorAll(".js-split").forEach(split);
+      io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+        });
+      }, { rootMargin: "0px 0px -10% 0px" });
+      splits.forEach(function (el) { io.observe(el); });
+    }
+
+    setLang(root.lang === "en" ? "en" : "af", false);
+
+    // Hero: words first, then the job card settles in
+    requestAnimationFrame(function () {
+      document.querySelector(".hero-a").classList.add("is-ready");
+    });
+
+    // Header line once the page scrolls
+    var header = document.querySelector(".header");
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        header.classList.toggle("is-scrolled", !entries[0].isIntersecting);
+      }).observe(document.querySelector(".scroll-sentinel"));
+    }
+
+    var yearEl = document.getElementById("year");
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+  })();
+</script>
+</body>
+</html>
