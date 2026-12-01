@@ -35,7 +35,7 @@
   *, *::before, *::after { box-sizing: border-box; }
   [hidden] { display: none !important; }
   html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
-  body { margin: 0; background: var(--sand); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 24px; overflow-x: hidden; }
+  body { margin: 0; background: var(--sand); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 24px; overflow-x: hidden; overflow-x: clip; }
   h1, h2, h3 { font-family: var(--head); font-weight: 800; font-stretch: 112%; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
   p { margin: 0; text-wrap: pretty; }
   button, input { font: inherit; color: inherit; }
@@ -196,6 +196,55 @@
   footer p { color: var(--muted); }
   footer .tag { color: var(--ink); font-weight: 700; }
 
+  /* Tape measure across the hero */
+  .ruler { width: 100vw; margin: 32px 0 0 calc(50% - 50vw); padding: 12px 0; overflow: hidden; }
+  .ruler svg { transform: rotate(-1.5deg) scale(1.03); }
+  .ruler svg { width: 100%; height: 56px; }
+  .ruler text.u { font-size: 12px; font-weight: 800; }
+  .js-ready .ruler svg { clip-path: inset(0 100% 0 0); }
+  .js-ready.is-in .ruler svg { clip-path: inset(0 0 0 0); transition: clip-path 900ms cubic-bezier(0.23, 1, 0.32, 1) 150ms; }
+
+  /* Job chips carry a drawing of the thing */
+  .chip:has(.chip__art) { grid-template-columns: 24px 1fr 56px; }
+  .chip__art { width: 56px; height: 40px; color: var(--muted); transition: color 150ms ease; }
+  .chip[aria-pressed="true"] .chip__art { color: var(--rust); }
+
+  /* Material chips carry a board sample */
+  .chip--swatch { grid-template-columns: 44px 1fr; gap: 2px 14px; align-items: start; }
+  .swatch-wrap { grid-row: span 2; position: relative; width: 44px; height: 44px; }
+  .swatch { width: 44px; height: 44px; }
+  .swatch-tick { position: absolute; right: -6px; bottom: -6px; width: 22px; height: 22px; border-radius: var(--r-pill); background: var(--rust); color: #FFFFFF; display: grid; place-items: center; box-shadow: 0 0 0 2px #FFFFFF; transform: scale(0.6); opacity: 0; transition: opacity 150ms ease, transform 200ms var(--ease); }
+  .swatch-tick svg { width: 12px; height: 12px; }
+  .chip--swatch[aria-pressed="true"] .swatch-tick { opacity: 1; transform: none; }
+  .chip--swatch .chip__name { align-self: end; }
+
+  /* Size readouts printed on a piece of measuring tape */
+  .stepper__row { grid-template-columns: 52px 1fr 52px; }
+  .stepper button { border-radius: var(--r-pill); background: var(--bone); border-color: var(--ink); }
+  .stepper input {
+    height: 64px; border: 0; border-radius: 4px;
+    background-color: var(--sun);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='64'%3E%3Cg stroke='%231E2320' stroke-width='2'%3E%3Cpath d='M1 64v-16M11 64v-7M21 64v-7M31 64v-7M41 64v-7M51 64v-11M61 64v-7M71 64v-7M81 64v-7M91 64v-7'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat-x; background-position: 0 100%;
+    padding: 0 40px 14px 16px; font-size: 26px; color: var(--ink);
+  }
+  .stepper input:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .stepper__unit { color: var(--ink); top: 40%; }
+
+  /* The quote slip */
+  .price-card { position: relative; border-bottom-left-radius: 0; border-bottom-right-radius: 0; margin-bottom: 12px; }
+  .tear { position: absolute; left: 0; bottom: -11px; width: 100%; height: 12px; }
+  .stamp {
+    position: absolute; top: 20px; right: 16px;
+    padding: 4px 10px; border: 2px solid var(--olive); border-radius: 4px;
+    color: var(--olive); font-weight: 700; font-size: 12px; line-height: 16px; letter-spacing: 0.16em;
+    transform: rotate(-6deg);
+  }
+
+  /* Red lights */
+  .redlights li { grid-template-columns: 16px 1fr; gap: 12px; }
+  .light { width: 14px; height: 14px; margin-top: 5px; border-radius: var(--r-pill); background: #C2361F; box-shadow: 0 0 0 3px #F6D9D2; }
+
   @media (hover: hover) and (pointer: fine) {
     .btn--main:hover:not(:disabled) { background: var(--rust-deep); }
     .btn--line:hover:not(:disabled) { background: #FBEFE9; }
@@ -205,6 +254,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; }
+    .js-ready .ruler svg { clip-path: none; }
     html { scroll-behavior: auto; }
   }
   @media (min-width: 600px) {
@@ -232,6 +282,9 @@
       <a class="btn btn--main" href="#toets" id="start">Begin die PrysReg-toets
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
       </a>
+      <div class="ruler" aria-hidden="true">
+        <svg viewBox="0 0 1260 60" preserveAspectRatio="xMinYMid slice"><rect width="1260" height="60" fill="#E2A03F"/><rect x="0" y="0" width="18" height="60" fill="#1E2320"/><g stroke="#1E2320" stroke-width="2"><path d="M24 0v30"/><path d="M44 0v12"/><path d="M64 0v12"/><path d="M84 0v12"/><path d="M104 0v12"/><path d="M124 0v20"/><path d="M144 0v12"/><path d="M164 0v12"/><path d="M184 0v12"/><path d="M204 0v12"/><path d="M224 0v30"/><path d="M244 0v12"/><path d="M264 0v12"/><path d="M284 0v12"/><path d="M304 0v12"/><path d="M324 0v20"/><path d="M344 0v12"/><path d="M364 0v12"/><path d="M384 0v12"/><path d="M404 0v12"/><path d="M424 0v30"/><path d="M444 0v12"/><path d="M464 0v12"/><path d="M484 0v12"/><path d="M504 0v12"/><path d="M524 0v20"/><path d="M544 0v12"/><path d="M564 0v12"/><path d="M584 0v12"/><path d="M604 0v12"/><path d="M624 0v30"/><path d="M644 0v12"/><path d="M664 0v12"/><path d="M684 0v12"/><path d="M704 0v12"/><path d="M724 0v20"/><path d="M744 0v12"/><path d="M764 0v12"/><path d="M784 0v12"/><path d="M804 0v12"/><path d="M824 0v30"/><path d="M844 0v12"/><path d="M864 0v12"/><path d="M884 0v12"/><path d="M904 0v12"/><path d="M924 0v20"/><path d="M944 0v12"/><path d="M964 0v12"/><path d="M984 0v12"/><path d="M1004 0v12"/><path d="M1024 0v30"/><path d="M1044 0v12"/><path d="M1064 0v12"/><path d="M1084 0v12"/><path d="M1104 0v12"/><path d="M1124 0v20"/><path d="M1144 0v12"/><path d="M1164 0v12"/><path d="M1184 0v12"/><path d="M1204 0v12"/><path d="M1224 0v30"/></g><g fill="#1E2320" font-family="Archivo, sans-serif" font-weight="800" font-size="20"><text x="29" y="46">0</text><text x="42" y="46" class="u">m</text><text x="229" y="46">1</text><text x="242" y="46" class="u">m</text><text x="429" y="46">2</text><text x="442" y="46" class="u">m</text><text x="629" y="46">3</text><text x="642" y="46" class="u">m</text><text x="829" y="46">4</text><text x="842" y="46" class="u">m</text><text x="1029" y="46">5</text><text x="1042" y="46" class="u">m</text><text x="1229" y="46">6</text><text x="1242" y="46" class="u">m</text></g></svg>
+      </div>
     </section>
 
     <!-- The PrysReg tool: one question at a time -->
@@ -259,16 +312,16 @@
       <div class="q" data-q="wat" hidden>
         <h2 tabindex="-1">Wat bou jy?</h2>
         <div class="q__body" role="group" aria-label="Wat bou jy?" data-field="job">
-          <button type="button" class="chip" data-value="kitchen" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Kombuis</span></button>
-          <button type="button" class="chip" data-value="bedroom" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Slaapkamer-kaste</span></button>
-          <button type="button" class="chip" data-value="vanity" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Badkamer-vanity</span></button>
+          <button type="button" class="chip" data-value="kitchen" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Kombuis</span><svg class="chip__art" viewBox="0 0 56 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="50" height="11" rx="1"/><path d="M19.5 3v11M36.5 3v11"/><rect x="3" y="22" width="50" height="15" rx="1"/><path d="M1 22h54M19.5 22v15M36.5 22v15M14 27v4M42 27v4M25 27h6"/></svg></button>
+          <button type="button" class="chip" data-value="bedroom" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Slaapkamer-kaste</span><svg class="chip__art" viewBox="0 0 56 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="38" height="36" rx="1"/><path d="M28 2v36M9 9h38M24 20v6M32 20v6"/></svg></button>
+          <button type="button" class="chip" data-value="vanity" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Badkamer-vanity</span><svg class="chip__art" viewBox="0 0 56 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M28 3v5h5"/><path d="M8 16h40c0 4-3 6-7 6H15c-4 0-7-2-7-6z"/><rect x="11" y="22" width="34" height="16" rx="1"/><path d="M28 22v16M24 28v4M32 28v4"/></svg></button>
         </div>
       </div>
 
       <!-- c. Grootte -->
       <div class="q" data-q="grootte" hidden>
         <h2 tabindex="-1">Hoe groot is dit?</h2>
-        <p class="q__hint" id="size-hint">Gebruik die + en - knoppies, of tik die getal in.</p>
+        <p class="q__hint" id="size-hint">Gebruik die knoppies, of tik die getal in.</p>
         <div class="q__body">
           <div class="stepper" data-job="kitchen">
             <label for="base">Onderkaste (langs die vloer)</label>
@@ -314,9 +367,9 @@
       <div class="q" data-q="materiaal" hidden>
         <h2 tabindex="-1">Watter materiaal?</h2>
         <div class="q__body" role="group" aria-label="Materiaal" data-field="material">
-          <button type="button" class="chip" data-value="melamine" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Melamien</span><span class="chip__line">Bord met 'n harde, gladde laag. Baie kleure en houtpatrone. Hou 10 tot 15 jaar.</span></button>
-          <button type="button" class="chip" data-value="pu" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Gespuit (PU)</span><span class="chip__line">Bord wat glad gespuit word, mat of blink. Lyk modern. Hou 15 tot 20 jaar.</span></button>
-          <button type="button" class="chip" data-value="wood" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Soliede hout</span><span class="chip__line">Regte hout met sy eie grein. Lyk warm en klassiek. Hou 25 jaar en langer.</span></button>
+          <button type="button" class="chip chip--swatch" data-value="melamine" aria-pressed="false"><span class="swatch-wrap"><svg class="swatch" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="7" fill="#EEEAE3"/><rect x="0.5" y="0.5" width="43" height="43" rx="6.5" fill="none" stroke="#000" stroke-opacity="0.1"/></svg><span class="swatch-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span class="chip__name">Melamien</span><span class="chip__line">Bord met 'n harde, gladde laag. Baie kleure en houtpatrone. Hou 10 tot 15 jaar.</span></button>
+          <button type="button" class="chip chip--swatch" data-value="pu" aria-pressed="false"><span class="swatch-wrap"><svg class="swatch" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="7" fill="#D9D4CB"/><path d="M0 30L30 0h8L0 38z" fill="#FFFFFF" fill-opacity="0.55"/><rect x="0.5" y="0.5" width="43" height="43" rx="6.5" fill="none" stroke="#000" stroke-opacity="0.1"/></svg><span class="swatch-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span class="chip__name">Gespuit (PU)</span><span class="chip__line">Bord wat glad gespuit word, mat of blink. Lyk modern. Hou 15 tot 20 jaar.</span></button>
+          <button type="button" class="chip chip--swatch" data-value="wood" aria-pressed="false"><span class="swatch-wrap"><svg class="swatch" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="7" fill="#B9814F"/><g fill="none" stroke="#8E5A31" stroke-width="1.6" stroke-linecap="round"><path d="M-2 8c10-3 16 4 24 1s14-4 24 0"/><path d="M-2 19c9 2 15-4 23-1s15 5 25 1"/><path d="M-2 30c11-3 15 3 24 0s13-3 24 1"/><path d="M4 40c8-2 14 2 22-1"/></g><rect x="0.5" y="0.5" width="43" height="43" rx="6.5" fill="none" stroke="#000" stroke-opacity="0.1"/></svg><span class="swatch-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span class="chip__name">Soliede hout</span><span class="chip__line">Regte hout met sy eie grein. Lyk warm en klassiek. Hou 25 jaar en langer.</span></button>
         </div>
       </div>
 
@@ -339,6 +392,7 @@
       <h2 class="result__title" id="result-title" tabindex="-1">Jou Regte Prys</h2>
       <div aria-live="polite" id="result-live">
         <div class="card price-card">
+          <p class="stamp" aria-hidden="true">REGVERDIG</p>
           <p class="brand">Prys<b>Reg</b></p>
           <p class="summary" id="summary"></p>
           <p class="fair" id="fair"></p>
@@ -346,15 +400,16 @@
           <p class="split-title">Waarheen gaan elke rand</p>
           <ul class="rows" id="rows"></ul>
           <p class="total"><span>Totaal</span><span id="total"></span></p>
+          <svg class="tear" viewBox="0 0 400 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h400v2l-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10z" fill="#FFFBF4"/></svg>
         </div>
       </div>
 
       <div class="redlights">
         <h3>Rooi Ligte</h3>
         <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg><span>Is 'n kwotasie onder <b id="threshold"></b>? Vra hoekom.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg><span>Moet nooit meer as 50% deposito betaal nie.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg><span>Kry altyd 'n skriftelike kwotasie.</span></li>
+          <li><span class="light" aria-hidden="true"></span><span>Is 'n kwotasie onder <b id="threshold"></b>? Vra hoekom.</span></li>
+          <li><span class="light" aria-hidden="true"></span><span>Moet nooit meer as 50% deposito betaal nie.</span></li>
+          <li><span class="light" aria-hidden="true"></span><span>Kry altyd 'n skriftelike kwotasie.</span></li>
         </ul>
       </div>
 
@@ -681,6 +736,9 @@
 
     markTown();
     show(0, true);
+    // The hero tape measure unrolls once
+    document.documentElement.classList.add("js-ready");
+    requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.add("is-in"); }); });
   })();
 </script>
 </body>
