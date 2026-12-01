@@ -245,6 +245,28 @@
   .redlights li { grid-template-columns: 16px 1fr; gap: 12px; }
   .light { width: 14px; height: 14px; margin-top: 5px; border-radius: var(--r-pill); background: #C2361F; box-shadow: 0 0 0 3px #F6D9D2; }
 
+  /* Size: pick a picture */
+  .chip.chip--size { grid-template-columns: 24px 1fr 64px; align-items: center; }
+  .chip--size .chip__dot { grid-row: 1; }
+  .size-art { grid-column: 3; grid-row: 1 / span 3; width: 64px; height: 44px; color: var(--muted); transition: color 150ms ease; }
+  .chip[aria-pressed="true"] .size-art { color: var(--rust); }
+  .chip__m { grid-column: 2; font-size: 14px; line-height: 20px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .measured { margin-top: 12px; padding: 16px; border-radius: 14px; background: var(--sand); display: grid; gap: 16px; }
+  .measured__tip { font-size: 15px; line-height: 22px; color: var(--muted); }
+
+  /* Materials: what it costs, in R's */
+  .chip--swatch .swatch-wrap { grid-row: span 3; }
+  .cost { grid-column: 2; display: inline-flex; align-items: baseline; gap: 8px; margin-top: 4px; font-size: 14px; line-height: 20px; font-weight: 700; color: var(--olive); }
+  .cost b { color: var(--rust); letter-spacing: 0.06em; }
+  .cost i { font-style: normal; color: var(--line); letter-spacing: 0.06em; }
+
+  /* Extras: drawing plus what it adds */
+  .chip.chip--extra { grid-template-columns: 24px 1fr 40px; }
+  .chip--extra .chip__dot { grid-row: 1; }
+  .chip__art--sm { grid-column: 3; grid-row: 1 / span 3; width: 40px; height: 36px; }
+  .chip__add { grid-column: 2; font-size: 14px; line-height: 20px; font-weight: 700; color: var(--rust-deep); font-variant-numeric: tabular-nums; }
+  .chip__add:empty { display: none; }
+
   @media (hover: hover) and (pointer: fine) {
     .btn--main:hover:not(:disabled) { background: var(--rust-deep); }
     .btn--line:hover:not(:disabled) { background: #FBEFE9; }
@@ -278,7 +300,7 @@
     <section class="hero" aria-labelledby="hero-title">
       <span class="tape" id="tape">UPINGTON HUISEIENAARS:</span>
       <h1 id="hero-title">Wat behoort jou kaste <em>regtig</em> te kos?</h1>
-      <p>Weet die volle prys (materiaal, arbeid en installasie) voordat jy met enige bouer praat. Gratis. 60 sekondes.</p>
+      <p>Weet die volle prys (materiaal, arbeid en installasie) voordat jy met enige bouer praat. Gratis. 60 sekondes. Geen maatband nodig nie.</p>
       <a class="btn btn--main" href="#toets" id="start">Begin die PrysReg-toets
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
       </a>
@@ -318,11 +340,23 @@
         </div>
       </div>
 
-      <!-- c. Grootte -->
+      <!-- c. Grootte: pick a picture, no tape measure needed -->
       <div class="q" data-q="grootte" hidden>
         <h2 tabindex="-1">Hoe groot is dit?</h2>
-        <p class="q__hint" id="size-hint">Gebruik die knoppies, of tik die getal in.</p>
-        <div class="q__body">
+        <p class="q__hint">Kies die prentjie wat die naaste lyk. Jy hoef nie te meet nie: die vakman meet self voor jou vaste prys.</p>
+        <div class="q__body" role="group" aria-label="Grootte" id="size-picks">
+          <button type="button" class="chip chip--size" data-job="kitchen" data-size="s" data-base="2.5" data-wall="1.5" data-label="klein kombuis (een muur)" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Klein</span><span class="chip__line">Kaste teen een muur, soos in 'n woonstel.</span><span class="chip__m">omtrent 2,5 m</span><svg class="size-art" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="2" width="60" height="40" rx="3" stroke-width="1.5" stroke-dasharray="3 4"/><path d="M2 2h42v10H2z" fill="currentColor" fill-opacity=".22"/></svg></button>
+          <button type="button" class="chip chip--size" data-job="kitchen" data-size="m" data-base="4" data-wall="3" data-label="middel kombuis (L-vorm)" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Middel</span><span class="chip__line">Twee mure in 'n hoek. Die meeste huise.</span><span class="chip__m">omtrent 4 m</span><svg class="size-art" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="2" width="60" height="40" rx="3" stroke-width="1.5" stroke-dasharray="3 4"/><path d="M2 2h48v10H12v30H2z" fill="currentColor" fill-opacity=".22"/></svg></button>
+          <button type="button" class="chip chip--size" data-job="kitchen" data-size="l" data-base="6" data-wall="4" data-label="groot kombuis (U-vorm)" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Groot</span><span class="chip__line">Drie mure, of 'n kombuis met 'n eiland.</span><span class="chip__m">omtrent 6 m</span><svg class="size-art" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="2" width="60" height="40" rx="3" stroke-width="1.5" stroke-dasharray="3 4"/><path d="M2 2h60v40H52V12H12v30H2z" fill="currentColor" fill-opacity=".22"/></svg></button>
+          <button type="button" class="chip chip--size" data-job="bedroom" data-size="s" data-width="1.2" data-label="klein kas (2 deure)" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Klein</span><span class="chip__line">2 deure. Vir een persoon of 'n kinderkamer.</span><span class="chip__m">omtrent 1,2 m</span><svg class="size-art" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 41h60"/><rect x="22" y="4" width="20" height="35" rx="1"/><path d="M32 4v35M30 20v5M34 20v5"/></svg></button>
+          <button type="button" class="chip chip--size" data-job="bedroom" data-size="m" data-width="2.4" data-label="middel kas (4 deure)" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Middel</span><span class="chip__line">4 deure. Die meeste hoofslaapkamers.</span><span class="chip__m">omtrent 2,4 m</span><svg class="size-art" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 41h60"/><rect x="14" y="4" width="36" height="35" rx="1"/><path d="M23 4v35M32 4v35M41 4v35M21 20v5M25 20v5M39 20v5M43 20v5"/></svg></button>
+          <button type="button" class="chip chip--size" data-job="bedroom" data-size="l" data-width="3.6" data-label="groot kas (6 deure)" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Groot</span><span class="chip__line">6 deure of meer. Die hele muur.</span><span class="chip__m">omtrent 3,6 m</span><svg class="size-art" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 41h60"/><rect x="5" y="4" width="54" height="35" rx="1"/><path d="M14 4v35M23 4v35M32 4v35M41 4v35M50 4v35M12 20v5M16 20v5M30 20v5M34 20v5M48 20v5M52 20v5"/></svg></button>
+          <button type="button" class="chip chip--size" data-job="vanity" data-size="s" data-units="1" data-label="een wasbak" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Een wasbak</span><span class="chip__line">Die gewone badkamer.</span><svg class="size-art" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 17h36"/><rect x="17" y="17" width="30" height="23" rx="1"/><path d="M32 17v23"/><ellipse cx="32" cy="13" rx="8" ry="2.5"/><path d="M32 4v6"/></svg></button>
+          <button type="button" class="chip chip--size" data-job="vanity" data-size="m" data-units="2" data-label="twee wasbakke" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Twee wasbakke</span><span class="chip__line">Langs mekaar, vir 'n paartjie.</span><svg class="size-art" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 17h56"/><rect x="7" y="17" width="50" height="23" rx="1"/><path d="M24 17v23M40 17v23"/><ellipse cx="20" cy="13" rx="7" ry="2.5"/><ellipse cx="44" cy="13" rx="7" ry="2.5"/><path d="M20 4v6M44 4v6"/></svg></button>
+          <button type="button" class="chip chip--size" data-job-not="vanity" data-size="custom"  data-label="" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Ek het self gemeet</span><span class="chip__line">Tik jou eie mates in.</span><svg class="size-art" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="22" r="13"/><circle cx="20" cy="22" r="4"/><path d="M33 29h28v7H33"/><path d="M41 29v3M48 29v3M55 29v3"/></svg></button>
+          <button type="button" class="chip chip--size" data-job="vanity" data-size="custom" data-units="3" data-label="" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Meer as twee</span><span class="chip__line">Tik in hoeveel.</span><svg class="size-art" viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 17h60"/><rect x="4" y="17" width="56" height="23" rx="1"/><path d="M22 17v23M42 17v23"/><ellipse cx="13" cy="13" rx="5" ry="2"/><ellipse cx="32" cy="13" rx="5" ry="2"/><ellipse cx="51" cy="13" rx="5" ry="2"/></svg></button>
+        </div>
+        <div class="measured" id="measured" hidden>
           <div class="stepper" data-job="kitchen">
             <label for="base">Onderkaste (langs die vloer)</label>
             <div class="stepper__row">
@@ -351,37 +385,45 @@
             <label for="units">Hoeveel vanity-eenhede?</label>
             <div class="stepper__row">
               <button type="button" data-step="-1" data-for="units" aria-label="Minder eenhede"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
-              <div class="stepper__field"><input id="units" type="text" inputmode="numeric" value="1" data-min="1" data-max="6" aria-describedby="size-hint"><span class="stepper__unit" aria-hidden="true">&times;</span></div>
+              <div class="stepper__field"><input id="units" type="text" inputmode="numeric" value="1" data-min="1" data-max="6" ><span class="stepper__unit" aria-hidden="true">&times;</span></div>
               <button type="button" data-step="1" data-for="units" aria-label="Meer eenhede"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
             </div>
           </div>
-          <details class="tip" data-job-not="vanity">
-            <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Hoe meet ek?</summary>
-            <p>Meet met 'n maatband langs die muur waar die kaste kom, in meter.</p>
-          </details>
+          <p class="measured__tip" id="size-hint" data-job-not="vanity">Meet langs die muur waar die kaste kom. Geen maatband nie? Een groot tree is omtrent 1 meter, en 'n gewone kasdeur is omtrent 'n halwe meter breed.</p>
+          <button type="button" class="btn btn--main btn--block" data-next>Volgende</button>
         </div>
-        <button type="button" class="btn btn--main btn--block next" data-next>Volgende</button>
       </div>
 
       <!-- d. Materiaal -->
       <div class="q" data-q="materiaal" hidden>
-        <h2 tabindex="-1">Watter materiaal?</h2>
+        <h2 tabindex="-1">Watter soort kaste?</h2>
+        <p class="q__hint">Hoe die deure lyk en voel. Nie seker nie? Kies "Ek weet nie".</p>
         <div class="q__body" role="group" aria-label="Materiaal" data-field="material">
-          <button type="button" class="chip chip--swatch" data-value="melamine" aria-pressed="false"><span class="swatch-wrap"><svg class="swatch" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="7" fill="#EEEAE3"/><rect x="0.5" y="0.5" width="43" height="43" rx="6.5" fill="none" stroke="#000" stroke-opacity="0.1"/></svg><span class="swatch-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span class="chip__name">Melamien</span><span class="chip__line">Bord met 'n harde, gladde laag. Baie kleure en houtpatrone. Hou 10 tot 15 jaar.</span></button>
-          <button type="button" class="chip chip--swatch" data-value="pu" aria-pressed="false"><span class="swatch-wrap"><svg class="swatch" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="7" fill="#D9D4CB"/><path d="M0 30L30 0h8L0 38z" fill="#FFFFFF" fill-opacity="0.55"/><rect x="0.5" y="0.5" width="43" height="43" rx="6.5" fill="none" stroke="#000" stroke-opacity="0.1"/></svg><span class="swatch-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span class="chip__name">Gespuit (PU)</span><span class="chip__line">Bord wat glad gespuit word, mat of blink. Lyk modern. Hou 15 tot 20 jaar.</span></button>
-          <button type="button" class="chip chip--swatch" data-value="wood" aria-pressed="false"><span class="swatch-wrap"><svg class="swatch" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="7" fill="#B9814F"/><g fill="none" stroke="#8E5A31" stroke-width="1.6" stroke-linecap="round"><path d="M-2 8c10-3 16 4 24 1s14-4 24 0"/><path d="M-2 19c9 2 15-4 23-1s15 5 25 1"/><path d="M-2 30c11-3 15 3 24 0s13-3 24 1"/><path d="M4 40c8-2 14 2 22-1"/></g><rect x="0.5" y="0.5" width="43" height="43" rx="6.5" fill="none" stroke="#000" stroke-opacity="0.1"/></svg><span class="swatch-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span class="chip__name">Soliede hout</span><span class="chip__line">Regte hout met sy eie grein. Lyk warm en klassiek. Hou 25 jaar en langer.</span></button>
+          <button type="button" class="chip chip--swatch" data-value="melamine" aria-pressed="false"><span class="swatch-wrap"><svg class="swatch" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="7" fill="#EEEAE3"/><rect x="0.5" y="0.5" width="43" height="43" rx="6.5" fill="none" stroke="#000" stroke-opacity="0.1"/></svg><span class="swatch-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span class="chip__name">Gladde bord (melamien)</span><span class="chip__line">Wat die meeste huise het. Vee maklik skoon, baie kleure en houtpatrone. Hou 10 tot 15 jaar.</span><span class="cost"><span aria-hidden="true"><b>R</b><i>RR</i></span>Bekostigbaar</span></button>
+          <button type="button" class="chip chip--swatch" data-value="pu" aria-pressed="false"><span class="swatch-wrap"><svg class="swatch" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="7" fill="#D9D4CB"/><path d="M0 30L30 0h8L0 38z" fill="#FFFFFF" fill-opacity="0.55"/><rect x="0.5" y="0.5" width="43" height="43" rx="6.5" fill="none" stroke="#000" stroke-opacity="0.1"/></svg><span class="swatch-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span class="chip__name">Gespuite verf (PU)</span><span class="chip__line">Glad geverf, soos 'n motor se verf. Mat of blink, enige kleur. Hou 15 tot 20 jaar.</span><span class="cost"><span aria-hidden="true"><b>RR</b><i>R</i></span>Middel</span></button>
+          <button type="button" class="chip chip--swatch" data-value="wood" aria-pressed="false"><span class="swatch-wrap"><svg class="swatch" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="7" fill="#B9814F"/><g fill="none" stroke="#8E5A31" stroke-width="1.6" stroke-linecap="round"><path d="M-2 8c10-3 16 4 24 1s14-4 24 0"/><path d="M-2 19c9 2 15-4 23-1s15 5 25 1"/><path d="M-2 30c11-3 15 3 24 0s13-3 24 1"/><path d="M4 40c8-2 14 2 22-1"/></g><rect x="0.5" y="0.5" width="43" height="43" rx="6.5" fill="none" stroke="#000" stroke-opacity="0.1"/></svg><span class="swatch-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span class="chip__name">Regte hout</span><span class="chip__line">Soliede hout met sy eie grein. Warm en klassiek. Hou 25 jaar en langer.</span><span class="cost"><span aria-hidden="true"><b>RRR</b><i></i></span>Premium</span></button>
+          <button type="button" class="chip chip--swatch" data-value="unsure" aria-pressed="false"><span class="swatch-wrap"><svg class="swatch" viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="7" fill="#FFFBF4" stroke="#5C5A52" stroke-width="2" stroke-dasharray="4 4"/><text x="22" y="30" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="22" fill="#5C5A52">?</text></svg><span class="swatch-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span><span class="chip__name">Ek weet nie</span><span class="chip__line">Geen probleem. Ons skat dit op die gewildste keuse, en die vakman wys jou monsters.</span></button>
         </div>
       </div>
 
       <!-- e. Ekstras -->
       <div class="q" data-q="ekstras" hidden>
         <h2 tabindex="-1">Enige ekstras?</h2>
-        <p class="q__hint">Tik op alles wat jy wil hê. Of gaan net aan.</p>
+        <p class="q__hint">Tik op alles wat jy wil hê, en sien wat dit byvoeg. Of gaan net aan.</p>
         <div class="q__body" role="group" aria-label="Ekstras">
-          <button type="button" class="chip chip--square" data-toggle="softClose" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Soft-close</span><span class="chip__line">Deure en laaie wat saggies toegaan.</span></button>
-          <button type="button" class="chip chip--square" data-toggle="removal" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Ou kaste verwyder</span><span class="chip__line">Ons haal die ou kaste uit en vat dit weg.</span></button>
-          <button type="button" class="chip chip--square" data-toggle="stone" data-only="kitchen" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Granite/quartz blad</span><span class="chip__line">In plaas van 'n gewone postform-blad.</span></button>
-          <button type="button" class="chip chip--square" data-toggle="sliding" data-only="bedroom" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Skuifdeure</span><span class="chip__line">Deure wat oopskuif in plaas van oopswaai.</span></button>
+          <button type="button" class="chip chip--square chip--extra" data-toggle="softClose" data-msg="soft-close" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Deure wat nie klap nie</span><span class="chip__line">Soft-close: deure en laaie gaan saggies toe.</span><span class="chip__add"></span><svg class="chip__art chip__art--sm" viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="14" y="3" width="22" height="30" rx="1"/><path d="M31 15v6"/><path d="M9 8c-5 6-5 14 0 20"/><path d="M5 25l4 3 1-5"/></svg></button>
+          <button type="button" class="chip chip--square chip--extra" data-toggle="removal" data-msg="ou kaste verwyder" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Haal my ou kaste uit</span><span class="chip__line">Ons haal dit uit en vat dit weg.</span><span class="chip__add"></span><svg class="chip__art chip__art--sm" viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="10" width="20" height="22" rx="1"/><path d="M3 18h20M10 14h6"/><path d="M26 21h11M32 16l5 5-5 5"/></svg></button>
+          <button type="button" class="chip chip--square chip--extra" data-toggle="handles" data-msg="mooier handvatsels" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Mooier handvatsels</span><span class="chip__line">Lang metaal-handvatsels in plaas van gewone knoppies.</span><span class="chip__add"></span><svg class="chip__art chip__art--sm" viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="22" height="30" rx="1"/><path d="M25 9v18" stroke-width="3.5"/></svg></button>
+          <button type="button" class="chip chip--square chip--extra" data-toggle="led" data-msg="LED-liggies" data-only="kitchen bedroom" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Liggies onder die kaste</span><span class="chip__line">'n LED-strook wat die werkblad of die kas binne verlig.</span><span class="chip__add"></span><svg class="chip__art chip__art--sm" viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="34" height="11" rx="1"/><path d="M7 18l-3 7M20 18v8M33 18l3 7"/><path d="M3 32h34"/></svg></button>
+          <button type="button" class="chip chip--square chip--extra" data-toggle="stone" data-msg="klip-werkblad" data-only="kitchen" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Klip-werkblad</span><span class="chip__line">Graniet of kwarts in plaas van die gewone werkblad. Hou vir altyd.</span><span class="chip__add"></span><svg class="chip__art chip__art--sm" viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h36v8H2z"/><path d="M5 25v8M35 25v8"/><circle cx="9" cy="17" r=".8" fill="currentColor"/><circle cx="17" cy="16" r=".8" fill="currentColor"/><circle cx="24" cy="18" r=".8" fill="currentColor"/><circle cx="31" cy="16" r=".8" fill="currentColor"/></svg></button>
+          <button type="button" class="chip chip--square chip--extra" data-toggle="potDrawers" data-msg="pot-laaie" data-only="kitchen" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Diep pot-laaie</span><span class="chip__line">Groot laaie vir potte en panne, in plaas van rakke.</span><span class="chip__add"></span><svg class="chip__art chip__art--sm" viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="6" y="3" width="28" height="30" rx="1"/><path d="M6 13h28M6 23h28M16 8h8M16 18h8M16 28h8"/></svg></button>
+          <button type="button" class="chip chip--square chip--extra" data-toggle="glass" data-msg="glasdeure bo" data-only="kitchen" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Glasdeure bo</span><span class="chip__line">Twee bokas-deure met glas, vir jou mooi borde en glase.</span><span class="chip__add"></span><svg class="chip__art chip__art--sm" viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="34" height="26" rx="1"/><path d="M20 4v26"/><path d="M8 15l6-6M25 15l6-6M9 20l3-3M26 20l3-3"/></svg></button>
+          <button type="button" class="chip chip--square chip--extra" data-toggle="sliding" data-msg="skuifdeure" data-only="bedroom" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Skuifdeure</span><span class="chip__line">Deure wat opsy skuif. Goed vir 'n klein kamer.</span><span class="chip__add"></span><svg class="chip__art chip__art--sm" viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="19" height="30" rx="1"/><rect x="18" y="3" width="19" height="30" rx="1"/><path d="M7 18h9M10 15l-3 3 3 3"/></svg></button>
+          <button type="button" class="chip chip--square chip--extra" data-toggle="mirror" data-msg="spieël op deur" data-only="bedroom" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Spieël op die deur</span><span class="chip__line">'n Volle-lengte spieël op een deur.</span><span class="chip__add"></span><svg class="chip__art chip__art--sm" viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="22" height="32" rx="1"/><ellipse cx="20" cy="18" rx="6" ry="11"/><path d="M17 12l3-3"/></svg></button>
+          <button type="button" class="chip chip--square chip--extra" data-toggle="innerDrawers" data-msg="laaie binne" data-only="bedroom" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Laaie binne die kas</span><span class="chip__line">Vir sokkies, onderklere en juwele.</span><span class="chip__add"></span><svg class="chip__art chip__art--sm" viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="32" height="30" rx="1"/><path d="M10 19h20v14M10 26h20M18 22h4M18 29h4"/><path d="M10 19v14"/></svg></button>
+          <button type="button" class="chip chip--square chip--extra" data-toggle="shoes" data-msg="skoenrak" data-only="bedroom" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Skoenrak</span><span class="chip__line">Skuins rakke onder in die kas vir skoene.</span><span class="chip__add"></span><svg class="chip__art chip__art--sm" viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 30h34"/><path d="M5 26h13c2 0 3-1 3-3l-5-1-3-4H7z"/><path d="M21 22h11c2 0 3-1 3-3l-5-1-3-4h-6z"/></svg></button>
+          <button type="button" class="chip chip--square chip--extra" data-toggle="vanityStone" data-msg="klip-blad" data-only="vanity" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Klip-blad bo-op</span><span class="chip__line">Graniet of kwarts om die wasbak.</span><span class="chip__add"></span><svg class="chip__art chip__art--sm" viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 13h36v6H2z"/><ellipse cx="20" cy="13" rx="7" ry="2"/><rect x="5" y="19" width="30" height="14" rx="1"/><circle cx="10" cy="16" r=".8" fill="currentColor"/><circle cx="30" cy="16" r=".8" fill="currentColor"/></svg></button>
+          <button type="button" class="chip chip--square chip--extra" data-toggle="mirrorCab" data-msg="spieëlkas" data-only="vanity" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Spieëlkas bo die wasbak</span><span class="chip__line">'n Spieël wat oopmaak, met rakke agter.</span><span class="chip__add"></span><svg class="chip__art chip__art--sm" viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="8" y="2" width="24" height="18" rx="1"/><path d="M20 2v18M13 8l3-3M25 8l3-3"/><path d="M6 27h28M14 27c0 3 3 4 6 4s6-1 6-4"/></svg></button>
         </div>
         <button type="button" class="btn btn--main btn--block next" id="show">Wys my regte prys</button>
       </div>
@@ -419,8 +461,8 @@
         <ul>
           <li><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Soort bord en die kleur</span></li>
           <li><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Soort deure</span></li>
-          <li><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Die blad</span></li>
-          <li><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Skarniere en laailopers</span></li>
+          <li><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Die werkblad</span></li>
+          <li><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Skarniere en laailopers (wat deure en laaie laat werk)</span></li>
           <li><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Installasie</span></li>
           <li><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Verwydering van ou kaste</span></li>
           <li><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Begin- en klaardatum</span></li>
@@ -490,6 +532,17 @@
     softClose: 0.08,                                  // +8% of materials // TODO: confirm with pros
     removal: 1500,                                    // flat // TODO: confirm with pros
     install: { upington: 1200, kimberley: 1500, bloemfontein: 1800 }, // installation and transport // TODO: confirm with pros
+    extras: {                                         // TODO: confirm all with pros
+      handles: 0.06,                                  // longer metal handles: +6% of materials
+      ledPerMetre: 450, ledMin: 1200,                 // LED strip under wall cupboards / inside the wardrobe
+      potDrawers: 2800,                               // kitchen: one bank of deep pot drawers
+      glassDoors: 1600,                               // kitchen: two glass wall-cupboard doors
+      mirrorDoor: 1500,                               // bedroom: full-length mirror on one door
+      innerDrawers: 1800,                             // bedroom: set of drawers inside
+      shoeRack: 900,                                  // bedroom
+      vanityStone: 2200,                              // vanity: stone top, per unit
+      mirrorCabinet: 2400                             // vanity: mirror cabinet above the basin
+    },
     range: { low: 0.9, high: 1.15, redLight: 0.7 }    // TODO: confirm with pros
   };
   var PRICES_UPDATED = "[MAAND JAAR]";   // TODO: set the month the prices were confirmed
@@ -500,7 +553,7 @@
     var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var TOWNS = { upington: "Upington", kimberley: "Kimberley", bloemfontein: "Bloemfontein" };
     var JOBS = { kitchen: "kombuis", bedroom: "slaapkamer-kaste", vanity: "badkamer-vanity" };
-    var MATERIALS = { melamine: "melamien", pu: "gespuit (PU)", wood: "soliede hout" };
+    var MATERIALS = { melamine: "melamien", pu: "gespuit (PU)", wood: "soliede hout", unsure: "weet nie (geskat as melamien)" };
     var ORDER = ["dorp", "wat", "grootte", "materiaal", "ekstras"];
 
     var townParam = ((location.search.match(/[?&]dorp=([a-z]+)/i) || [])[1] || "").toLowerCase();
@@ -508,8 +561,9 @@
       town: TOWNS[townParam] ? townParam : "upington",
       job: "", material: "",
       base: 3, wall: 2, width: 2.4, units: 1,
-      softClose: false, removal: false, stone: false, sliding: false
+      sizePick: "", sizeLabel: ""
     };
+    document.querySelectorAll("[data-toggle]").forEach(function (b) { state[b.getAttribute("data-toggle")] = false; });
     var current = 0;
     var tool = document.getElementById("toets");
     var qs = ORDER.map(function (id) { return tool.querySelector('[data-q="' + id + '"]'); });
@@ -524,27 +578,39 @@
 
     /* ---------- The sum ---------- */
     function calc(s) {
-      var c = CONFIG, mat = 0, lab = 0, top = 0, extras = 0;
+      var c = CONFIG, X = c.extras, mat = 0, lab = 0, top = 0, extras = 0;
+      var m = c.bedroom[s.material] ? s.material : "melamine";   // "Ek weet nie" is priced as melamine
       if (s.job === "kitchen") {
-        var k = c.kitchenBase[s.material];
+        var k = c.kitchenBase[m];
         mat = k.materials * s.base + k.materials * c.wallFactor * s.wall;
         lab = k.labour * s.base + k.labour * c.wallFactor * s.wall;
         top = (s.stone ? c.countertop.stone : c.countertop.postform) * s.base;
       } else if (s.job === "bedroom") {
-        var b = c.bedroom[s.material] * s.width;
+        var b = c.bedroom[m] * s.width;
         mat = b * c.split.materials; lab = b * c.split.labour;
         if (s.sliding) extras += b * c.slidingDoors;
+        if (s.mirror) extras += X.mirrorDoor;
+        if (s.innerDrawers) extras += X.innerDrawers;
+        if (s.shoes) extras += X.shoeRack;
       } else {
-        var v = c.vanity[s.material] * s.units;
+        var v = c.vanity[m] * s.units;
         mat = v * c.split.materials; lab = v * c.split.labour;
+        if (s.vanityStone) extras += X.vanityStone * s.units;
+        if (s.mirrorCab) extras += X.mirrorCabinet;
       }
+      if (s.job === "kitchen") {
+        if (s.potDrawers) extras += X.potDrawers;
+        if (s.glass) extras += X.glassDoors;
+      }
+      if (s.led) extras += Math.max(X.ledMin, X.ledPerMetre * (s.job === "kitchen" ? (s.wall || s.base) : s.width));
+      if (s.handles) extras += mat * X.handles;
       if (s.softClose) extras += mat * c.softClose;
       if (s.removal) extras += c.removal;
       var install = c.install[s.town];
       var total = mat + lab + top + extras + install;
 
       var rows = [{ key: "Materiaal", v: mat }, { key: "Arbeid", v: lab }];
-      if (s.job === "kitchen") rows.push({ key: "Blad", v: top });
+      if (s.job === "kitchen") rows.push({ key: "Werkblad", v: top });
       if (extras > 0) rows.push({ key: "Ekstras", v: extras });
       rows.push({ key: "Installasie", v: install });
       // Rows are shown to the nearest R100; nudge the biggest row so they add up to the rounded total
@@ -554,21 +620,37 @@
       return { rows: rows, total: total, low: total * c.range.low, high: total * c.range.high, red: total * c.range.redLight };
     }
 
+    function picked(s) { return s.sizePick && s.sizePick !== "custom" && s.sizeLabel; }
     function sizeText(s) {
-      if (s.job === "kitchen") return metres(s.base) + " m onderkaste + " + metres(s.wall) + " m bokaste";
-      if (s.job === "bedroom") return metres(s.width) + " m muur";
-      return s.units + (s.units === 1 ? " eenheid" : " eenhede");
+      var lead = picked(s) ? s.sizeLabel + (s.job === "vanity" ? "" : ", omtrent ") : "";
+      if (s.job === "kitchen") return lead + metres(s.base) + " m onderkaste + " + metres(s.wall) + " m bokaste";
+      if (s.job === "bedroom") return lead + metres(s.width) + " m muur";
+      return lead || s.units + (s.units === 1 ? " eenheid" : " eenhede");
     }
     function summaryText(s) {
-      var size = s.job === "kitchen" ? metres(s.base) + " m kombuis" : s.job === "bedroom" ? metres(s.width) + " m slaapkamer-kaste" : s.units + " badkamer-vanity" + (s.units === 1 ? "" : "'s");
-      return size + " · " + MATERIALS[s.material] + " · " + TOWNS[s.town];
+      var size = picked(s) ? s.sizeLabel.charAt(0).toUpperCase() + s.sizeLabel.slice(1) + (s.job === "vanity" ? " vanity" : "")
+        : s.job === "kitchen" ? metres(s.base) + " m kombuis" : s.job === "bedroom" ? metres(s.width) + " m slaapkamer-kaste" : s.units + " badkamer-vanity" + (s.units === 1 ? "" : "'s");
+      var mat = s.material === "unsure" ? "melamien (geskat)" : MATERIALS[s.material];
+      return size + " · " + mat + " · " + TOWNS[s.town];
     }
+    function appliesTo(el, job) { var only = el.getAttribute("data-only"); return !only || only.split(" ").indexOf(job) > -1; }
     function extrasText(s) {
       var e = [];
-      if (s.softClose) e.push("soft-close");
-      if (s.removal) e.push("ou kaste verwyder");
-      if (s.job === "bedroom" && s.sliding) e.push("skuifdeure");
+      tool.querySelectorAll("[data-toggle]").forEach(function (b) {
+        var k = b.getAttribute("data-toggle");
+        if (k !== "stone" && s[k] && appliesTo(b, s.job)) e.push(b.getAttribute("data-msg"));
+      });
       return e.length ? e.join(", ") : "geen";
+    }
+    // Each extra shows what it adds to this job
+    function priceExtras() {
+      tool.querySelectorAll("[data-toggle]").forEach(function (b) {
+        var k = b.getAttribute("data-toggle"), out = b.querySelector(".chip__add");
+        if (!out || b.hidden || !state.material) return;
+        var on = Object.assign({}, state), off = Object.assign({}, state);
+        on[k] = true; off[k] = false;
+        out.textContent = "+ omtrent " + rand(calc(on).total - calc(off).total);
+      });
     }
 
     /* ---------- Moving between questions ---------- */
@@ -581,6 +663,7 @@
       countEl.textContent = "Vraag " + (n + 1) + " van " + ORDER.length;
       barEl.style.transform = "scaleX(" + (n + 1) / ORDER.length + ")";
       if (ORDER[n] === "grootte" || ORDER[n] === "ekstras") filterByJob();
+      if (ORDER[n] === "ekstras") priceExtras();
       if (quiet) return;
       q.querySelector("h2").focus({ preventScroll: true });
       var r = tool.getBoundingClientRect();
@@ -590,7 +673,7 @@
       tool.querySelectorAll("[data-job]").forEach(function (el) { el.hidden = el.getAttribute("data-job") !== state.job; });
       tool.querySelectorAll("[data-job-not]").forEach(function (el) { el.hidden = el.getAttribute("data-job-not") === state.job; });
       tool.querySelectorAll("[data-only]").forEach(function (el) {
-        var on = el.getAttribute("data-only") === state.job;
+        var on = appliesTo(el, state.job);
         el.hidden = !on;
         if (!on) { state[el.getAttribute("data-toggle")] = false; el.setAttribute("aria-pressed", "false"); }
       });
@@ -608,10 +691,34 @@
         state[field] = chip.getAttribute("data-value");
         group.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
         if (field === "town") document.getElementById("tape").textContent = TOWNS[state.town].toUpperCase() + " HUISEIENAARS:";
+        if (field === "job") resetSize();
         clearTimeout(advance);
         var at = current;
         advance = setTimeout(function () { if (current === at) show(at + 1); }, reduceMotion ? 120 : 280);
       });
+    });
+
+    // Size: tap the picture that looks closest. "Ek het self gemeet" opens the number boxes.
+    var sizeGroup = document.getElementById("size-picks"), measured = document.getElementById("measured");
+    function resetSize() {
+      state.sizePick = ""; state.sizeLabel = ""; measured.hidden = true;
+      sizeGroup.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+    }
+    sizeGroup.addEventListener("click", function (e) {
+      var chip = e.target.closest(".chip");
+      if (!chip) return;
+      sizeGroup.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+      state.sizePick = chip.getAttribute("data-size");
+      state.sizeLabel = chip.getAttribute("data-label") || "";
+      ["base", "wall", "width", "units"].forEach(function (k) {
+        var v = chip.getAttribute("data-" + k);
+        if (v !== null) writeNum(document.getElementById(k), parseFloat(v));
+      });
+      clearTimeout(advance);
+      if (state.sizePick === "custom") { measured.hidden = false; return; }
+      measured.hidden = true;
+      var at = current;
+      advance = setTimeout(function () { if (current === at) show(at + 1); }, reduceMotion ? 120 : 280);
     });
     function markTown() {
       tool.querySelectorAll('[data-field="town"] .chip').forEach(function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-value") === state.town ? "true" : "false"); });
@@ -623,6 +730,7 @@
         var k = b.getAttribute("data-toggle");
         state[k] = !state[k];
         b.setAttribute("aria-pressed", state[k] ? "true" : "false");
+        priceExtras();
       });
     });
 
@@ -709,7 +817,7 @@
         ". Werk: " + JOBS[state.job] +
         ". Grootte: " + sizeText(state) +
         ". Materiaal: " + MATERIALS[state.material] +
-        (state.job === "kitchen" ? ". Blad: " + (state.stone ? "granite/quartz" : "postform") : "") +
+        (state.job === "kitchen" ? ". Werkblad: " + (state.stone ? "klip (graniet/kwarts)" : "gewone (postform)") : "") +
         ". Ekstras: " + extrasText(state) +
         ". Regte prys: " + rand(r.total, true) +
         ". Regverdige reeks: " + rand(r.low, true) + " tot " + rand(r.high, true) + ".";
