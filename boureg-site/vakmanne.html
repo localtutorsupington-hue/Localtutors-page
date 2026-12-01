@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="af">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#55613F">
+<title>BouReg | Vir bouers en kontrakteurs in Upington</title>
+<meta name="description" content="Bou jy al 5+ jaar in Upington? BouReg stuur ernstige kliënte na net 2 Founding-vakmanne. Eerste 3 navrae gratis.">
+<link rel="icon" href="assets/boureg-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<script>
+  // DRAFT: not linked from the other pages and not deployed yet.
+  // Language before first paint: ?lang=, then this page's saved choice, else Afrikaans.
+  (function () {
+    var d = document.documentElement, l = "af";
+    var q = (location.search.match(/[?&]lang=(af|en)\b/) || [])[1];
+    try { var s = localStorage.getItem("boureg-lang:" + location.pathname); if (s === "af" || s === "en") l = s; } catch (err) {}
+    if (q) l = q;
+    d.lang = l;
+    d.classList.add("js");
+  })();
+</script>
+<link rel="stylesheet" href="assets/boureg.css">
+<style>
+  /* Contractor sign-up page. Olive marks the pros' side of BouReg, rust stays the one action colour. */
+  html[lang="af"] [data-l="en"], html[lang="en"] [data-l="af"] { display: none !important; }
+  body { background: var(--bone); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .header { background: var(--olive); border-bottom-color: transparent; }
+  .header.is-scrolled { border-bottom-color: #46502F; }
+  .brand { display: inline-flex; align-items: center; min-height: 44px; }
+  .brand { gap: 8px; text-decoration: none; }
+  .brand img { height: 32px; width: auto; }
+  .header .logo__word { font-size: 20px; line-height: 20px; }
+  .header .logo__sub { font-size: 7px; }
+  .pro-tag { margin-left: 8px; padding: 2px 8px; border-radius: var(--r-pill); background: var(--sun); color: var(--ink); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+  .header .lang { background: transparent; border-color: rgba(255, 251, 244, 0.4); }
+  .header .lang__btn { color: #E6E9DD; }
+  .header .lang__btn[aria-pressed="true"] { background: var(--bone); color: var(--ink); }
+
+  /* Hero: attention line, headline, sub, picture */
+  .pro-hero { background: var(--olive); color: var(--bone); padding: 24px 0 120px; }
+  .pro-hero__in { max-width: 640px; margin: 0 auto; display: grid; justify-items: center; gap: 16px; text-align: center; }
+  .attn {
+    display: inline-flex; align-items: flex-start; gap: 8px;
+    padding: 8px 12px; border-radius: var(--r-sm);
+    background: var(--ink); color: var(--bone);
+    font-size: 14px; line-height: 20px; font-weight: 600; text-align: left; text-wrap: balance;
+  }
+  .attn svg { width: 18px; height: 18px; flex: none; margin-top: 1px; color: var(--sun); }
+  .pro-hero h1 { font-size: 32px; line-height: 36px; }
+  .pro-hero h1 .soft { display: block; color: var(--sun); }
+  .pro-hero__sub { font-size: 18px; line-height: 28px; color: #E6E9DD; max-width: 560px; }
+  .badge-card {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 12px 16px; border-radius: var(--r-card);
+    background: var(--bone); color: var(--ink);
+    transform: rotate(-2deg);
+  }
+  .badge-card img { width: 40px; height: 40px; }
+  .badge-card strong { display: block; font-family: var(--font-head); font-stretch: 125%; font-weight: 800; font-size: 14px; line-height: 20px; letter-spacing: 0.08em; }
+  .badge-card span { font-size: 14px; line-height: 20px; color: var(--muted); text-align: left; }
+
+  /* Who should sign up + the form, overlapping the hero */
+  .signup { max-width: 600px; margin: -96px auto 0; padding: 0 16px; position: relative; }
+  .box { background: var(--bone); border: 1px solid var(--line); border-radius: var(--r-card); padding: 24px 16px; }
+  .who-for { margin-bottom: 16px; background: var(--sand); border: 0; }
+  .who-for h2 { font-family: var(--font-head); font-stretch: 125%; font-weight: 800; font-size: 14px; line-height: 20px; letter-spacing: 0.1em; text-transform: uppercase; padding-bottom: 12px; box-shadow: inset 0 -2px 0 var(--ink); }
+  .who-for ul { list-style: none; margin: 0; padding: 0; }
+  .who-for li { display: grid; grid-template-columns: 24px 1fr; gap: 4px 12px; padding: 14px 0; box-shadow: inset 0 -1px 0 var(--line); }
+  .who-for li:last-child { box-shadow: none; padding-bottom: 0; }
+  .tick { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 4px; background: var(--olive); color: var(--bone); grid-row: span 2; margin-top: 2px; }
+  .tick svg { width: 16px; height: 16px; }
+  .who-for strong { font-size: 18px; line-height: 28px; }
+  .who-for li span:last-child { color: var(--muted); }
+
+  .form-card h2 { font-family: var(--font-head); font-stretch: 112.5%; font-weight: 800; font-size: 24px; line-height: 32px; }
+  .form-card .lead-line { margin-top: 4px; color: var(--muted); }
+  .fields { margin-top: 20px; display: grid; gap: 16px; }
+  .label { display: block; margin-bottom: 8px; font-weight: 600; }
+  .field-err { margin-top: 8px; font-size: 14px; line-height: 20px; color: var(--rust-deep); font-weight: 600; }
+  .field-err:empty { display: none; }
+  .input[aria-invalid="true"] { border-color: var(--rust-deep); }
+  .ticks { margin-top: 20px; display: grid; gap: 4px; }
+  .consent { margin: 0 -12px; }
+  .spots { margin: 16px 0 12px; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 20px; }
+  .spots i { width: 10px; height: 10px; border-radius: var(--r-pill); background: var(--sun); flex: none; }
+  .status { min-height: 0; }
+  .done { text-align: center; }
+  .done .tick { width: 48px; height: 48px; margin: 0 auto 16px; border-radius: var(--r-pill); }
+  .done .tick svg { width: 28px; height: 28px; }
+  .done p { margin-top: 8px; color: var(--muted); }
+  .done .btn { margin-top: 20px; }
+
+  /* What you get */
+  .gets { max-width: 600px; margin: 0 auto; padding: 48px 16px 0; }
+  .gets h2, .how h2 { font-size: 24px; line-height: 32px; }
+  .gets ul { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 12px; }
+  .gets li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; }
+  .gets li .tick { grid-row: auto; background: var(--sun); color: var(--ink); }
+
+  .swap { max-width: 600px; margin: 40px auto 0; padding: 0 16px; }
+  .swap blockquote { margin: 0; padding: 24px; border-radius: var(--r-card); background: var(--ink); color: var(--bone); }
+  .swap p { font-family: var(--font-head); font-stretch: 112.5%; font-weight: 800; font-size: 22px; line-height: 30px; }
+  .swap p + p { margin-top: 12px; }
+  .swap .muted { font-family: var(--font-body); font-weight: 400; font-size: 16px; line-height: 24px; color: #D9D2C4; }
+
+  .how { max-width: 600px; margin: 0 auto; padding: 48px 16px 64px; }
+  .how ol { list-style: none; counter-reset: h; padding: 0; margin: 20px 0 0; display: grid; }
+  .how li { counter-increment: h; display: grid; grid-template-columns: 40px 1fr; gap: 4px 12px; padding: 14px 0; box-shadow: inset 0 1px 0 var(--line); }
+  .how li::before { content: counter(h); grid-row: span 2; font-family: var(--font-head); font-stretch: 125%; font-weight: 800; font-size: 30px; line-height: 32px; color: var(--olive); }
+  .how strong { font-size: 18px; line-height: 28px; }
+  .how li span:last-child { color: var(--muted); }
+  .how .btn { margin-top: 24px; width: 100%; }
+
+  .footer { padding-bottom: 32px; }
+  .footer .brand img { height: 36px; }
+
+  /* Step change: the form fades out, the thank-you fades in */
+  .js .box[data-step] { transition: opacity 200ms ease; }
+  @media (prefers-reduced-motion: reduce) { .js .box[data-step] { transition: none; } }
+
+  @media (min-width: 600px) {
+    .pro-hero h1 { font-size: 44px; line-height: 48px; }
+    .box { padding: 32px; }
+    .how .btn { width: auto; }
+  }
+  @media (min-width: 900px) {
+    .pro-hero { padding: 48px 0 136px; }
+    .pro-hero h1 { font-size: 52px; line-height: 56px; }
+  }
+  @media (max-width: 399px) { .pro-tag { display: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#signup"><span data-l="af">Gaan na die vorm</span><span data-l="en">Skip to the form</span></a>
+<span class="scroll-sentinel" aria-hidden="true"></span>
+
+<header class="header" id="top">
+  <div class="wrap header__in">
+    <a class="brand" href="#top" aria-label="BouReg"><img class="brand__mark" src="assets/boureg-mark.svg" alt="" width="32" height="32"><span class="logo logo--reversed" aria-hidden="true"><span class="logo__word">BOUREG</span><span class="logo__sub">ERVARE VAKMANNE</span></span><span class="pro-tag"><span data-l="af">Vir vakmanne</span><span data-l="en">For pros</span></span></a>
+    <div class="lang" role="group" aria-label="Language / Taal">
+      <button type="button" class="lang__btn" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+      <button type="button" class="lang__btn" data-lang="af" aria-pressed="true" lang="af" title="Afrikaans">AF</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="pro-hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="pro-hero__in">
+        <p class="attn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <span><span data-l="af">Bouers, kontrakteurs en opknappers in Upington: lees dit as jy al 5+ jaar bou.</span><span data-l="en">Builders, contractors and renovators in Upington: read this if you have been building for 5+ years.</span></span>
+        </p>
+        <h1 id="hero-title">
+          <span data-l="af">Jy bou al jare. <span class="soft">Ons bring die kliënte.</span></span>
+          <span data-l="en">You've built for years. <span class="soft">We bring the clients.</span></span>
+        </h1>
+        <p class="pro-hero__sub">
+          <span data-l="af">BouReg stuur huiseienaars in Upington wat reeds 'n begroting, 'n woonbuurt en 'n tydlyn het. Een navraag gaan na een vakman. Nie na vyf nie.</span>
+          <span data-l="en">BouReg sends homeowners in Upington who already have a budget, a suburb and a timeline. One enquiry goes to one pro. Not to five.</span>
+        </p>
+        <div class="badge-card" aria-hidden="true">
+          <img src="assets/boureg-mark.svg" alt="" width="40" height="40">
+          <div><strong>FOUNDING PRO</strong><span><span data-l="af">Net 2 plekke in Upington</span><span data-l="en">Only 2 spots in Upington</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="signup" id="signup">
+    <!-- Who should sign up -->
+    <div class="box who-for">
+      <h2><span data-l="af">Sluit aan as jy</span><span data-l="en">Sign up if you</span></h2>
+      <ul>
+        <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong><span data-l="af">5+ jaar ervaring het</span><span data-l="en">Have 5+ years of experience</span></strong><span><span data-l="af">In bou, kaste, kombuise, badkamers of opknappings.</span><span data-l="en">In building, cupboards, kitchens, bathrooms or renovations.</span></span></li>
+        <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><strong><span data-l="af">Verwysings het wat ons kan bel</span><span data-l="en">Have references we can phone</span></strong><span><span data-l="af">Mense vir wie jy al gebou het, wat vir jou sal instaan.</span><span data-l="en">People you have built for who will vouch for you.</span></span></li>
+      </ul>
+    </div>
+
+    <!-- Step 1: the form -->
+    <div class="box form-card" data-step="form">
+      <h2 id="form-title"><span data-l="af">Sluit aan</span><span data-l="en">Sign up</span></h2>
+      <p class="lead-line"><span data-l="af">Net jou naam, selnommer en e-pos. Ons bel jou.</span><span data-l="en">Just your name, cell number and email. We call you.</span></p>
+      <form id="pro-form" novalidate aria-labelledby="form-title">
+        <div class="fields">
+          <div>
+            <label class="label" for="name"><span data-l="af">Jou naam</span><span data-l="en">Your name</span></label>
+            <input class="input" id="name" name="name" type="text" autocomplete="name" maxlength="80" required aria-required="true" aria-describedby="name-err">
+            <p class="field-err" id="name-err"></p>
+          </div>
+          <div>
+            <label class="label" for="phone"><span data-l="af">Selnommer</span><span data-l="en">Cell number</span></label>
+            <input class="input" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="082 123 4567" required aria-required="true" aria-describedby="phone-err">
+            <p class="field-err" id="phone-err"></p>
+          </div>
+          <div>
+            <label class="label" for="email"><span data-l="af">E-pos</span><span data-l="en">Email</span></label>
+            <input class="input" id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="naam@voorbeeld.co.za" required aria-required="true" aria-describedby="email-err">
+            <p class="field-err" id="email-err"></p>
+          </div>
+        </div>
+        <div class="ticks">
+          <label class="consent" for="qualify">
+            <input type="checkbox" id="qualify" required aria-required="true">
+            <span><span data-l="af">Ek het 5+ jaar ervaring en verwysings wat BouReg mag bel.</span><span data-l="en">I have 5+ years of experience and references BouReg may phone.</span></span>
+          </label>
+          <label class="consent" for="consent">
+            <input type="checkbox" id="consent" required aria-required="true">
+            <span><span data-l="af">BouReg mag my op WhatsApp en per e-pos kontak oor werk in Upington.</span><span data-l="en">BouReg may contact me on WhatsApp and by email about work in Upington.</span></span>
+          </label>
+        </div>
+        <p class="spots"><i aria-hidden="true"></i><span data-l="af">Net 2 Founding Pro-plekke in Upington.</span><span data-l="en">Only 2 Founding Pro spots in Upington.</span></p>
+        <button type="submit" class="btn btn--primary btn--block" id="send" disabled aria-describedby="send-status">
+          <span data-l="af">Sluit aan</span><span data-l="en">Sign up</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="status" id="send-status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <!-- Step 2: thank you -->
+    <div class="box done" data-step="done" hidden tabindex="-1" id="done">
+      <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <h2><span data-l="af">Dankie, <b class="js-name"></b>.</span><span data-l="en">Thanks, <b class="js-name"></b>.</span></h2>
+      <p><span data-l="af">WhatsApp maak oop met jou besonderhede. Druk stuur in die gesprek en ons bel jou om meer oor jou werk te hoor.</span><span data-l="en">WhatsApp is opening with your details. Press send in the chat and we will call you to hear more about your work.</span></p>
+      <p><span data-l="af">Hou solank 6 foto's van werk wat jy klaargemaak het, en die nommers van 2 vorige kliënte, gereed.</span><span data-l="en">Meanwhile, have 6 photos of finished jobs and the numbers of 2 past clients ready.</span></p>
+      <a class="btn btn--primary" id="again" href="https://wa.me/" target="_blank" rel="noopener"><span data-l="af">Maak WhatsApp weer oop</span><span data-l="en">Open WhatsApp again</span></a>
+    </div>
+  </div>
+
+  <!-- What you get -->
+  <section class="gets" aria-labelledby="gets-title">
+    <h2 id="gets-title"><span data-l="af">Wat jy as Founding Pro kry</span><span data-l="en">What you get as a Founding Pro</span></h2>
+    <ul>
+      <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><span data-l="af"><b>Jou eerste 3 navrae is gratis.</b> Kyk eers of hulle die moeite werd is.</span><span data-l="en"><b>Your first 3 enquiries are free.</b> See first if they are worth your time.</span></span></li>
+      <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><span data-l="af"><b>Net ernstige kliënte.</b> Elkeen het 'n begroting, 'n woonbuurt en 'n tydlyn, en dikwels foto's.</span><span data-l="en"><b>Only serious clients.</b> Each one has a budget, a suburb and a timeline, often with photos.</span></span></li>
+      <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><span data-l="af"><b>Swak navraag? Ons vervang dit gratis.</b> Verkeerde nommer, geen begroting of buite jou area.</span><span data-l="en"><b>A bad enquiry? We replace it free.</b> Wrong number, no budget or outside your area.</span></span></li>
+      <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><span data-l="af"><b>'n Gratis portefeuljebladsy</b> op die BouReg-webwerf, met jou foto's.</span><span data-l="en"><b>A free portfolio page</b> on the BouReg website, with your photos.</span></span></li>
+    </ul>
+  </section>
+
+  <!-- The belief swap -->
+  <div class="swap">
+    <blockquote>
+      <p><span data-l="af">Meer navrae is nie die antwoord nie.</span><span data-l="en">More enquiries are not the answer.</span></p>
+      <p class="muted"><span data-l="af">As vyf bouers dieselfde kliënt bel, wen die goedkoopste, nie die beste nie. By BouReg gaan elke navraag na een vakman. Jy kom meet, jy gee 'n eerlike prys, en jy kry die werk op kwaliteit.</span><span data-l="en">When five builders phone the same client, the cheapest wins, not the best. At BouReg every enquiry goes to one pro. You measure, you give an honest price, and you win the job on quality.</span></p>
+    </blockquote>
+  </div>
+
+  <!-- How it works -->
+  <section class="how" aria-labelledby="how-title">
+    <h2 id="how-title"><span data-l="af">Hoe dit werk</span><span data-l="en">How it works</span></h2>
+    <ol>
+      <li><strong><span data-l="af">Sluit aan</span><span data-l="en">Sign up</span></strong><span><span data-l="af">Naam, selnommer en e-pos. Een minuut.</span><span data-l="en">Name, cell number and email. One minute.</span></span></li>
+      <li><strong><span data-l="af">'n Kort oproep</span><span data-l="en">A short call</span></strong><span><span data-l="af">Tien minute oor jou werk, jou area en hoeveel werk jy kan vat.</span><span data-l="en">Ten minutes about your work, your area and how much work you can take on.</span></span></li>
+      <li><strong><span data-l="af">Ons gaan na</span><span data-l="en">We check</span></strong><span><span data-l="af">6 foto's van klaar werk, en ons bel 2 van jou vorige kliënte.</span><span data-l="en">6 photos of finished jobs, and we phone 2 of your past clients.</span></span></li>
+      <li><strong><span data-l="af">Jou eerste navrae</span><span data-l="en">Your first enquiries</span></strong><span><span data-l="af">Die eerste 3 is gratis. Bel elke kliënt binne 24 uur.</span><span data-l="en">The first 3 are free. Call every client within 24 hours.</span></span></li>
+    </ol>
+    <a class="btn btn--primary" href="#signup"><span data-l="af">Sluit aan</span><span data-l="en">Sign up</span></a>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/boureg-logo-reversed.svg" alt="BouReg" width="140" height="36"></a>
+    <p class="footer__tag">Ervare vakmanne. Reg gebou.<span>Experienced pros. Built right.</span></p>
+    <div class="footer__small">
+      <p><span data-l="af">BouReg-vakmanne is onafhanklike besighede.</span><span data-l="en">BouReg pros are independent businesses.</span></p>
+      <p>&copy; <span id="year">2026</span> BouReg</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // TODO: Add BouReg's WhatsApp number before going live (same number as in assets/boureg.js and about.html).
+  var WHATSAPP_NUMBER = "";
+
+  (function () {
+    "use strict";
+    var root = document.documentElement;
+    var LANG_KEY = "boureg-lang:" + location.pathname;
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var form = document.getElementById("pro-form");
+    var nameI = document.getElementById("name"), phoneI = document.getElementById("phone"), emailI = document.getElementById("email");
+    var qualify = document.getElementById("qualify"), consent = document.getElementById("consent");
+    var sendBtn = document.getElementById("send"), statusEl = document.getElementById("send-status");
+    var formCard = document.querySelector('[data-step="form"]'), doneCard = document.getElementById("done");
+
+    var T = {
+      af: {
+        title: "BouReg | Vir bouers en kontrakteurs in Upington",
+        name: "Gee jou naam.", phone: "Gee 'n selnommer met 10 syfers, soos 082 123 4567.", email: "Gee 'n e-posadres soos naam@voorbeeld.co.za.",
+        ready: "Alles reg. Tik op Sluit aan.", ticks: "Merk albei blokkies om aan te sluit.", fields: "Vul jou naam, selnommer en e-pos in.",
+        msg: function (d) { return "Hallo BouReg, ek wil as vakman in Upington aansluit. Naam: " + d.name + ". Selnommer: " + d.phone + ". E-pos: " + d.email + ". Ek het 5+ jaar ervaring en verwysings wat julle mag bel."; }
+      },
+      en: {
+        title: "BouReg | For builders and contractors in Upington",
+        name: "Add your name.", phone: "Add a 10 digit cell number, like 082 123 4567.", email: "Add an email address like name@example.co.za.",
+        ready: "All set. Tap Sign up.", ticks: "Tick both boxes to sign up.", fields: "Fill in your name, cell number and email.",
+        msg: function (d) { return "Hi BouReg, I'd like to join as a pro in Upington. Name: " + d.name + ". Cell: " + d.phone + ". Email: " + d.email + ". I have 5+ years of experience and references you may phone."; }
+      }
+    };
+    function lang() { return root.lang === "en" ? "en" : "af"; }
+
+    function cleanPhone(v) {
+      var d = v.replace(/\D/g, "");
+      if (/^27\d{9}$/.test(d)) d = "0" + d.slice(2);
+      return /^0\d{9}$/.test(d) ? d.slice(0, 3) + " " + d.slice(3, 6) + " " + d.slice(6) : "";
+    }
+    var checks = [
+      { el: nameI, key: "name", ok: function (v) { return v.trim().length > 1; } },
+      { el: phoneI, key: "phone", ok: function (v) { return !!cleanPhone(v); } },
+      { el: emailI, key: "email", ok: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); } }
+    ];
+    function showErr(c, on) {
+      c.el.setAttribute("aria-invalid", on ? "true" : "false");
+      document.getElementById(c.el.id + "-err").textContent = on ? T[lang()][c.key] : "";
+    }
+    checks.forEach(function (c) {
+      c.el.addEventListener("blur", function () { if (c.el.value.trim()) showErr(c, !c.ok(c.el.value)); });
+      c.el.addEventListener("input", function () { if (c.el.getAttribute("aria-invalid") === "true" && c.ok(c.el.value)) showErr(c, false); update(); });
+    });
+    phoneI.addEventListener("blur", function () { var t = cleanPhone(phoneI.value); if (t) phoneI.value = t; });
+    [qualify, consent].forEach(function (b) { b.addEventListener("change", update); });
+
+    function update() {
+      var fieldsOk = checks.every(function (c) { return c.ok(c.el.value); });
+      var ticksOk = qualify.checked && consent.checked;
+      sendBtn.disabled = !(fieldsOk && ticksOk);
+      statusEl.textContent = fieldsOk && ticksOk ? T[lang()].ready : (fieldsOk ? T[lang()].ticks : T[lang()].fields);
+      statusEl.classList.toggle("is-ready", fieldsOk && ticksOk);
+    }
+
+    function waHref(text) { return "https://wa.me/" + WHATSAPP_NUMBER.replace(/\D/g, "") + "?text=" + encodeURIComponent(text); }
+    function details() { return { name: nameI.value.trim().replace(/\s+/g, " "), phone: cleanPhone(phoneI.value), email: emailI.value.trim() }; }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var bad = null;
+      checks.forEach(function (c) { var ok = c.ok(c.el.value); showErr(c, !ok); if (!ok && !bad) bad = c.el; });
+      if (bad) { bad.focus(); return; }
+      if (sendBtn.disabled) return;
+      var url = waHref(T[lang()].msg(details()));
+      document.getElementById("again").href = url;
+      document.querySelectorAll(".js-name").forEach(function (b) { b.textContent = details().name.split(" ")[0]; });
+      // Swap the form for the thank-you card
+      formCard.style.opacity = reduceMotion ? "" : "0";
+      setTimeout(function () {
+        formCard.hidden = true; doneCard.hidden = false;
+        doneCard.focus({ preventScroll: true });
+        doneCard.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+      }, reduceMotion ? 0 : 200);
+      var w = window.open(url, "_blank");
+      if (w) { try { w.opener = null; } catch (err) {} } else { window.location.href = url; }
+    });
+    window.BouRegPro = { buildUrl: function () { return waHref(T[lang()].msg(details())); } };
+
+    function setLang(l, save) {
+      root.lang = l;
+      document.title = T[l].title;
+      document.querySelectorAll(".lang__btn").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-lang") === l ? "true" : "false"); });
+      emailI.placeholder = l === "af" ? "naam@voorbeeld.co.za" : "name@example.co.za";
+      checks.forEach(function (c) { if (c.el.getAttribute("aria-invalid") === "true") showErr(c, true); });
+      update();
+      if (save) { try { localStorage.setItem(LANG_KEY, l); } catch (err) {} }
+    }
+    document.querySelectorAll(".lang__btn").forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-lang"), true); }); });
+    document.addEventListener("touchstart", function () {}, { passive: true });
+    setLang(lang(), false);
+
+    var header = document.querySelector(".header");
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) { header.classList.toggle("is-scrolled", !en[0].isIntersecting); }).observe(document.querySelector(".scroll-sentinel"));
+    }
+    var y = document.getElementById("year"); if (y) y.textContent = String(new Date().getFullYear());
+  })();
+</script>
+</body>
+</html>
