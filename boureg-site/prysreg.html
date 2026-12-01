@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="af">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F3EADC">
+<title>PrysReg: die gratis 60-sekonde kaste-prystoets | BouReg</title>
+<meta name="description" content="Wat behoort jou kaste regtig te kos? Kry die volle prys (materiaal, arbeid en installasie) voordat jy met enige bouer praat. Gratis. 60 sekondes.">
+<meta property="og:title" content="PrysReg: die gratis 60-sekonde kaste-prystoets">
+<meta property="og:description" content="Weet wat jou kaste behoort te kos voordat jy met enige bouer praat.">
+<meta property="og:locale" content="af_ZA">
+<link rel="icon" href="assets/boureg-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rust: #B4472A;
+    --rust-deep: #8E3720;
+    --sun: #E2A03F;
+    --ink: #1E2320;
+    --muted: #5C5A52;
+    --sand: #F3EADC;
+    --bone: #FFFBF4;
+    --line: #E0D3BF;
+    --olive: #55613F;
+    --r-sm: 8px;
+    --r-card: 16px;
+    --r-pill: 999px;
+    --shadow: 0 24px 50px rgba(30, 35, 32, 0.12);
+    --head: "Archivo", "Arial Narrow", system-ui, sans-serif;
+    --body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
+  body { margin: 0; background: var(--sand); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 24px; overflow-x: hidden; }
+  h1, h2, h3 { font-family: var(--head); font-weight: 800; font-stretch: 112%; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+  p { margin: 0; text-wrap: pretty; }
+  button, input { font: inherit; color: inherit; }
+  img, svg { display: block; }
+  :focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; border-radius: var(--r-sm); }
+  .wrap { width: 100%; max-width: 640px; margin: 0 auto; padding: 0 16px; }
+
+  /* Header */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; }
+  .top img { height: 30px; width: auto; }
+  .pill-free { padding: 6px 14px; border-radius: var(--r-pill); background: var(--olive); color: var(--bone); font-weight: 700; font-size: 14px; line-height: 20px; }
+
+  /* Tape label */
+  .tape {
+    display: inline-block; padding: 6px 12px;
+    background: var(--ink); color: var(--bone);
+    font-weight: 700; font-size: 13px; line-height: 18px; letter-spacing: 0.14em; text-transform: uppercase;
+    transform: rotate(-1.5deg);
+  }
+
+  /* Hero */
+  .hero { padding: 24px 0 40px; }
+  .hero h1 { margin-top: 20px; font-size: 40px; line-height: 44px; }
+  .hero h1 em { font-style: normal; color: var(--rust); }
+  .hero p { margin-top: 16px; font-size: 18px; line-height: 28px; color: var(--muted); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 52px; padding: 12px 24px;
+    border: 2px solid transparent; border-radius: var(--r-pill);
+    font-weight: 700; font-size: 16px; line-height: 24px; text-decoration: none; cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 160ms var(--ease);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn:active:not(:disabled) { transform: scale(0.97); }
+  .btn--main { background: var(--rust); color: #FFFFFF; }
+  .btn--line { background: transparent; color: var(--rust-deep); border-color: var(--rust); }
+  .btn--block { width: 100%; }
+  .btn:disabled { background: var(--line); border-color: var(--line); color: var(--muted); cursor: not-allowed; }
+  .hero .btn { margin-top: 24px; width: 100%; }
+
+  /* Tool card */
+  .card { background: var(--bone); border-radius: var(--r-card); box-shadow: var(--shadow); }
+  .tool { padding: 16px 16px 24px; }
+  .tool__top { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+  .back {
+    display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 8px 12px 8px 4px; margin-left: -4px;
+    background: none; border: 0; border-radius: var(--r-sm); font-weight: 600; cursor: pointer;
+  }
+  .back svg { width: 20px; height: 20px; }
+  .count { margin-left: auto; font-size: 14px; line-height: 20px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bar { height: 4px; margin: 8px 0 24px; border-radius: var(--r-pill); background: var(--line); overflow: hidden; }
+  .bar span { display: block; height: 100%; background: var(--rust); transform-origin: left center; transform: scaleX(0.2); transition: transform 300ms var(--ease); }
+  .q h2 { font-size: 26px; line-height: 32px; }
+  .q h2:focus, .result__title:focus { outline: none; }
+  .q__hint { margin-top: 8px; color: var(--muted); }
+  .q__body { margin-top: 20px; display: grid; gap: 10px; }
+  .q.is-entering { animation: qin 200ms var(--ease); }
+  @keyframes qin { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+
+  /* Chips: big buttons */
+  .chip {
+    display: grid; grid-template-columns: 24px 1fr; gap: 2px 12px; align-items: center;
+    width: 100%; min-height: 56px; padding: 14px 16px;
+    background: #FFFFFF; border: 2px solid var(--line); border-radius: 14px;
+    text-align: left; cursor: pointer;
+    transition: border-color 150ms ease, background-color 150ms ease, transform 160ms var(--ease);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .chip:active { transform: scale(0.98); }
+  .chip__dot { width: 22px; height: 22px; border: 2px solid var(--line); border-radius: var(--r-pill); display: grid; place-items: center; transition: background-color 150ms ease, border-color 150ms ease; }
+  .chip__dot svg { width: 12px; height: 12px; color: #FFFFFF; opacity: 0; transition: opacity 150ms ease; }
+  .chip__name { font-weight: 700; font-size: 17px; line-height: 24px; }
+  .chip__line { grid-column: 2; color: var(--muted); font-size: 15px; line-height: 22px; }
+  .chip[aria-pressed="true"] { border-color: var(--rust); background: #FBEFE9; }
+  .chip[aria-pressed="true"] .chip__dot { background: var(--rust); border-color: var(--rust); }
+  .chip[aria-pressed="true"] .chip__dot svg { opacity: 1; }
+  .chip--square .chip__dot { border-radius: 6px; }
+
+  /* Steppers */
+  .stepper { display: grid; gap: 8px; }
+  .stepper label { font-weight: 700; }
+  .stepper__row { display: grid; grid-template-columns: 52px 1fr 52px; gap: 8px; align-items: center; }
+  .stepper button {
+    height: 52px; border: 2px solid var(--line); border-radius: 14px; background: #FFFFFF; cursor: pointer;
+    display: grid; place-items: center; transition: border-color 150ms ease, transform 160ms var(--ease);
+  }
+  .stepper button svg { width: 22px; height: 22px; }
+  .stepper button:active { transform: scale(0.96); }
+  .stepper__field { position: relative; }
+  .stepper input {
+    width: 100%; height: 52px; padding: 0 44px 0 16px;
+    border: 2px solid var(--line); border-radius: 14px; background: #FFFFFF;
+    font-family: var(--head); font-weight: 800; font-stretch: 112%; font-size: 22px; text-align: center;
+  }
+  .stepper__unit { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); font-weight: 600; pointer-events: none; }
+  .tip { margin-top: 4px; }
+  .tip summary { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--rust-deep); font-weight: 600; cursor: pointer; list-style: none; }
+  .tip summary::-webkit-details-marker { display: none; }
+  .tip summary svg { width: 18px; height: 18px; }
+  .tip p { padding: 12px 14px; border-radius: var(--r-sm); background: var(--sand); }
+  .next { margin-top: 20px; }
+
+  /* Result */
+  .result { margin-top: 24px; }
+  .result__title { font-size: 26px; line-height: 32px; margin-bottom: 16px; }
+  .price-card { padding: 24px 20px; }
+  .brand { font-family: var(--head); font-weight: 800; font-stretch: 112%; font-size: 22px; line-height: 28px; letter-spacing: -0.02em; }
+  .brand b { color: var(--rust); font-weight: 800; }
+  .summary { margin-top: 4px; color: var(--muted); }
+  .fair { margin-top: 16px; font-family: var(--head); font-weight: 800; font-stretch: 112%; font-size: 56px; line-height: 60px; letter-spacing: -0.03em; color: var(--rust); font-variant-numeric: tabular-nums; }
+  .range { margin-top: 6px; font-weight: 600; }
+  .split-title { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); font-family: var(--head); font-weight: 800; font-stretch: 112%; font-size: 18px; line-height: 24px; }
+  .rows { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; }
+  .row__label { font-weight: 600; }
+  .row__val { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .row__bar { grid-column: 1 / -1; height: 10px; border-radius: var(--r-pill); background: var(--sand); overflow: hidden; }
+  .row__bar span { display: block; height: 100%; border-radius: var(--r-pill); background: var(--sun); transform-origin: left center; transition: transform 500ms var(--ease); }
+  .total { margin-top: 16px; padding-top: 12px; border-top: 2px solid var(--ink); display: flex; justify-content: space-between; font-weight: 700; font-size: 18px; line-height: 28px; }
+
+  .redlights { margin-top: 16px; padding: 20px; border: 2px solid var(--olive); border-radius: var(--r-card); background: var(--bone); }
+  .redlights h3, .checklist h3 { font-size: 20px; line-height: 28px; }
+  .redlights ul, .checklist ul { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .redlights li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
+  .redlights li svg { width: 22px; height: 22px; color: var(--rust); margin-top: 1px; }
+  .checklist { margin-top: 16px; padding: 20px; }
+  .checklist li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
+  .checklist .box { width: 22px; height: 22px; border-radius: 6px; background: var(--olive); color: var(--bone); display: grid; place-items: center; margin-top: 1px; }
+  .checklist .box svg { width: 14px; height: 14px; }
+  .note { margin-top: 12px; font-size: 14px; line-height: 20px; color: var(--muted); }
+  .again { margin-top: 8px; }
+
+  /* Next step */
+  .nextstep { margin-top: 16px; padding: 20px; }
+  .nextstep h3 { font-size: 22px; line-height: 28px; }
+  .nextstep p.lead { margin-top: 6px; color: var(--muted); }
+  .field { margin-top: 16px; }
+  .field label { display: block; margin-bottom: 8px; font-weight: 700; }
+  .field input { width: 100%; min-height: 52px; padding: 12px 16px; border: 2px solid var(--line); border-radius: 14px; background: #FFFFFF; font-size: 16px; }
+  .consent { margin-top: 14px; display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; padding: 10px 0; cursor: pointer; }
+  .consent input { appearance: none; -webkit-appearance: none; width: 24px; height: 24px; margin: 0; border: 2px solid var(--muted); border-radius: 6px; background: #FFFFFF; display: grid; place-items: center; cursor: pointer; }
+  .consent input::after { content: ""; width: 12px; height: 7px; border-left: 2.5px solid var(--bone); border-bottom: 2.5px solid var(--bone); transform: translateY(-2px) rotate(-45deg); opacity: 0; }
+  .consent input:checked { background: var(--olive); border-color: var(--olive); }
+  .consent input:checked::after { opacity: 1; }
+  .actions { margin-top: 16px; display: grid; gap: 10px; }
+  .hint { margin-top: 8px; font-size: 14px; line-height: 20px; color: var(--muted); }
+
+  /* Trust */
+  .trust { margin-top: 32px; padding: 20px; background: var(--bone); border-radius: var(--r-card); border: 1px solid var(--line); display: grid; gap: 12px; }
+  .trust__row { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; }
+  .trust svg { width: 28px; height: 28px; color: var(--olive); }
+
+  footer { margin-top: 40px; padding: 32px 0 40px; border-top: 1px solid var(--line); text-align: center; display: grid; justify-items: center; gap: 8px; }
+  footer img { height: 32px; width: auto; }
+  footer p { color: var(--muted); }
+  footer .tag { color: var(--ink); font-weight: 700; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn--main:hover:not(:disabled) { background: var(--rust-deep); }
+    .btn--line:hover:not(:disabled) { background: #FBEFE9; }
+    .chip:hover:not([aria-pressed="true"]) { border-color: var(--muted); }
+    .stepper button:hover { border-color: var(--muted); }
+    .back:hover { color: var(--rust-deep); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    html { scroll-behavior: auto; }
+  }
+  @media (min-width: 600px) {
+    .hero { padding: 48px 0 56px; }
+    .hero h1 { font-size: 52px; line-height: 56px; }
+    .hero .btn { width: auto; }
+    .tool { padding: 24px 32px 32px; }
+    .price-card, .redlights, .checklist, .nextstep, .trust { padding: 32px; }
+    .fair { font-size: 72px; line-height: 76px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a href="about.html"><img src="assets/boureg-logo.svg" alt="BouReg" width="117" height="30"></a>
+    <span class="pill-free">Gratis</span>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <span class="tape" id="tape">UPINGTON HUISEIENAARS:</span>
+      <h1 id="hero-title">Wat behoort jou kaste <em>regtig</em> te kos?</h1>
+      <p>Weet die volle prys (materiaal, arbeid en installasie) voordat jy met enige bouer praat. Gratis. 60 sekondes.</p>
+      <a class="btn btn--main" href="#toets" id="start">Begin die PrysReg-toets
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      </a>
+    </section>
+
+    <!-- The PrysReg tool: one question at a time -->
+    <section class="card tool" id="toets" aria-label="PrysReg-toets">
+      <div class="tool__top">
+        <button type="button" class="back" id="back" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Terug
+        </button>
+        <p class="count" id="count" aria-live="polite">Vraag 1 van 5</p>
+      </div>
+      <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+
+      <!-- a. Dorp -->
+      <div class="q" data-q="dorp">
+        <h2 tabindex="-1">In watter dorp is jou huis?</h2>
+        <div class="q__body" role="group" aria-label="Dorp" data-field="town">
+          <button type="button" class="chip" data-value="upington" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Upington</span></button>
+          <button type="button" class="chip" data-value="kimberley" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Kimberley</span></button>
+          <button type="button" class="chip" data-value="bloemfontein" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Bloemfontein</span></button>
+        </div>
+        <button type="button" class="btn btn--main btn--block next" data-next>Volgende</button>
+      </div>
+
+      <!-- b. Wat bou jy? -->
+      <div class="q" data-q="wat" hidden>
+        <h2 tabindex="-1">Wat bou jy?</h2>
+        <div class="q__body" role="group" aria-label="Wat bou jy?" data-field="job">
+          <button type="button" class="chip" data-value="kitchen" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Kombuis</span></button>
+          <button type="button" class="chip" data-value="bedroom" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Slaapkamer-kaste</span></button>
+          <button type="button" class="chip" data-value="vanity" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Badkamer-vanity</span></button>
+        </div>
+      </div>
+
+      <!-- c. Grootte -->
+      <div class="q" data-q="grootte" hidden>
+        <h2 tabindex="-1">Hoe groot is dit?</h2>
+        <p class="q__hint" id="size-hint">Gebruik die + en - knoppies, of tik die getal in.</p>
+        <div class="q__body">
+          <div class="stepper" data-job="kitchen">
+            <label for="base">Onderkaste (langs die vloer)</label>
+            <div class="stepper__row">
+              <button type="button" data-step="-0.5" data-for="base" aria-label="Minder onderkaste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+              <div class="stepper__field"><input id="base" type="text" inputmode="decimal" value="3" data-min="0.5" data-max="20" aria-describedby="size-hint"><span class="stepper__unit">m</span></div>
+              <button type="button" data-step="0.5" data-for="base" aria-label="Meer onderkaste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            </div>
+          </div>
+          <div class="stepper" data-job="kitchen">
+            <label for="wall">Bokaste (teen die muur)</label>
+            <div class="stepper__row">
+              <button type="button" data-step="-0.5" data-for="wall" aria-label="Minder bokaste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+              <div class="stepper__field"><input id="wall" type="text" inputmode="decimal" value="2" data-min="0" data-max="20" aria-describedby="size-hint"><span class="stepper__unit">m</span></div>
+              <button type="button" data-step="0.5" data-for="wall" aria-label="Meer bokaste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            </div>
+          </div>
+          <div class="stepper" data-job="bedroom">
+            <label for="width">Breedte van die muur (vloer tot plafon)</label>
+            <div class="stepper__row">
+              <button type="button" data-step="-0.1" data-for="width" aria-label="Smaller"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+              <div class="stepper__field"><input id="width" type="text" inputmode="decimal" value="2,4" data-min="0.5" data-max="15" aria-describedby="size-hint"><span class="stepper__unit">m</span></div>
+              <button type="button" data-step="0.1" data-for="width" aria-label="Breër"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            </div>
+          </div>
+          <div class="stepper" data-job="vanity">
+            <label for="units">Hoeveel vanity-eenhede?</label>
+            <div class="stepper__row">
+              <button type="button" data-step="-1" data-for="units" aria-label="Minder eenhede"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+              <div class="stepper__field"><input id="units" type="text" inputmode="numeric" value="1" data-min="1" data-max="6" aria-describedby="size-hint"><span class="stepper__unit" aria-hidden="true">&times;</span></div>
+              <button type="button" data-step="1" data-for="units" aria-label="Meer eenhede"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            </div>
+          </div>
+          <details class="tip" data-job-not="vanity">
+            <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Hoe meet ek?</summary>
+            <p>Meet met 'n maatband langs die muur waar die kaste kom, in meter.</p>
+          </details>
+        </div>
+        <button type="button" class="btn btn--main btn--block next" data-next>Volgende</button>
+      </div>
+
+      <!-- d. Materiaal -->
+      <div class="q" data-q="materiaal" hidden>
+        <h2 tabindex="-1">Watter materiaal?</h2>
+        <div class="q__body" role="group" aria-label="Materiaal" data-field="material">
+          <button type="button" class="chip" data-value="melamine" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Melamien</span><span class="chip__line">Bord met 'n harde, gladde laag. Baie kleure en houtpatrone. Hou 10 tot 15 jaar.</span></button>
+          <button type="button" class="chip" data-value="pu" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Gespuit (PU)</span><span class="chip__line">Bord wat glad gespuit word, mat of blink. Lyk modern. Hou 15 tot 20 jaar.</span></button>
+          <button type="button" class="chip" data-value="wood" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Soliede hout</span><span class="chip__line">Regte hout met sy eie grein. Lyk warm en klassiek. Hou 25 jaar en langer.</span></button>
+        </div>
+      </div>
+
+      <!-- e. Ekstras -->
+      <div class="q" data-q="ekstras" hidden>
+        <h2 tabindex="-1">Enige ekstras?</h2>
+        <p class="q__hint">Tik op alles wat jy wil hê. Of gaan net aan.</p>
+        <div class="q__body" role="group" aria-label="Ekstras">
+          <button type="button" class="chip chip--square" data-toggle="softClose" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Soft-close</span><span class="chip__line">Deure en laaie wat saggies toegaan.</span></button>
+          <button type="button" class="chip chip--square" data-toggle="removal" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Ou kaste verwyder</span><span class="chip__line">Ons haal die ou kaste uit en vat dit weg.</span></button>
+          <button type="button" class="chip chip--square" data-toggle="stone" data-only="kitchen" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Granite/quartz blad</span><span class="chip__line">In plaas van 'n gewone postform-blad.</span></button>
+          <button type="button" class="chip chip--square" data-toggle="sliding" data-only="bedroom" aria-pressed="false"><span class="chip__dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="chip__name">Skuifdeure</span><span class="chip__line">Deure wat oopskuif in plaas van oopswaai.</span></button>
+        </div>
+        <button type="button" class="btn btn--main btn--block next" id="show">Wys my regte prys</button>
+      </div>
+    </section>
+
+    <!-- Result -->
+    <section class="result" id="result" hidden aria-labelledby="result-title">
+      <h2 class="result__title" id="result-title" tabindex="-1">Jou Regte Prys</h2>
+      <div aria-live="polite" id="result-live">
+        <div class="card price-card">
+          <p class="brand">Prys<b>Reg</b></p>
+          <p class="summary" id="summary"></p>
+          <p class="fair" id="fair"></p>
+          <p class="range" id="range"></p>
+          <p class="split-title">Waarheen gaan elke rand</p>
+          <ul class="rows" id="rows"></ul>
+          <p class="total"><span>Totaal</span><span id="total"></span></p>
+        </div>
+      </div>
+
+      <div class="redlights">
+        <h3>Rooi Ligte</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg><span>Is 'n kwotasie onder <b id="threshold"></b>? Vra hoekom.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg><span>Moet nooit meer as 50% deposito betaal nie.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg><span>Kry altyd 'n skriftelike kwotasie.</span></li>
+        </ul>
+      </div>
+
+      <div class="card checklist">
+        <h3>Jou Kwotasie-Kontrolelys</h3>
+        <p class="note" style="margin-top:4px">Maak seker jou kwotasie noem dit alles:</p>
+        <ul>
+          <li><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Soort bord en die kleur</span></li>
+          <li><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Soort deure</span></li>
+          <li><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Die blad</span></li>
+          <li><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Skarniere en laailopers</span></li>
+          <li><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Installasie</span></li>
+          <li><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Verwydering van ou kaste</span></li>
+          <li><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Begin- en klaardatum</span></li>
+          <li><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Hoeveel deposito</span></li>
+          <li><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Wanneer die res betaal moet word</span></li>
+        </ul>
+        <p class="note" id="updated-note"></p>
+        <button type="button" class="back again" id="change">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Verander my antwoorde
+        </button>
+      </div>
+
+      <!-- Next step -->
+      <div class="card nextstep">
+        <h3>Wil jy 'n vaste prys hê?</h3>
+        <p class="lead">Een van ons ervare vakmanne kom meet en gee jou 'n skriftelike kwotasie.</p>
+        <div class="field">
+          <label for="name">Jou voornaam</label>
+          <input id="name" type="text" autocomplete="given-name" maxlength="60" required aria-required="true" aria-describedby="action-hint">
+        </div>
+        <label class="consent" for="consent">
+          <input type="checkbox" id="consent" required aria-required="true">
+          <span>Ek stem in dat BouReg my op WhatsApp mag kontak oor my projek.</span>
+        </label>
+        <div class="actions">
+          <button type="button" class="btn btn--main btn--block" id="send-quote" data-kind="quote" disabled aria-describedby="action-hint">Kry my vaste prys van 'n BouReg vakman</button>
+          <button type="button" class="btn btn--line btn--block" id="send-report" data-kind="report" disabled aria-describedby="action-hint">Stuur my PrysReg-verslag op WhatsApp</button>
+        </div>
+        <p class="hint" id="action-hint" aria-live="polite">Vul jou naam in en merk die blokkie.</p>
+      </div>
+    </section>
+
+    <!-- Trust -->
+    <section class="trust" aria-label="Oor BouReg">
+      <div class="trust__row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v5.5c0 4.6-3.3 8.3-8 9.5-4.7-1.2-8-4.9-8-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+        <p>Ons vakmanne slaag eers die BouReg 3-Toets: 5+ jaar ervaring, 6 foto's van klaar werk, 2 vorige kliënte gebel.</p>
+      </div>
+      <div class="trust__row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+        <p><b>Bel ons vakman nie binne 48 uur nie? Ons stuur 'n ander een. Gratis.</b></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <img src="assets/boureg-logo.svg" alt="BouReg" width="125" height="32">
+    <p class="tag">Ervare vakmanne. Reg gebou.</p>
+    <p>Upington · Kimberley · Bloemfontein</p>
+  </footer>
+</div>
+
+<script>
+  /* ============ PrysReg settings: every price in one place ============ */
+  var CONFIG = {
+    kitchenBase: {                                    // per metre of base cupboards
+      melamine: { materials: 1800, labour: 1200 },    // TODO: confirm with pros
+      pu:       { materials: 3800, labour: 2200 },    // TODO: confirm with pros
+      wood:     { materials: 6500, labour: 3000 }     // TODO: confirm with pros
+    },
+    wallFactor: 0.7,                                  // wall cupboards = 70% of base rate // TODO: confirm with pros
+    countertop: { postform: 900, stone: 3500 },       // per metre of base cupboards // TODO: confirm with pros
+    bedroom: { melamine: 3500, pu: 7000, wood: 11000 }, // per metre of wall, floor to ceiling // TODO: confirm with pros
+    vanity:  { melamine: 4500, pu: 8000, wood: 12000 }, // per unit // TODO: confirm with pros
+    split: { materials: 0.6, labour: 0.4 },           // bedroom and vanity split // TODO: confirm with pros
+    slidingDoors: 0.15,                               // +15% of the bedroom price // TODO: confirm with pros
+    softClose: 0.08,                                  // +8% of materials // TODO: confirm with pros
+    removal: 1500,                                    // flat // TODO: confirm with pros
+    install: { upington: 1200, kimberley: 1500, bloemfontein: 1800 }, // installation and transport // TODO: confirm with pros
+    range: { low: 0.9, high: 1.15, redLight: 0.7 }    // TODO: confirm with pros
+  };
+  var PRICES_UPDATED = "[MAAND JAAR]";   // TODO: set the month the prices were confirmed
+  var WHATSAPP_NUMBER = "27000000000";   // TODO: replace with BouReg's WhatsApp number before launch
+
+  (function () {
+    "use strict";
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var TOWNS = { upington: "Upington", kimberley: "Kimberley", bloemfontein: "Bloemfontein" };
+    var JOBS = { kitchen: "kombuis", bedroom: "slaapkamer-kaste", vanity: "badkamer-vanity" };
+    var MATERIALS = { melamine: "melamien", pu: "gespuit (PU)", wood: "soliede hout" };
+    var ORDER = ["dorp", "wat", "grootte", "materiaal", "ekstras"];
+
+    var townParam = ((location.search.match(/[?&]dorp=([a-z]+)/i) || [])[1] || "").toLowerCase();
+    var state = {
+      town: TOWNS[townParam] ? townParam : "upington",
+      job: "", material: "",
+      base: 3, wall: 2, width: 2.4, units: 1,
+      softClose: false, removal: false, stone: false, sliding: false
+    };
+    var current = 0;
+    var tool = document.getElementById("toets");
+    var qs = ORDER.map(function (id) { return tool.querySelector('[data-q="' + id + '"]'); });
+    var backBtn = document.getElementById("back"), countEl = document.getElementById("count"), barEl = document.getElementById("bar");
+
+    document.getElementById("tape").textContent = TOWNS[state.town].toUpperCase() + " HUISEIENAARS:";
+
+    /* ---------- Money ---------- */
+    function round100(n) { return Math.round(n / 100) * 100; }
+    function rand(n, plain) { return "R" + String(round100(n)).replace(/\B(?=(\d{3})+(?!\d))/g, plain ? " " : " "); }
+    function metres(n) { return String(Math.round(n * 10) / 10).replace(".", ","); }
+
+    /* ---------- The sum ---------- */
+    function calc(s) {
+      var c = CONFIG, mat = 0, lab = 0, top = 0, extras = 0;
+      if (s.job === "kitchen") {
+        var k = c.kitchenBase[s.material];
+        mat = k.materials * s.base + k.materials * c.wallFactor * s.wall;
+        lab = k.labour * s.base + k.labour * c.wallFactor * s.wall;
+        top = (s.stone ? c.countertop.stone : c.countertop.postform) * s.base;
+      } else if (s.job === "bedroom") {
+        var b = c.bedroom[s.material] * s.width;
+        mat = b * c.split.materials; lab = b * c.split.labour;
+        if (s.sliding) extras += b * c.slidingDoors;
+      } else {
+        var v = c.vanity[s.material] * s.units;
+        mat = v * c.split.materials; lab = v * c.split.labour;
+      }
+      if (s.softClose) extras += mat * c.softClose;
+      if (s.removal) extras += c.removal;
+      var install = c.install[s.town];
+      var total = mat + lab + top + extras + install;
+
+      var rows = [{ key: "Materiaal", v: mat }, { key: "Arbeid", v: lab }];
+      if (s.job === "kitchen") rows.push({ key: "Blad", v: top });
+      if (extras > 0) rows.push({ key: "Ekstras", v: extras });
+      rows.push({ key: "Installasie", v: install });
+      // Rows are shown to the nearest R100; nudge the biggest row so they add up to the rounded total
+      rows.forEach(function (r) { r.shown = round100(r.v); });
+      var diff = round100(total) - rows.reduce(function (a, r) { return a + r.shown; }, 0);
+      if (diff) rows.reduce(function (a, r) { return r.shown > a.shown ? r : a; }).shown += diff;
+      return { rows: rows, total: total, low: total * c.range.low, high: total * c.range.high, red: total * c.range.redLight };
+    }
+
+    function sizeText(s) {
+      if (s.job === "kitchen") return metres(s.base) + " m onderkaste + " + metres(s.wall) + " m bokaste";
+      if (s.job === "bedroom") return metres(s.width) + " m muur";
+      return s.units + (s.units === 1 ? " eenheid" : " eenhede");
+    }
+    function summaryText(s) {
+      var size = s.job === "kitchen" ? metres(s.base) + " m kombuis" : s.job === "bedroom" ? metres(s.width) + " m slaapkamer-kaste" : s.units + " badkamer-vanity" + (s.units === 1 ? "" : "'s");
+      return size + " · " + MATERIALS[s.material] + " · " + TOWNS[s.town];
+    }
+    function extrasText(s) {
+      var e = [];
+      if (s.softClose) e.push("soft-close");
+      if (s.removal) e.push("ou kaste verwyder");
+      if (s.job === "bedroom" && s.sliding) e.push("skuifdeure");
+      return e.length ? e.join(", ") : "geen";
+    }
+
+    /* ---------- Moving between questions ---------- */
+    function show(n, quiet) {
+      current = n;
+      qs.forEach(function (q, i) { q.hidden = i !== n; });
+      var q = qs[n];
+      if (!reduceMotion) { q.classList.remove("is-entering"); void q.offsetWidth; q.classList.add("is-entering"); }
+      backBtn.hidden = n === 0;
+      countEl.textContent = "Vraag " + (n + 1) + " van " + ORDER.length;
+      barEl.style.transform = "scaleX(" + (n + 1) / ORDER.length + ")";
+      if (ORDER[n] === "grootte" || ORDER[n] === "ekstras") filterByJob();
+      if (quiet) return;
+      q.querySelector("h2").focus({ preventScroll: true });
+      var r = tool.getBoundingClientRect();
+      if (r.top < 0) tool.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    }
+    function filterByJob() {
+      tool.querySelectorAll("[data-job]").forEach(function (el) { el.hidden = el.getAttribute("data-job") !== state.job; });
+      tool.querySelectorAll("[data-job-not]").forEach(function (el) { el.hidden = el.getAttribute("data-job-not") === state.job; });
+      tool.querySelectorAll("[data-only]").forEach(function (el) {
+        var on = el.getAttribute("data-only") === state.job;
+        el.hidden = !on;
+        if (!on) { state[el.getAttribute("data-toggle")] = false; el.setAttribute("aria-pressed", "false"); }
+      });
+    }
+    backBtn.addEventListener("click", function () { show(Math.max(0, current - 1)); });
+    tool.querySelectorAll("[data-next]").forEach(function (b) { b.addEventListener("click", function () { show(current + 1); }); });
+
+    // Single choice: tap fills in, then moves on
+    var advance = null;
+    tool.querySelectorAll("[data-field]").forEach(function (group) {
+      var field = group.getAttribute("data-field");
+      group.addEventListener("click", function (e) {
+        var chip = e.target.closest(".chip");
+        if (!chip) return;
+        state[field] = chip.getAttribute("data-value");
+        group.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+        if (field === "town") document.getElementById("tape").textContent = TOWNS[state.town].toUpperCase() + " HUISEIENAARS:";
+        clearTimeout(advance);
+        var at = current;
+        advance = setTimeout(function () { if (current === at) show(at + 1); }, reduceMotion ? 120 : 280);
+      });
+    });
+    function markTown() {
+      tool.querySelectorAll('[data-field="town"] .chip').forEach(function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-value") === state.town ? "true" : "false"); });
+    }
+
+    // Extras: toggles
+    tool.querySelectorAll("[data-toggle]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var k = b.getAttribute("data-toggle");
+        state[k] = !state[k];
+        b.setAttribute("aria-pressed", state[k] ? "true" : "false");
+      });
+    });
+
+    // Steppers: buttons, or type a number (comma or dot)
+    function readNum(input) {
+      var v = parseFloat(String(input.value).replace(",", "."));
+      var min = parseFloat(input.getAttribute("data-min")), max = parseFloat(input.getAttribute("data-max"));
+      if (isNaN(v)) v = min;
+      return Math.min(max, Math.max(min, v));
+    }
+    function writeNum(input, v) {
+      input.value = input.id === "units" ? String(Math.round(v)) : metres(v);
+      state[input.id] = input.id === "units" ? Math.round(v) : Math.round(v * 10) / 10;
+    }
+    tool.querySelectorAll("[data-step]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var input = document.getElementById(b.getAttribute("data-for"));
+        var step = parseFloat(b.getAttribute("data-step"));
+        var v = readNum(input) + step;
+        var min = parseFloat(input.getAttribute("data-min")), max = parseFloat(input.getAttribute("data-max"));
+        writeNum(input, Math.min(max, Math.max(min, Math.round(v * 10) / 10)));
+      });
+    });
+    ["base", "wall", "width", "units"].forEach(function (id) {
+      var input = document.getElementById(id);
+      input.addEventListener("change", function () { writeNum(input, readNum(input)); });
+      input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); writeNum(input, readNum(input)); show(current + 1); } });
+    });
+
+    /* ---------- Result ---------- */
+    var resultEl = document.getElementById("result");
+    var last = null;
+    function showResult() {
+      ["base", "wall", "width", "units"].forEach(function (id) { var i = document.getElementById(id); writeNum(i, readNum(i)); });
+      var r = calc(state);
+      last = r;
+      document.getElementById("summary").textContent = summaryText(state);
+      document.getElementById("fair").textContent = rand(r.total);
+      document.getElementById("range").textContent = "Regverdige reeks: " + rand(r.low) + " tot " + rand(r.high);
+      document.getElementById("threshold").textContent = rand(r.red);
+      document.getElementById("total").textContent = rand(r.total);
+      var max = Math.max.apply(null, r.rows.map(function (x) { return x.shown; }));
+      var ul = document.getElementById("rows");
+      ul.innerHTML = "";
+      r.rows.forEach(function (row) {
+        var li = document.createElement("li");
+        li.className = "row";
+        li.innerHTML = '<span class="row__label"></span><span class="row__val"></span><span class="row__bar" aria-hidden="true"><span></span></span>';
+        li.children[0].textContent = row.key;
+        li.children[1].textContent = rand(row.shown);
+        li.querySelector(".row__bar span").style.transform = "scaleX(" + (max ? row.shown / max : 0) + ")";
+        ul.appendChild(li);
+      });
+      document.getElementById("updated-note").textContent = "Dit is 'n skatting op pryse van " + PRICES_UPDATED + ". Jou presiese prys hang af van jou huis.";
+      tool.hidden = true;
+      resultEl.hidden = false;
+      resultEl.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      document.getElementById("result-title").focus({ preventScroll: true });
+      updateActions();
+    }
+    document.getElementById("show").addEventListener("click", showResult);
+    document.getElementById("change").addEventListener("click", function () {
+      resultEl.hidden = true; tool.hidden = false; show(0);
+      tool.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    });
+
+    /* ---------- Next step: WhatsApp ---------- */
+    var nameI = document.getElementById("name"), consentI = document.getElementById("consent");
+    var quoteBtn = document.getElementById("send-quote"), reportBtn = document.getElementById("send-report"), hintEl = document.getElementById("action-hint");
+    function updateActions() {
+      var ok = nameI.value.trim().length > 1 && consentI.checked;
+      quoteBtn.disabled = reportBtn.disabled = !ok;
+      hintEl.textContent = ok ? "Reg so. WhatsApp maak oop met jou PrysReg-besonderhede." : "Vul jou naam in en merk die blokkie.";
+    }
+    nameI.addEventListener("input", updateActions);
+    consentI.addEventListener("change", updateActions);
+
+    function message(kind) {
+      var r = last;
+      var ask = kind === "quote" ? "Ek wil graag 'n vaste prys van 'n BouReg vakman kry." : "Stuur asseblief my PrysReg-verslag.";
+      return "Hallo BouReg, ek is " + nameI.value.trim().replace(/\s+/g, " ") + ". " + ask +
+        " Knoppie: " + (kind === "quote" ? "Kry my vaste prys" : "Stuur my PrysReg-verslag") +
+        ". Dorp: " + TOWNS[state.town] +
+        ". Werk: " + JOBS[state.job] +
+        ". Grootte: " + sizeText(state) +
+        ". Materiaal: " + MATERIALS[state.material] +
+        (state.job === "kitchen" ? ". Blad: " + (state.stone ? "granite/quartz" : "postform") : "") +
+        ". Ekstras: " + extrasText(state) +
+        ". Regte prys: " + rand(r.total, true) +
+        ". Regverdige reeks: " + rand(r.low, true) + " tot " + rand(r.high, true) + ".";
+    }
+    function waUrl(kind) { return "https://wa.me/" + WHATSAPP_NUMBER.replace(/\D/g, "") + "?text=" + encodeURIComponent(message(kind)); }
+    [quoteBtn, reportBtn].forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (b.disabled || !last) return;
+        var url = waUrl(b.getAttribute("data-kind"));
+        var w = window.open(url, "_blank");
+        if (w) { try { w.opener = null; } catch (err) {} } else { window.location.href = url; }
+      });
+    });
+
+    // For checking the sums
+    window.PrysReg = { calc: calc, state: state, url: waUrl, rand: rand };
+
+    document.getElementById("start").addEventListener("click", function (e) {
+      e.preventDefault();
+      tool.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      qs[current].querySelector("h2").focus({ preventScroll: true });
+    });
+    document.addEventListener("touchstart", function () {}, { passive: true });
+
+    markTown();
+    show(0, true);
+  })();
+</script>
+</body>
+</html>
