@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
 <meta name="theme-color" content="#55613F">
 <title>BouReg | Vir bouers en kontrakteurs in Upington</title>
 <meta name="description" content="Bou jy al 5+ jaar in Upington? BouReg stuur ernstige kliënte na net 2 Founding-vakmanne. Eerste 3 navrae gratis.">
@@ -12,19 +11,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
 <script>
-  // DRAFT: not linked from the other pages and not deployed yet.
-  // Language before first paint: ?lang=, then this page's saved choice, else Afrikaans.
+  // The page always opens in Afrikaans. EN is a switch for this visit only.
   (function () {
-    var d = document.documentElement, l = "af";
-    var q = (location.search.match(/[?&]lang=(af|en)\b/) || [])[1];
-    try { var s = localStorage.getItem("boureg-lang:" + location.pathname); if (s === "af" || s === "en") l = s; } catch (err) {}
-    if (q) l = q;
-    d.lang = l;
+    var d = document.documentElement;
+    d.lang = "af";
     d.classList.add("js");
   })();
 </script>
 <link rel="stylesheet" href="assets/boureg.css">
 <style>
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   /* Contractor sign-up page. Olive marks the pros' side of BouReg, rust stays the one action colour. */
   html[lang="af"] [data-l="en"], html[lang="en"] [data-l="af"] { display: none !important; }
   body { background: var(--bone); }
@@ -188,7 +184,10 @@
     <div class="box form-card" data-step="form">
       <h2 id="form-title"><span data-l="af">Sluit aan</span><span data-l="en">Sign up</span></h2>
       <p class="lead-line"><span data-l="af">Net jou naam, selnommer en e-pos. Ons bel jou.</span><span data-l="en">Just your name, cell number and email. We call you.</span></p>
-      <form id="pro-form" novalidate aria-labelledby="form-title">
+      <form id="pro-form" name="vakmanne" method="POST" action="/vakmanne.html" data-netlify="true" netlify-honeypot="bot-field" novalidate aria-labelledby="form-title">
+        <input type="hidden" name="form-name" value="vakmanne">
+        <input type="hidden" name="taal" id="taal" value="af">
+        <p class="hp" aria-hidden="true"><label>Los hierdie oop <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <div class="fields">
           <div>
             <label class="label" for="name"><span data-l="af">Jou naam</span><span data-l="en">Your name</span></label>
@@ -208,11 +207,11 @@
         </div>
         <div class="ticks">
           <label class="consent" for="qualify">
-            <input type="checkbox" id="qualify" required aria-required="true">
+            <input type="checkbox" id="qualify" name="5_jaar_en_verwysings" value="ja" required aria-required="true">
             <span><span data-l="af">Ek het 5+ jaar ervaring en verwysings wat BouReg mag bel.</span><span data-l="en">I have 5+ years of experience and references BouReg may phone.</span></span>
           </label>
           <label class="consent" for="consent">
-            <input type="checkbox" id="consent" required aria-required="true">
+            <input type="checkbox" id="consent" name="mag_kontak" value="ja" required aria-required="true">
             <span><span data-l="af">BouReg mag my op WhatsApp en per e-pos kontak oor werk in Upington.</span><span data-l="en">BouReg may contact me on WhatsApp and by email about work in Upington.</span></span>
           </label>
         </div>
@@ -229,9 +228,10 @@
     <div class="box done" data-step="done" hidden tabindex="-1" id="done">
       <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
       <h2><span data-l="af">Dankie, <b class="js-name"></b>.</span><span data-l="en">Thanks, <b class="js-name"></b>.</span></h2>
-      <p><span data-l="af">WhatsApp maak oop met jou besonderhede. Druk stuur in die gesprek en ons bel jou om meer oor jou werk te hoor.</span><span data-l="en">WhatsApp is opening with your details. Press send in the chat and we will call you to hear more about your work.</span></p>
+      <p class="js-wa" hidden><span data-l="af">WhatsApp maak oop met jou besonderhede. Druk stuur in die gesprek en ons bel jou om meer oor jou werk te hoor.</span><span data-l="en">WhatsApp is opening with your details. Press send in the chat and we will call you to hear more about your work.</span></p>
+      <p class="js-nowa"><span data-l="af">Ons het jou besonderhede. Ons bel jou om meer oor jou werk te hoor.</span><span data-l="en">We have your details. We will call you to hear more about your work.</span></p>
       <p><span data-l="af">Hou solank 6 foto's van werk wat jy klaargemaak het, en die nommers van 2 vorige kliënte, gereed.</span><span data-l="en">Meanwhile, have 6 photos of finished jobs and the numbers of 2 past clients ready.</span></p>
-      <a class="btn btn--primary" id="again" href="https://wa.me/" target="_blank" rel="noopener"><span data-l="af">Maak WhatsApp weer oop</span><span data-l="en">Open WhatsApp again</span></a>
+      <a class="btn btn--primary" id="again" hidden href="https://wa.me/" target="_blank" rel="noopener"><span data-l="af">Maak WhatsApp weer oop</span><span data-l="en">Open WhatsApp again</span></a>
     </div>
   </div>
 
@@ -285,7 +285,6 @@
   (function () {
     "use strict";
     var root = document.documentElement;
-    var LANG_KEY = "boureg-lang:" + location.pathname;
     var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var form = document.getElementById("pro-form");
     var nameI = document.getElementById("name"), phoneI = document.getElementById("phone"), emailI = document.getElementById("email");
@@ -297,12 +296,14 @@
       af: {
         title: "BouReg | Vir bouers en kontrakteurs in Upington",
         name: "Gee jou naam.", phone: "Gee 'n selnommer met 10 syfers, soos 082 123 4567.", email: "Gee 'n e-posadres soos naam@voorbeeld.co.za.",
+        sending: "Stuur...", failed: "Dit het nie deurgegaan nie. Kyk jou internet en probeer weer.",
         ready: "Alles reg. Tik op Sluit aan.", ticks: "Merk albei blokkies om aan te sluit.", fields: "Vul jou naam, selnommer en e-pos in.",
         msg: function (d) { return "Hallo BouReg, ek wil as vakman in Upington aansluit. Naam: " + d.name + ". Selnommer: " + d.phone + ". E-pos: " + d.email + ". Ek het 5+ jaar ervaring en verwysings wat julle mag bel."; }
       },
       en: {
         title: "BouReg | For builders and contractors in Upington",
         name: "Add your name.", phone: "Add a 10 digit cell number, like 082 123 4567.", email: "Add an email address like name@example.co.za.",
+        sending: "Sending...", failed: "That did not go through. Check your internet and try again.",
         ready: "All set. Tap Sign up.", ticks: "Tick both boxes to sign up.", fields: "Fill in your name, cell number and email.",
         msg: function (d) { return "Hi BouReg, I'd like to join as a pro in Upington. Name: " + d.name + ". Cell: " + d.phone + ". Email: " + d.email + ". I have 5+ years of experience and references you may phone."; }
       }
@@ -347,33 +348,54 @@
       checks.forEach(function (c) { var ok = c.ok(c.el.value); showErr(c, !ok); if (!ok && !bad) bad = c.el; });
       if (bad) { bad.focus(); return; }
       if (sendBtn.disabled) return;
+      var hasWa = !!WHATSAPP_NUMBER.replace(/\D/g, "");
       var url = waHref(T[lang()].msg(details()));
-      document.getElementById("again").href = url;
-      document.querySelectorAll(".js-name").forEach(function (b) { b.textContent = details().name.split(" ")[0]; });
-      // Swap the form for the thank-you card
-      formCard.style.opacity = reduceMotion ? "" : "0";
-      setTimeout(function () {
-        formCard.hidden = true; doneCard.hidden = false;
-        doneCard.focus({ preventScroll: true });
-        doneCard.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
-      }, reduceMotion ? 0 : 200);
-      var w = window.open(url, "_blank");
-      if (w) { try { w.opener = null; } catch (err) {} } else { window.location.href = url; }
+      // Open WhatsApp straight away (in the tap) so phones don't block it
+      var w = hasWa ? window.open(url, "_blank") : null;
+      if (w) { try { w.opener = null; } catch (err) {} }
+      phoneI.value = details().phone;
+      document.getElementById("taal").value = lang();
+      sendBtn.disabled = true;
+      statusEl.classList.remove("is-ready");
+      statusEl.textContent = T[lang()].sending;
+      // Save the sign-up in Netlify Forms
+      fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(new FormData(form)).toString()
+      }).then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        if (hasWa && !w) window.location.href = url;
+        document.getElementById("again").href = url;
+        document.getElementById("again").hidden = !hasWa;
+        document.querySelector(".js-wa").hidden = !hasWa;
+        document.querySelector(".js-nowa").hidden = hasWa;
+        document.querySelectorAll(".js-name").forEach(function (b) { b.textContent = details().name.split(" ")[0]; });
+        // Swap the form for the thank-you card
+        formCard.style.opacity = reduceMotion ? "" : "0";
+        setTimeout(function () {
+          formCard.hidden = true; doneCard.hidden = false;
+          doneCard.focus({ preventScroll: true });
+          doneCard.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+        }, reduceMotion ? 0 : 200);
+      }).catch(function () {
+        sendBtn.disabled = false;
+        statusEl.textContent = T[lang()].failed;
+      });
     });
     window.BouRegPro = { buildUrl: function () { return waHref(T[lang()].msg(details())); } };
 
-    function setLang(l, save) {
+    function setLang(l) {
       root.lang = l;
       document.title = T[l].title;
       document.querySelectorAll(".lang__btn").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-lang") === l ? "true" : "false"); });
       emailI.placeholder = l === "af" ? "naam@voorbeeld.co.za" : "name@example.co.za";
       checks.forEach(function (c) { if (c.el.getAttribute("aria-invalid") === "true") showErr(c, true); });
       update();
-      if (save) { try { localStorage.setItem(LANG_KEY, l); } catch (err) {} }
     }
-    document.querySelectorAll(".lang__btn").forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-lang"), true); }); });
+    document.querySelectorAll(".lang__btn").forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); }); });
     document.addEventListener("touchstart", function () {}, { passive: true });
-    setLang(lang(), false);
+    setLang("af");
 
     var header = document.querySelector(".header");
     if ("IntersectionObserver" in window) {
