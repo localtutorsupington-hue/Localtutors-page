@@ -16,7 +16,7 @@ const WHATSAPP_NUMBER = "";
     "WhatsApp us": "WhatsApp ons",
     "Built by pros with years of experience.": "Gebou deur vakmanne met jare se ondervinding.",
     "Not someone trying it for the first time.": "Nie iemand wat dit vir die eerste keer probeer nie.",
-    "Cupboards, kitchens, backyard rooms, patios and bathrooms in Upington. One of our experienced pros calls you within 48 hours.": "Kaste, kombuise, buitekamers, patio's en badkamers in Upington. Een van ons ervare vakmanne bel jou binne 48 uur.",
+    "Cupboards, kitchens, backyard rooms, patios and bathrooms in Bloemfontein. One of our experienced pros calls you within 48 hours.": "Kaste, kombuise, buitekamers, patio's en badkamers in Bloemfontein. Een van ons ervare vakmanne bel jou binne 48 uur.",
     "Free quote": "Gratis kwotasie",
     "Back": "Terug",
     "Get your free quote": "Kry jou gratis kwotasie",
@@ -125,7 +125,7 @@ const WHATSAPP_NUMBER = "";
     "What if I'm not happy with the pro?": "Wat as ek nie tevrede is met die vakman nie?",
     "Tell us on WhatsApp and we send another of our pros.": "Laat weet ons op WhatsApp en ons stuur nog een van ons vakmanne.",
     "Which areas do you work in?": "In watter areas werk julle?",
-    "All of Upington for now, from Paballelo to Flora Park and Louisvale.": "Vir nou die hele Upington, van Paballelo tot Flora Park en Louisvale.",
+    "All of Bloemfontein for now, from Heidedal to Langenhoven Park and Woodland Hills.": "Vir nou die hele Bloemfontein, van Heidedal tot Langenhoven Park en Woodland Hills.",
     "Do I pay BouReg?": "Betaal ek vir BouReg?",
     "No. The quote is free for you.": "Nee. Die kwotasie is gratis vir jou.",
     "Where we work": "Waar ons werk",
@@ -134,17 +134,17 @@ const WHATSAPP_NUMBER = "";
     "Our pros are independent businesses checked by BouReg.": "Ons vakmanne is onafhanklike besighede wat deur BouReg nagegaan is.",
     "Get my free quote": "Kry my gratis kwotasie",
     // Town pages
-    "Upington homeowners: read this before you pay any builder a deposit.": "Huiseienaars in Upington: lees dit voordat jy enige bouer 'n deposito betaal.",
+    "Bloemfontein homeowners: read this before you pay any builder a deposit.": "Huiseienaars in Bloemfontein: lees dit voordat jy enige bouer 'n deposito betaal.",
     "We look at photos of their real jobs and phone 2 past clients.": "Ons kyk na foto's van hul regte werk en bel 2 vorige kliënte.",
     "Written quote first. Fair deposit, never the full amount upfront.": "Eers 'n skriftelike kwotasie. Billike deposito, nooit die volle bedrag vooraf nie.",
-    "Upington homes, built by pros with years of experience.": "Huise in Upington, gebou deur vakmanne met jare se ondervinding.",
-    "Cupboards, kitchens, backyard rooms, patios and bathrooms, from Paballelo to Flora Park and Louisvale. One of our experienced Upington pros calls you within 48 hours.": "Kaste, kombuise, buitekamers, patio's en badkamers, van Paballelo tot Flora Park en Louisvale. Een van ons ervare vakmanne in Upington bel jou binne 48 uur.",
-    "Which Upington suburb do you stay in?": "In watter woonbuurt in Upington bly jy?",
-    "Local Upington pros with at least 5 years doing this exact work.": "Plaaslike vakmanne in Upington met minstens 5 jaar in presies hierdie werk.",
-    "Serving homes across Upington. Our pros are independent businesses checked by BouReg.": "Ons werk in heel Upington. Ons vakmanne is onafhanklike besighede wat deur BouReg nagegaan is.",
+    "Bloemfontein homes, built by pros with years of experience.": "Huise in Bloemfontein, gebou deur vakmanne met jare se ondervinding.",
+    "Cupboards, kitchens, backyard rooms, patios and bathrooms, from Heidedal to Langenhoven Park and Woodland Hills. One of our experienced Bloemfontein pros calls you within 48 hours.": "Kaste, kombuise, buitekamers, patio's en badkamers, van Heidedal tot Langenhoven Park en Woodland Hills. Een van ons ervare vakmanne in Bloemfontein bel jou binne 48 uur.",
+    "Which Bloemfontein suburb do you stay in?": "In watter woonbuurt in Bloemfontein bly jy?",
+    "Local Bloemfontein pros with at least 5 years doing this exact work.": "Plaaslike vakmanne in Bloemfontein met minstens 5 jaar in presies hierdie werk.",
+    "Serving homes across Bloemfontein. Our pros are independent businesses checked by BouReg.": "Ons werk in heel Bloemfontein. Ons vakmanne is onafhanklike besighede wat deur BouReg nagegaan is.",
     "Built by experienced builders and contractors.": "Gebou deur ervare bouers en kontrakteurs.",
     "From built-in cupboards and kitchens to backyard rooms, patios and bathrooms.": "Van ingeboude kaste en kombuise tot buitekamers, patio's en badkamers.",
-    "We help you get the right people for the job in Upington.": "Ons help jou om die regte mense vir die werk te kry in Upington.",
+    "We help you get the right people for the job in Bloemfontein.": "Ons help jou om die regte mense vir die werk te kry in Bloemfontein.",
     "Fill in your details and we will contact you within 24 hours to talk it through.": "Vul jou details in en ons kontak jou in 24\u00a0uur om verder te gesels.",
     "WhatsApp is opening with your job details. Press send in the chat and BouReg has your job. We contact you within 24 hours to talk it through.": "WhatsApp maak oop met die besonderhede van jou werk. Druk stuur in die gesprek en BouReg het jou werk. Ons kontak jou in 24\u00a0uur om verder te gesels.",
     "We call you on this number.": "Ons bel jou op hierdie nommer.",
@@ -161,7 +161,7 @@ const WHATSAPP_NUMBER = "";
     "Tick the box so we can send your job.": "Merk die blokkie sodat ons jou werk kan stuur.",
     "Hi BouReg, I'd like a free quote for a job at my home.": "Hallo BouReg, ek wil graag 'n gratis kwotasie hê vir werk by my huis."
   };
-  var TITLE_AF = document.documentElement.getAttribute("data-title-af") || "BouReg | Ervare vakmanne vir jou huis in Upington";
+  var TITLE_AF = document.documentElement.getAttribute("data-title-af") || "BouReg | Ervare vakmanne vir jou huis in Bloemfontein";
   var TITLE_EN = document.title;
   var lang = "en";
 
@@ -207,7 +207,7 @@ const WHATSAPP_NUMBER = "";
     var fromUrl = (location.search.match(/[?&]lang=(af|en)\b/) || [])[1];
     if (fromUrl) return fromUrl;
     try { var saved = localStorage.getItem(LANG_KEY); if (saved === "af" || saved === "en") return saved; } catch (err) {}
-    // A page can set its own starting language, e.g. the Upington page opens in Afrikaans
+    // A page can set its own starting language, e.g. the Bloemfontein page opens in Afrikaans
     var pageDefault = document.documentElement.getAttribute("data-default-lang");
     if (pageDefault === "af" || pageDefault === "en") return pageDefault;
     return /^af\b/i.test(navigator.language || "") ? "af" : "en";
@@ -419,14 +419,14 @@ const WHATSAPP_NUMBER = "";
 
   /* ---------- Suburb picker ---------- */
 
-  // Upington suburbs from postcode and property listings. BouReg works in Upington only for now.
+  // Bloemfontein suburbs (Mangaung suburb list and property listings). BouReg works in Bloemfontein only for now.
   // A town page (body data-town="...") only shows its own town.
   var SUBURBS = {
-    Upington: ["Bellvue", "Blikkies", "Blydeville", "Die Rand", "Flora Park", "Hillside", "Keidebees", "Lemoendraai", "Louisvale", "Louisvaleweg", "Morning Glory", "Oosterville", "Paballelo", "Progress", "Rainbow", "Riverside", "Rosedale", "Straussburg", "Upington Central"]
+    Bloemfontein: ["Arboretum", "Bainsvlei", "Batho", "Baysvalley", "Bayswater", "Bloemfontein Central", "Brandwag", "Dan Pienaar", "Ehrlich Park", "Fauna", "Fichardt Park", "Gardenia Park", "Generaal De Wet", "Heidedal", "Helicon Heights", "Heuwelsig", "Hilton", "Hospitaalpark", "Langenhoven Park", "Lourier Park", "Navalsig", "Noordhoek", "Oranjesig", "Pellissier", "Pentagon Park", "Rocklands", "Uitsig", "Universitas", "Waverley", "Westdene", "Wilgehof", "Willows", "Woodland Hills"]
   };
-  var ALSO = { "Bellvue": "bellevue", "Upington Central": "sentraal middedorp cbd", "Straussburg": "strausburg", "Louisvaleweg": "louisvale road" };
+  var ALSO = { "Bloemfontein Central": "sentraal middedorp cbd stad", "Fichardt Park": "fichardtpark", "Langenhoven Park": "langenhovenpark", "Lourier Park": "lourierpark", "Ehrlich Park": "ehrlichpark", "Gardenia Park": "gardeniapark", "Pentagon Park": "pentagonpark", "Hospitaalpark": "hospital park hospitaal park", "Generaal De Wet": "general de wet", "Baysvalley": "bays valley", "Bainsvlei": "bainsvlei plotte" };
   var TOWN = document.body.getAttribute("data-town") || "";
-  var TOWNS = TOWN ? [TOWN] : ["Upington"];
+  var TOWNS = TOWN ? [TOWN] : ["Bloemfontein"];
   var PLACES = [];
   TOWNS.forEach(function (town) {
     SUBURBS[town].forEach(function (suburb) { PLACES.push({ suburb: suburb, town: town, also: ALSO[suburb] || "" }); });
@@ -487,7 +487,7 @@ const WHATSAPP_NUMBER = "";
 
   /* ---------- Rough estimate: type an amount or pick a range ---------- */
 
-  // Ranges per job, from South African price guides (2025/2026), set toward the lower middle for Upington.
+  // Ranges per job, from South African price guides (2025/2026), set toward the lower middle for Bloemfontein.
   // [from, to]; to = 0 means "more than".
   var RANGES_BY_JOB = {
     "Cupboards and built-ins": [[5000, 10000], [10000, 20000], [20000, 35000], [35000, 60000], [60000, 0]],
@@ -706,7 +706,7 @@ const WHATSAPP_NUMBER = "";
 
   setLanguage(pickStartLanguage(), false);
 
-  // A link like upington.html?job=Kitchen fills in the job (used by the About page's service cards)
+  // A link like bloemfontein.html?job=Kitchen fills in the job (used by the About page's service cards)
   var jobParam = (new URLSearchParams(location.search)).get("job");
   if (jobParam) {
     form.querySelectorAll('.chips[data-field="job"] .chip').forEach(function (chip) {

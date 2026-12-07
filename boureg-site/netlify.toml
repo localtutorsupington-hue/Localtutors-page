@@ -8,3 +8,9 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=3600"
+
+# The town page moved from Upington to Bloemfontein
+[[redirects]]
+  from = "/upington.html"
+  to = "/bloemfontein.html"
+  status = 301
