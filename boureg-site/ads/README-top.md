@@ -1,6 +1,6 @@
 # BouReg ad pack: leaks, solar, security
 
-Three ad ideas from the "Ad ideas" note, each made three ways, in Afrikaans and English:
+Three ad ideas from the "Ad ideas" note, in Afrikaans and English. Round 1 made each idea three ways:
 
 | Idea | Note ad | Chat ad | Two-people video |
 |---|---|---|---|
@@ -9,12 +9,31 @@ Three ad ideas from the "Ad ideas" note, each made three ways, in Afrikaans and 
 | Security system vs. a break-in | `out/note-security-af.png`, `out/note-security-en.png` | `out/chat-security-af.png`, `out/chat-security-en.png` | `out/video-security-af.mp4`, `out/video-security-en.mp4` |
 
 - Stills are 1080 x 1350 (4:5, the best size for the Facebook and Instagram feed).
-- Videos are 1080 x 1920 (9:16, for Reels, Stories and TikTok), 24 fps, 22 to 32 seconds.
+- Videos are 1080 x 1920 (9:16, for Reels, Stories and TikTok), 24 fps, 23 to 34 seconds, with voices.
 - The chat ad uses the meme from the note: she sends panicked messages, he replies calmly ("Ek was net 10 min in die stort 😂"), then he has already sorted it out with a BouReg vakman.
 
-## Important: the videos have no voices
+## More formats (round 2)
 
-There is no text-to-speech engine in this build environment (the downloads for one were blocked), so the videos are **captioned cartoon video calls with pop sounds**, not spoken dialogue. Most people watch feed video with the sound off, so captions do the work. For a version with real voices, use the voiceover script and the AI video prompts further down, or film two people with the filming script.
+For each of the 3 ideas, in Afrikaans and English:
+
+| Format | Files | Size |
+|---|---|---|
+| Messenger-style chat (with a "Replied to you" quote) | `out/more/messenger-<idea>-<lang>.png` | 1080 x 1350 |
+| Notification trick, 2-slide carousel ("Jou geld 💸: Baby kom asseblief terug, ek mis jou") | `out/more/notify-<idea>-<lang>-1.png` and `-2.png` | 1080 x 1350 |
+| Lifestyle ad ("Beskerm die mense vir wie jy lief is") | `out/more/life-<idea>-<lang>.png` | 1080 x 1350 |
+| Narrated slideshow video | `out/slides-<idea>-<lang>.mp4` | 1080 x 1920 |
+| 5 second looping GIF | `out/gif-<idea>-<lang>.gif` | 600 x 600 |
+
+Contractor outreach: one "We're looking for 2 ..." recruitment post per niche, in Afrikaans and English: `out/more/recruit-<niche>-<lang>.png` (plumbing, building, electrical, outdoor, roofing). They send people to the free sign-up page.
+
+Realistic 30 second UGC videos and realistic lifestyle photos can't be generated here. `PROMPTS.md` has ready-to-paste prompts for Google Veo 3 (video) and ChatGPT or Gemini (photos).
+
+## Voices
+
+The two-people videos and the slideshows now have voices, made with **HyperFrames'** local voice model (Kokoro-82M, which `npx hyperframes tts` downloads). The slideshows and GIFs are rendered with `npx hyperframes render`.
+
+- The model has no Afrikaans voice. The Afrikaans videos use its British English voices with Afrikaans pronunciation, so they sound like an English speaker reading Afrikaans. Listen before you use them; the English versions sound more natural.
+- For a real Afrikaans voice, record a person over the video (the scripts are below), or use the Veo 3 prompts.
 
 ## Check the numbers before you run the ads
 
@@ -110,6 +129,9 @@ Everything is plain HTML rendered with the Playwright browser that is already in
 
 - All words live in `src/ads-data.js`. Change a line there, then re-render.
 - Notes and chats: `cd src && node shoot-stills.js` (or `node shoot-stills.js chat leak af` for one).
-- Videos: `cd src && node shoot-video.js` (or `node shoot-video.js solar en`). Needs ffmpeg. Add `--test` to get 5 sample frames instead of a video.
+- Voices: make a Python venv with `pip install kokoro-onnx soundfile`, run `npx hyperframes tts "test"` once so the model downloads, then `venv/bin/python src/make-voices.py` (videos) and `venv/bin/python src/make-slide-voices.py` (slideshows).
+- Videos: `cd src && node shoot-video.js` (or `node shoot-video.js solar en`). Needs ffmpeg. Uses the voices if they exist; add `--silent` for the captions-only version, or `--test` for 5 sample frames.
+- New stills (Messenger, notification, lifestyle, recruitment): `cd src && node shoot-more.js`.
+- Slideshows and GIFs: `cd src && node make-hyperframes.js <build-folder> <gsap.min.js>` (get GSAP with `npm pack gsap`, because the CDN copy can be blocked).
 - Drawings (kitchen, shower, roof, people) are in `src/art.js`.
 

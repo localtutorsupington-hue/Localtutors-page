@@ -77,11 +77,17 @@
 
   /* ---- Timeline ---- */
   var START = 0.6, GAP = 0.22, END_LEN = 3.6, line = [], t0 = START;
-  T.lines.forEach(function (l) {
-    var words = nb(l[1]).split(" ");
-    var dur = Math.max(1.5, 0.55 + words.length * 0.28);
-    line.push({ who: l[0], text: l[1], words: words, mood: l[2], start: t0, end: t0 + dur });
-    t0 += dur + GAP;
+  // With voices (window.VOICE, set by shoot-video.js) each line lasts as long as its audio
+  var V = window.VOICE && window.VOICE.lines;
+  T.lines.forEach(function (l, i) {
+    var words = nb(l[1]).split(" "), dur, talk;
+    if (V) { talk = V[i].dur; dur = talk + 0.15; }
+    else { dur = Math.max(1.5, 0.55 + words.length * 0.28); talk = dur - 0.3; }
+    // when each word ends, spread by word length
+    var tot = 0, ends = words.map(function (w) { tot += w.length + 2; return tot; }).map(function (e) { return e / tot * talk; });
+    line.push({ who: l[0], text: l[1], words: words, ends: ends, talk: talk, level: V ? V[i].level : null, mood: l[2], start: t0, end: t0 + dur });
+    var next = T.lines[i + 1];
+    t0 += dur + (V ? (next && next[0] === l[0] ? 0.25 : 0.45) : GAP);
   });
   var TALK_END = t0 + 0.5, TOTAL = TALK_END + END_LEN;
   window.TIMELINE = { total: TOTAL, starts: line.map(function (l) { return l.start; }), talkEnd: TALK_END };
@@ -135,9 +141,9 @@
       eyes.setAttribute("transform", bp < 0.12 ? "translate(0 322) scale(1 0.1) translate(0 -322)" : "");
       var open = false;
       if (speaking) {
-        var into = t - active.start, wl = (active.end - active.start - 0.3) / active.words.length;
-        var wi = Math.floor(into / wl), wp = (into % wl) / wl;
-        open = into < active.end - active.start - 0.3 && wp < 0.62 && Math.floor(into / 0.12) % 3 !== 2;
+        var into = t - active.start;
+        if (active.level) { var lv = active.level[Math.floor(into * 24)] || 0; open = lv > 0.28; }
+        else { var wl = active.talk / active.words.length, wp = (into % wl) / wl; open = into < active.talk && wp < 0.62 && Math.floor(into / 0.12) % 3 !== 2; }
       }
       g.querySelector(".m-open").style.display = open ? "" : "none";
       g.querySelector(".m-closed").style.display = open ? "none" : "";
@@ -145,8 +151,8 @@
       // captions, word by word
       var cap = document.getElementById("cap" + slot);
       if (speaking) {
-        var into2 = t - active.start, per = (active.end - active.start - 0.3) / active.words.length;
-        var n = Math.min(active.words.length, Math.floor(into2 / per) + 1);
+        var into2 = t - active.start, n = 1;
+        while (n < active.words.length && into2 > active.ends[n - 1]) n++;
         cap.innerHTML = "<span>" + active.words.map(function (w, i) {
           return '<b class="' + (i === n - 1 ? "now" : i >= n ? "later" : "") + '">' + w.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</b>";
         }).join(" ") + "</span>";

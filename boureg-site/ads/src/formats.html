@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="af">
+<head>
+<meta charset="utf-8">
+<title>BouReg formats</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Archivo:wght@800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #555; }
+  .ad { position: relative; width: 1080px; height: 1350px; overflow: hidden; font-family: "Inter", system-ui, sans-serif; }
+  .k { display: none; } body[data-kind="messenger"] .k-messenger, body[data-kind="notify1"] .k-notify1, body[data-kind="notify2"] .k-notify2, body[data-kind="life"] .k-life, body[data-kind="recruit"] .k-recruit { display: flex; }
+
+  /* ---------- Messenger-style chat ---------- */
+  .k-messenger { position: absolute; inset: 0; flex-direction: column; background: #0A0A0D; color: #F2F2F5; }
+  .m-top { display: flex; align-items: center; gap: 20px; padding: 70px 40px 26px 30px; border-bottom: 1px solid #1C1C22; }
+  .m-top svg { width: 44px; height: 44px; color: #A86BFF; flex: none; }
+  .m-av { width: 88px; height: 88px; border-radius: 50%; background: linear-gradient(140deg, #6B5A4A, #2E2620); display: grid; place-items: center; font-size: 40px; font-weight: 700; position: relative; flex: none; }
+  .m-av::after { content: ""; position: absolute; right: 2px; bottom: 2px; width: 22px; height: 22px; border-radius: 50%; background: #31D158; border: 4px solid #0A0A0D; }
+  .m-who { flex: 1; } .m-who b { display: block; font-size: 40px; font-weight: 700; } .m-who span { font-size: 28px; color: #9A9AA5; }
+  .m-icons { display: flex; gap: 40px; }
+  .m-wall { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px 30px 20px; gap: 6px; position: relative; }
+  .m-div { display: flex; align-items: center; gap: 22px; color: #A0A0AA; font-size: 27px; font-weight: 600; margin: 6px 0 16px; }
+  .m-div::before, .m-div::after { content: ""; flex: 1; height: 2px; background: #3A3A44; }
+  .m-row { display: flex; align-items: flex-end; gap: 14px; }
+  .m-row.me { justify-content: flex-end; }
+  .m-row .pic { width: 58px; height: 58px; border-radius: 50%; flex: none; background: linear-gradient(140deg, #6B5A4A, #2E2620); display: grid; place-items: center; font-size: 26px; font-weight: 700; visibility: hidden; }
+  .m-row .pic.show { visibility: visible; }
+  .bub { max-width: 74%; padding: 18px 30px; font-size: 40px; line-height: 1.28; border-radius: 44px; }
+  .them .bub { background: #2A2A31; }
+  .me .bub { color: #fff; }
+  .m-row.gapt { margin-top: 18px; }
+  .m-reply { margin: 22px 0 4px 72px; display: flex; flex-direction: column; gap: 8px; }
+  .m-reply small { font-size: 27px; color: #A0A0AA; font-weight: 500; padding-left: 4px; }
+  .m-reply .q { display: flex; gap: 14px; }
+  .m-reply .q i { width: 6px; border-radius: 3px; background: #3A3A44; }
+  .m-reply .q span { padding: 18px 28px; border-radius: 40px; font-size: 34px; line-height: 1.28; color: #D9CCFF; background: #4A2A8C; max-width: 640px; }
+  .m-in { display: flex; align-items: center; gap: 26px; padding: 18px 30px 56px; }
+  .m-in svg { width: 50px; height: 50px; color: #A86BFF; flex: none; }
+  .m-in .f { flex: 1; height: 86px; border-radius: 44px; background: #1E1E24; display: flex; align-items: center; padding: 0 30px; font-size: 34px; color: #8C8C96; }
+
+  /* ---------- Notification, slide 1: lock screen ---------- */
+  .k-notify1 { position: absolute; inset: 0; flex-direction: column; align-items: center; color: #fff;
+    background: radial-gradient(120% 70% at 30% 20%, #5B4A6E 0%, transparent 60%), radial-gradient(90% 60% at 80% 85%, #B4472A 0%, transparent 60%), linear-gradient(170deg, #2A2238, #120E14 70%); }
+  .ls-top { width: 100%; display: flex; justify-content: space-between; padding: 44px 70px 0; font-size: 32px; font-weight: 600; }
+  .ls-date { margin-top: 70px; font-size: 40px; font-weight: 500; opacity: .9; }
+  .ls-time { font-size: 250px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; margin-top: 4px; }
+  .ls-note { margin-top: 110px; width: 960px; border-radius: 52px; padding: 34px 38px; display: flex; gap: 28px; align-items: center; background: rgba(245,240,250,.2); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+  .ls-app { width: 104px; height: 104px; border-radius: 26px; background: linear-gradient(#5FE07A, #24B347); display: grid; place-items: center; flex: none; }
+  .ls-app svg { width: 64px; height: 64px; }
+  .ls-txt { flex: 1; min-width: 0; }
+  .ls-txt .r1 { display: flex; justify-content: space-between; gap: 20px; font-size: 36px; }
+  .ls-txt b { font-weight: 700; } .ls-txt .now { opacity: .7; font-size: 30px; }
+  .ls-txt p { margin-top: 6px; font-size: 38px; line-height: 1.25; }
+  .ls-older { margin-top: 18px; width: 900px; height: 40px; border-radius: 0 0 40px 40px; background: rgba(245,240,250,.1); }
+  .ls-bot { position: absolute; bottom: 70px; left: 90px; right: 90px; display: flex; justify-content: space-between; }
+  .ls-bot div { width: 112px; height: 112px; border-radius: 50%; background: rgba(255,255,255,.16); display: grid; place-items: center; }
+  .ls-bot svg { width: 48px; height: 48px; }
+  .ls-hint { position: absolute; bottom: 104px; left: 0; right: 0; text-align: center; font-size: 30px; opacity: .75; }
+
+  /* ---------- Notification, slide 2: the opened message ---------- */
+  .k-notify2 { position: absolute; inset: 0; flex-direction: column; background: #000; color: #fff; }
+  .n2-top { display: flex; flex-direction: column; align-items: center; padding-top: 60px; position: relative; }
+  .n2-back { position: absolute; left: 40px; top: 74px; display: flex; align-items: center; gap: 8px; background: #1C1C1E; border-radius: 40px; padding: 14px 26px 14px 16px; font-size: 32px; font-weight: 600; }
+  .n2-back svg { width: 40px; height: 40px; }
+  .n2-av { width: 150px; height: 150px; border-radius: 50%; background: linear-gradient(#5E5A66, #3A3740); display: grid; place-items: center; font-size: 80px; }
+  .n2-name { margin-top: -16px; background: #1C1C1E; border-radius: 40px; padding: 14px 34px; font-size: 40px; font-weight: 700; position: relative; }
+  .n2-meta { margin-top: 44px; text-align: center; color: #8E8E93; font-size: 28px; line-height: 1.4; font-weight: 500; }
+  .n2-wall { padding: 30px 44px; display: flex; flex-direction: column; gap: 14px; }
+  .n2-bub { align-self: flex-start; max-width: 860px; background: #262628; border-radius: 46px; padding: 28px 38px; font-size: 44px; line-height: 1.3; white-space: pre-line; }
+  .n2-bub b { color: #63A7FF; font-weight: 500; text-decoration: underline; }
+
+  /* ---------- Lifestyle ---------- */
+  .k-life { position: absolute; inset: 0; flex-direction: column; background: #FFFBF4; color: #1E2320; font-family: "Public Sans", sans-serif; }
+  .lf-pic { height: 860px; position: relative; overflow: hidden; }
+  .lf-pic svg { width: 100%; height: 100%; display: block; }
+  .lf-txt { flex: 1; padding: 54px 76px 0; display: flex; flex-direction: column; }
+  .lf-txt h1 { font-family: "Archivo", sans-serif; font-weight: 900; font-size: 78px; line-height: 1.02; letter-spacing: -0.025em; }
+  .lf-txt p { margin-top: 20px; font-size: 34px; line-height: 1.32; color: #5C5A52; font-weight: 500; max-width: 900px; }
+  .lf-row { margin-top: auto; margin-bottom: 56px; display: flex; align-items: center; justify-content: space-between; }
+  .lf-cta { display: inline-flex; align-items: center; gap: 16px; background: #B4472A; color: #FFFBF4; border-radius: 60px; padding: 24px 40px; font-size: 34px; font-weight: 700; }
+  .lf-cta svg { width: 42px; height: 42px; }
+  .lf-row img { height: 92px; }
+
+  /* ---------- Recruitment post ---------- */
+  .k-recruit { position: absolute; inset: 0; flex-direction: column; justify-content: center; background: #0B0D0F; color: #F3F3F3; padding: 0 44px; }
+  .rc-card { background: #1C1D1F; border-radius: 56px; padding: 50px 54px 46px; }
+  .rc-head { display: flex; align-items: center; gap: 24px; }
+  .rc-av { width: 100px; height: 100px; border-radius: 50%; background: #B4472A; display: grid; place-items: center; flex: none; }
+  .rc-av img { width: 70px; }
+  .rc-head b { font-size: 38px; font-weight: 700; } .rc-head span { font-size: 36px; color: #8E8F93; margin-left: 10px; }
+  .rc-head .menu { margin-left: auto; width: 54px; }
+  .rc-text { margin-top: 30px; font-size: 42px; line-height: 1.32; white-space: pre-line; }
+  .rc-text .t { font-weight: 700; }
+  .rc-link { margin-top: 30px; border: 2px solid #34363A; border-radius: 30px; overflow: hidden; display: flex; }
+  .rc-link .lp { width: 210px; background: #B4472A; display: grid; place-items: center; flex: none; }
+  .rc-link .lp img { width: 120px; }
+  .rc-link .lt { padding: 22px 28px; }
+  .rc-link .lt small { display: block; font-size: 26px; color: #8E8F93; }
+  .rc-link .lt b { display: block; margin-top: 6px; font-size: 34px; line-height: 1.2; }
+  .rc-act { display: flex; gap: 60px; margin-top: 34px; }
+  .rc-act svg { width: 52px; height: 52px; color: #F3F3F3; }
+</style>
+</head>
+<body>
+<div class="ad" id="ad">
+  <!-- Messenger -->
+  <div class="k k-messenger">
+    <div class="m-top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      <div class="m-av" id="mAv"></div>
+      <div class="m-who"><b id="mName"></b><span id="mStat"></span></div>
+      <div class="m-icons">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3.5h3.5l2 5-2.5 1.5a11 11 0 0 0 6 6l1.5-2.5 5 2V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/></svg>
+      </div>
+    </div>
+    <div class="m-wall" id="mWall"></div>
+    <div class="m-in">
+      <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 7v10M7 12h10" stroke="#0A0A0D" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M20 16l-5-5-8 8.5"/></svg>
+      <div class="f">Aa</div>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 21H4a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1h3zM9 20.5V11l4-7.5c1.5 0 2.5 1 2.2 2.7L14.6 10H19a2 2 0 0 1 2 2.3l-1.2 6.4a2.5 2.5 0 0 1-2.5 1.8z"/></svg>
+    </div>
+  </div>
+
+  <!-- Notification: lock screen -->
+  <div class="k k-notify1">
+    <div class="ls-top"><span>Vodacom</span><span>5G ▮▮▮ 61%</span></div>
+    <p class="ls-date" id="lsDate"></p>
+    <p class="ls-time">21:47</p>
+    <div class="ls-note">
+      <div class="ls-app"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.6 1.4 4.9 3.6 6.5L5 21.5l4.1-2.2c.9.2 1.9.3 2.9.3 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg></div>
+      <div class="ls-txt"><div class="r1"><b id="lsFrom"></b><span class="now" id="lsNow"></span></div><p id="lsText"></p></div>
+    </div>
+    <div class="ls-older"></div>
+    <p class="ls-hint" id="lsHint"></p>
+    <div class="ls-bot">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M8 3h8l-1 6h-6z"/><rect x="9" y="9" width="6" height="12" rx="1.5"/></svg></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
+    </div>
+  </div>
+
+  <!-- Notification: opened message -->
+  <div class="k k-notify2">
+    <div class="n2-top">
+      <div class="n2-back"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>3</div>
+      <div class="n2-av" id="n2Av"></div>
+      <div class="n2-name" id="n2Name"></div>
+    </div>
+    <p class="n2-meta" id="n2Meta"></p>
+    <div class="n2-wall"><div class="n2-bub" id="n2First"></div><div class="n2-bub" id="n2Open"></div></div>
+  </div>
+
+  <!-- Lifestyle -->
+  <div class="k k-life">
+    <div class="lf-pic" id="lfPic"></div>
+    <div class="lf-txt">
+      <h1 id="lfHead"></h1>
+      <p id="lfSub"></p>
+      <div class="lf-row">
+        <span class="lf-cta"><svg viewBox="0 0 24 24" fill="#FFFBF4"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z"/></svg><span id="lfCta"></span></span>
+        <img src="../../assets/boureg-logo-stacked.svg" alt="BouReg">
+      </div>
+    </div>
+  </div>
+
+  <!-- Recruitment post -->
+  <div class="k k-recruit">
+    <div class="rc-card">
+      <div class="rc-head">
+        <div class="rc-av"><img src="../../assets/boureg-mark.svg" alt="" style="filter: brightness(0) invert(1)"></div>
+        <div><b>boureg.bloemfontein</b><span id="rcAgo"></span></div>
+        <svg class="menu" viewBox="0 0 24 24" fill="none" stroke="#8E8F93" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M8 16h12"/></svg>
+      </div>
+      <p class="rc-text" id="rcText"></p>
+      <div class="rc-link"><div class="lp"><img src="../../assets/boureg-mark.svg" alt="" style="filter: brightness(0) invert(1)"></div><div class="lt"><small id="rcUrl"></small><b id="rcLt"></b></div></div>
+      <div class="rc-act">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l3 3-3 3M20 6H8a4 4 0 0 0-4 4v1M7 21l-3-3 3-3M4 18h12a4 4 0 0 0 4-4v-1"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="more-data.js"></script>
+<script src="lifestyle-art.js"></script>
+<script>
+  var P = new URLSearchParams(location.search), kind = P.get("kind") || "messenger", topic = P.get("topic") || "leak", lang = P.get("lang") || "af";
+  document.body.setAttribute("data-kind", kind);
+  document.documentElement.lang = lang;
+  var AF = lang === "af";
+  function nb(t) { return t.replace(/(\d) (\d{3})/g, "$1 $2"); }
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function $(id) { return document.getElementById(id); }
+  var M = topic !== "recruit" && window.MORE[topic] ? window.MORE[topic][lang] : null;
+
+  if (kind === "messenger") {
+    var C = M.messenger;
+    $("mAv").textContent = C.name.charAt(0);
+    $("mName").textContent = C.name;
+    $("mStat").textContent = AF ? "Aktief nou" : "Active now";
+    var h = '<p class="m-div">' + (AF ? "Nuwe boodskappe" : "New messages") + "</p>";
+    C.msgs.forEach(function (m, i) {
+      var next = C.msgs[i + 1], prev = C.msgs[i - 1];
+      var lastOfGroup = !next || next[0] !== m[0] || next[2];
+      if (m[2]) h += '<div class="m-reply"><small>' + (AF ? "Het op jou geantwoord" : "Replied to you") + '</small><div class="q"><i></i><span>' + esc(nb(m[2])) + "</span></div></div>";
+      h += '<div class="m-row ' + m[0] + (prev && prev[0] !== m[0] && !m[2] ? " gapt" : "") + '">' +
+        (m[0] === "them" ? '<span class="pic' + (lastOfGroup ? " show" : "") + '">' + esc(C.name.charAt(0)) + "</span>" : "") +
+        '<span class="bub">' + esc(nb(m[1])) + "</span></div>";
+    });
+    $("mWall").innerHTML = h;
+    // Messenger's gradient runs down the whole screen: each of her bubbles shows its slice of it
+    function paint() {
+      var wall = $("mWall").getBoundingClientRect();
+      document.querySelectorAll(".me .bub").forEach(function (b) {
+        var r = b.getBoundingClientRect();
+        b.style.background = "linear-gradient(180deg, #A033FF 0%, #7A4DFF 45%, #4D7BFF 100%)";
+        b.style.backgroundSize = wall.width + "px " + wall.height + "px";
+        b.style.backgroundPosition = (wall.left - r.left) + "px " + (wall.top - r.top) + "px";
+      });
+    }
+    var fit = function () {
+      var wall = $("mWall"), size = 40, k = wall.children;
+      function need() { return k[k.length - 1].getBoundingClientRect().bottom - k[0].getBoundingClientRect().top + 40 - wall.clientHeight; }
+      while (need() > 0 && size > 33) { size--; document.querySelectorAll(".bub").forEach(function (b) { b.style.fontSize = size + "px"; }); document.querySelectorAll(".m-reply .q span").forEach(function (b) { b.style.fontSize = (size - 6) + "px"; }); }
+      if (need() > 0) k[0].style.display = "none";
+      window.FONT = size;
+      paint();
+    };
+  }
+  if (kind === "notify1") {
+    var N = M.notify;
+    $("lsDate").textContent = AF ? "Dinsdag 9 Desember" : "Tuesday 9 December";
+    $("lsFrom").textContent = N.from; $("lsNow").textContent = AF ? "nou" : "now";
+    $("lsText").textContent = N.text;
+    $("lsHint").textContent = AF ? "Swiep op om oop te maak" : "Swipe up to open";
+  }
+  if (kind === "notify2") {
+    var N2 = M.notify, emo = N2.from.match(/\p{Extended_Pictographic}/u);
+    $("n2Av").textContent = emo ? emo[0] : N2.from.charAt(0);
+    $("n2Name").textContent = N2.from.replace(/\s*\p{Extended_Pictographic}️?/u, "") + " ›";
+    $("n2Meta").innerHTML = (AF ? "Teksboodskap" : "Text message") + "<br>" + (AF ? "Vandag 21:47" : "Today 21:47");
+    $("n2First").textContent = N2.text;
+    $("n2Open").innerHTML = esc(nb(N2.open)).replace(/WhatsApp/g, "<b>WhatsApp</b>");
+  }
+  if (kind === "life") {
+    var L = M.life;
+    $("lfPic").innerHTML = window.LIFE[topic]();
+    $("lfHead").textContent = L.head; $("lfSub").textContent = nb(L.sub); $("lfCta").textContent = L.cta;
+  }
+  if (kind === "recruit") {
+    var R = window.RECRUIT, n = R.niches.filter(function (x) { return x.id === P.get("niche"); })[0] || R.niches[0];
+    $("rcAgo").textContent = AF ? "2u" : "2h";
+    $("rcText").innerHTML = '<span class="t">🚀 ' + esc(n[lang].title) + "</span>\n\n" + n.emoji + " " + esc(n[lang].who) + "\n\n" + esc(R[lang].body);
+    $("rcUrl").textContent = R.link.split("/")[0];
+    $("rcLt").textContent = AF ? "Sluit gratis aan as BouReg vakman" : "Join BouReg free as a pro";
+    var fitR = function () {
+      var card = document.querySelector(".rc-card"), size = 42;
+      while (card.offsetHeight > 1270 && size > 32) { size--; $("rcText").style.fontSize = size + "px"; }
+      window.FONT = size;
+    };
+  }
+  document.fonts.ready.then(function () {
+    if (typeof fit === "function") fit();
+    if (typeof fitR === "function") fitR();
+    var imgs = Array.prototype.slice.call(document.images);
+    Promise.all(imgs.map(function (i) { return i.complete ? 1 : new Promise(function (r) { i.onload = i.onerror = r; }); })).then(function () {
+      document.body.setAttribute("data-ready", "1");
+    });
+  });
+</script>
+</body>
+</html>

@@ -39,6 +39,9 @@ function audio(file, total, starts, talkEnd) {
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   const errs = []; p.on('pageerror', e => errs.push(e.message));
   for (const t of topics) for (const l of langs) {
+    const vdir = path.join(OUT, 'voices', `${t}-${l}`);
+    const voice = !process.argv.includes('--silent') && fs.existsSync(path.join(vdir, 'timing.json')) ? JSON.parse(fs.readFileSync(path.join(vdir, 'timing.json'), 'utf8')) : null;
+    await p.addInitScript(v => { window.VOICE = v; }, voice);
     await p.goto(`file://${SRC}/video.html?topic=${t}&lang=${l}`);
     await p.waitForSelector('body[data-ready="1"]', { timeout: 20000 });
     const TL = await p.evaluate(() => window.TIMELINE);
@@ -58,9 +61,20 @@ function audio(file, total, starts, talkEnd) {
       await p.screenshot({ path: path.join(dir, `f${String(f).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 90 });
     }
     const wav = path.join(dir, 'a.wav');
-    audio(wav, frames / FPS, TL.starts, TL.talkEnd);
+    audio(wav, frames / FPS, voice ? [] : TL.starts, TL.talkEnd);
+    let audioIn = wav;
+    if (voice) {
+      // lay each voice line on top of the chime track at its start time
+      const inputs = ['-i', wav], parts = [];
+      TL.starts.forEach((s, i) => { inputs.push('-i', path.join(vdir, String(i).padStart(2, '0') + '.wav')); parts.push(`[${i + 1}:a]aresample=44100,adelay=${Math.round(s * 1000)}:all=1[v${i}]`); });
+      const mix = path.join(dir, 'mix.wav');
+      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...inputs, '-filter_complex',
+        parts.join(';') + ';[0:a]' + TL.starts.map((_, i) => `[v${i}]`).join('') + `amix=inputs=${TL.starts.length + 1}:normalize=0:duration=first,loudnorm=I=-16:TP=-1.5[out]`,
+        '-map', '[out]', '-ar', '44100', mix]);
+      audioIn = mix;
+    }
     const out = path.join(OUT, `video-${t}-${l}.mp4`);
-    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(dir, 'f%05d.jpg'), '-i', wav,
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(dir, 'f%05d.jpg'), '-i', audioIn,
       '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k',
       '-shortest', '-movflags', '+faststart', out]);
     fs.rmSync(dir, { recursive: true, force: true });
