@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="af">
+<head>
+<meta charset="utf-8">
+<title>BouReg chat ad</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #444; }
+  .ad { position: relative; width: 1080px; height: 1350px; background: #0B141A; font-family: "Inter", system-ui, sans-serif; color: #E9EDEF; overflow: hidden; display: flex; flex-direction: column; }
+  .status { display: flex; justify-content: space-between; align-items: center; padding: 26px 56px 0; height: 76px; background: #1F2C34; font-size: 30px; font-weight: 600; }
+  .status svg { height: 26px; }
+  .top { display: flex; align-items: center; gap: 22px; padding: 14px 40px 24px 30px; background: #1F2C34; }
+  .top .back { width: 44px; height: 44px; color: #E9EDEF; }
+  .av { width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; font-size: 44px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #C9764E, #8E3720); }
+  .who { flex: 1; min-width: 0; }
+  .who b { display: block; font-size: 40px; font-weight: 600; }
+  .who span { font-size: 28px; color: #8696A0; }
+  .icons { display: flex; gap: 44px; color: #AEBAC1; }
+  .icons svg { width: 46px; height: 46px; }
+  .wall { flex: 1; min-height: 0; overflow: hidden; position: relative; padding: 26px 34px 18px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px;
+    background-color: #0B141A;
+    background-image: radial-gradient(circle at 20px 20px, rgba(255,255,255,.035) 3px, transparent 4px), radial-gradient(circle at 70px 60px, rgba(255,255,255,.03) 6px, transparent 7px);
+    background-size: 110px 110px; }
+  .day { align-self: center; background: #182229; color: #8696A0; font-size: 26px; font-weight: 500; padding: 10px 24px; border-radius: 14px; margin-bottom: 8px; }
+  .msg { max-width: 78%; padding: 14px 22px 12px; border-radius: 18px; font-size: 38px; line-height: 1.3; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,.25); }
+  .msg .t { position: absolute; right: 18px; bottom: 8px; font-size: 22px; color: rgba(233,237,239,.6); display: inline-flex; align-items: center; gap: 6px; }
+  .msg .sp { display: inline-block; height: 1px; }
+  .msg .t svg { width: 32px; height: 20px; }
+  .me { align-self: flex-end; background: #005C4B; }
+  .them { align-self: flex-start; background: #202C33; }
+  .gap { margin-top: 16px; }
+  .me.first { border-top-right-radius: 4px; }
+  .them.first { border-top-left-radius: 4px; }
+  .me.first::after, .them.first::after { content: ""; position: absolute; top: 0; width: 18px; height: 22px; }
+  .me.first::after { right: -14px; background: linear-gradient(to bottom left, #005C4B 50%, transparent 50%); }
+  .them.first::after { left: -14px; background: linear-gradient(to bottom right, #202C33 50%, transparent 50%); }
+  .input { display: flex; align-items: center; gap: 18px; padding: 16px 26px 40px; background: #0B141A; }
+  .box { flex: 1; display: flex; align-items: center; gap: 20px; background: #1F2C34; border-radius: 50px; padding: 0 28px; height: 96px; color: #8696A0; font-size: 34px; }
+  .box svg { width: 44px; height: 44px; flex: none; }
+  .mic { width: 96px; height: 96px; border-radius: 50%; background: #00A884; display: grid; place-items: center; }
+  .mic svg { width: 46px; height: 46px; }
+</style>
+</head>
+<body>
+<div class="ad" id="ad">
+  <div class="status"><span id="clock"></span>
+    <svg viewBox="0 0 120 26" fill="#E9EDEF"><rect x="0" y="18" width="7" height="8" rx="1.5"/><rect x="11" y="13" width="7" height="13" rx="1.5"/><rect x="22" y="8" width="7" height="18" rx="1.5"/><rect x="33" y="2" width="7" height="24" rx="1.5"/><rect x="62" y="3" width="48" height="21" rx="5" fill="none" stroke="#E9EDEF" stroke-width="2.5"/><rect x="66" y="7" width="34" height="13" rx="2.5"/><rect x="112" y="9" width="4" height="9" rx="1.5"/></svg>
+  </div>
+  <div class="top">
+    <svg class="back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+    <div class="av" id="av"></div>
+    <div class="who"><b id="name"></b><span id="stat"></span></div>
+    <div class="icons">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3.5h3.5l2 5-2.5 1.5a11 11 0 0 0 6 6l1.5-2.5 5 2V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></svg>
+    </div>
+  </div>
+  <div class="wall" id="wall"></div>
+  <div class="input">
+    <div class="box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><circle cx="9" cy="10" r=".8" fill="currentColor"/><circle cx="15" cy="10" r=".8" fill="currentColor"/></svg>
+      <span id="type" style="flex:1"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    </div>
+    <div class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></div>
+  </div>
+</div>
+<script src="ads-data.js"></script>
+<script>
+  var P = new URLSearchParams(location.search), topic = P.get("topic") || "leak", lang = P.get("lang") || "af";
+  var C = ADS[topic][lang].chat;
+  var START = { leak: [18, 12], solar: [17, 5], security: [21, 47] }[topic];
+  document.documentElement.lang = lang;
+  function hhmm(add) { var m = START[0] * 60 + START[1] + add; return ("0" + Math.floor(m / 60) % 24).slice(-2) + ":" + ("0" + m % 60).slice(-2); }
+  function nb(t) { return t.replace(/(\d) (\d{3})/g, "$1 $2"); }
+  function esc(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  document.getElementById("clock").textContent = hhmm(C.msgs.length + 1);
+  document.getElementById("av").textContent = C.name.charAt(0);
+  document.getElementById("name").textContent = C.name + " " + C.emoji;
+  document.getElementById("stat").textContent = C.status;
+  document.getElementById("type").textContent = C.type;
+  var TICKS = '<svg viewBox="0 0 32 20" fill="none" stroke="#53BDEB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11l5 5L18 4"/><path d="M12 14l2 2L25 4"/></svg>';
+  // Her messages come quickly, one a minute or less; his replies come a few minutes later
+  var html = '<p class="day">' + (lang === "af" ? "Vandag" : "Today") + "</p>", prev = null, mins = 0;
+  C.msgs.forEach(function (m, i) {
+    if (i && m[0] !== prev) mins += m[0] === "them" ? 4 : 1; else if (i && i % 2) mins += 1;
+    var cls = "msg " + m[0] + (m[0] !== prev ? " first" + (i ? " gap" : "") : "");
+    html += '<div class="' + cls + '">' + esc(nb(m[1])) + '<span class="sp" style="width:' + (m[0] === "me" ? 118 : 82) + 'px"></span><span class="t">' + hhmm(mins) + (m[0] === "me" ? TICKS : "") + "</span></div>";
+    prev = m[0];
+  });
+  var wall = document.getElementById("wall");
+  wall.innerHTML = html;
+  function fit() {
+    var size = 40, k = wall.children;
+    function need() { return k[k.length - 1].getBoundingClientRect().bottom - k[0].getBoundingClientRect().top + 44 - wall.clientHeight; }
+    function set() { document.querySelectorAll(".msg").forEach(function (e) { e.style.fontSize = size + "px"; }); }
+    set();
+    while (need() > 0 && size > 34) { size -= 1; set(); }
+    // Still too long: drop the date chip and let the top scroll off, like a real chat
+    if (need() > 0) { k[0].style.display = "none"; } window.FONT = size;
+  }
+  document.fonts.ready.then(function () { fit(); document.body.setAttribute("data-ready", "1"); });
+</script>
+</body>
+</html>

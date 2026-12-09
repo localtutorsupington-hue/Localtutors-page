@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="af">
+<head>
+<meta charset="utf-8">
+<title>BouReg video frame</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Archivo:wght@800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #000; }
+  .v { position: relative; width: 1080px; height: 1920px; background: #101312; font-family: "Inter", system-ui, sans-serif; color: #fff; overflow: hidden; }
+  .hook { position: absolute; left: 0; right: 0; top: 0; height: 170px; display: grid; place-items: center; padding: 40px 50px 10px; text-align: center; font-size: 50px; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
+  .tile { position: absolute; left: 24px; width: 1032px; height: 784px; border-radius: 34px; overflow: hidden; background: #222; outline: 0 solid #E2A03F; transition: none; }
+  .ring { position: absolute; inset: 0; border-radius: 34px; border: 10px solid #E2A03F; display: none; }
+  .tile.on .ring { display: block; }
+  .tile svg.scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .tile .dim { position: absolute; inset: 0; background: rgba(8,10,20,.0); }
+  .tA { top: 180px; } .tB { top: 984px; }
+  .name { position: absolute; left: 26px; top: 24px; padding: 10px 22px; border-radius: 40px; background: rgba(0,0,0,.55); font-size: 34px; font-weight: 700; display: flex; align-items: center; gap: 12px; }
+  .name i { width: 18px; height: 18px; border-radius: 50%; background: #3FD17A; }
+  .cap { position: absolute; left: 30px; right: 30px; bottom: 34px; text-align: center; font-size: 54px; line-height: 1.22; font-weight: 800; }
+  .cap span { display: inline; padding: 4px 14px; background: rgba(15,15,15,.82); border-radius: 14px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .cap b { font-weight: 800; color: #fff; }
+  .cap b.now { color: #F6C343; }
+  .cap b.later { color: rgba(255,255,255,.42); }
+  .ctrl { position: absolute; left: 0; right: 0; top: 1790px; display: flex; justify-content: center; gap: 56px; }
+  .ctrl div { width: 104px; height: 104px; border-radius: 50%; background: #2B3030; display: grid; place-items: center; }
+  .ctrl div.end { background: #E5483B; }
+  .ctrl svg { width: 50px; height: 50px; }
+  .timer { position: absolute; right: 50px; top: 1798px; font-size: 30px; color: #9AA3A0; font-weight: 600; display: none; }
+  .endcard { position: absolute; inset: 0; background: #FFFBF4; color: #1E2320; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 90px; }
+  .endcard img { width: 520px; }
+  .endcard h2 { margin-top: 90px; font-family: "Archivo", sans-serif; font-weight: 900; font-size: 96px; line-height: 1.04; letter-spacing: -0.02em; }
+  .endcard p { margin-top: 34px; font-size: 50px; line-height: 1.3; color: #5C5A52; font-weight: 600; }
+  .endcard .cta { margin-top: 80px; display: inline-flex; align-items: center; gap: 22px; padding: 34px 50px; border-radius: 80px; background: #B4472A; color: #FFFBF4; font-size: 44px; white-space: nowrap; font-weight: 800; }
+  .endcard .cta svg { width: 58px; height: 58px; }
+  .endcard .town { margin-top: 60px; font-size: 38px; color: #8E3720; font-weight: 700; letter-spacing: .04em; }
+</style>
+</head>
+<body>
+<div class="v" id="ad">
+  <div class="hook" id="hook"></div>
+  <div class="tile tA" id="tA"><svg class="scene" viewBox="0 0 1000 760" preserveAspectRatio="xMidYMid slice"><g id="sceneA"></g><g id="personA"></g></svg><div class="ring"></div><div class="name"><i></i><span id="nA"></span></div><p class="cap" id="capA"></p></div>
+  <div class="tile tB" id="tB"><svg class="scene" viewBox="0 0 1000 760" preserveAspectRatio="xMidYMid slice"><g id="sceneB"></g><g id="personB"></g></svg><div class="ring"></div><div class="name"><i></i><span id="nB"></span></div><p class="cap" id="capB"></p></div>
+  <div class="ctrl">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/></svg></div>
+    <div class="end"><svg viewBox="0 0 24 24" fill="#fff"><path d="M3 14.5c5-5 13-5 18 0l-2.5 2.5-3.5-1.5v-3a12 12 0 0 0-6 0v3L5.5 17z"/></svg></div>
+  </div>
+  <div class="endcard" id="end">
+    <img src="../../assets/boureg-logo-stacked.svg" alt="BouReg">
+    <h2 id="eBig"></h2>
+    <p id="eSmall"></p>
+    <div class="cta"><svg viewBox="0 0 24 24" fill="#FFFBF4"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5zm0 1.8a7.7 7.7 0 1 1-4 14.3l-.3-.2-2.8.8.8-2.7-.2-.3A7.7 7.7 0 0 1 12 4.3zM8.6 7.4c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.4 2.5 1 3 .8 3.5.7.6 0 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4l-2-1c-.3 0-.5-.1-.7.2l-.9 1.1c-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.5.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5z"/></svg><span id="eCta"></span></div>
+    <p class="town" id="eTown"></p>
+  </div>
+</div>
+<script src="ads-data.js"></script>
+<script src="art.js"></script>
+<script>
+  var P = new URLSearchParams(location.search), topic = P.get("topic") || "leak", lang = P.get("lang") || "af";
+  var D = ADS[topic][lang], T = D.talk;
+  document.documentElement.lang = lang;
+  function nb(t) { return t.replace(/(\d) (\d{3})/g, "$1 $2"); }
+  document.getElementById("hook").textContent = T.hook;
+  document.getElementById("nA").textContent = T.a;
+  document.getElementById("nB").textContent = T.b;
+  document.getElementById("eBig").textContent = D.end.big;
+  document.getElementById("eSmall").textContent = D.end.small;
+  document.getElementById("eCta").textContent = D.end.cta;
+  document.getElementById("eTown").textContent = "BLOEMFONTEIN";
+
+  var LOOK = {
+    leak:     { her: { skin: "#F1C6A8", hair: "#6B3E26", top: "#B4472A" }, him: { skin: "#EBC09E", hair: "#4A3A2C", bare: true, towelHead: true, drops: true }, aScene: "kitchen" },
+    solar:    { her: { skin: "#E3B08A", hair: "#2E2A26", top: "#55613F" }, him: { skin: "#D9A07A", hair: "#5A4030", top: "#3E5C76", cap: "#E2A03F", beard: true }, aScene: "kitchen" },
+    security: { her: { skin: "#F3D2B8", hair: "#D9A441", top: "#3E5C76" }, him: { skin: "#EFC7A6", hair: "#8A6B4E", top: "#2E3B4E", collar: true }, aScene: "lounge" }
+  }[topic];
+
+  /* ---- Timeline ---- */
+  var START = 0.6, GAP = 0.22, END_LEN = 3.6, line = [], t0 = START;
+  T.lines.forEach(function (l) {
+    var words = nb(l[1]).split(" ");
+    var dur = Math.max(1.5, 0.55 + words.length * 0.28);
+    line.push({ who: l[0], text: l[1], words: words, mood: l[2], start: t0, end: t0 + dur });
+    t0 += dur + GAP;
+  });
+  var TALK_END = t0 + 0.5, TOTAL = TALK_END + END_LEN;
+  window.TIMELINE = { total: TOTAL, starts: line.map(function (l) { return l.start; }), talkEnd: TALK_END };
+
+  var cache = {};
+  function personSVG(who, mood) {
+    var k = who + mood;
+    if (!cache[k]) cache[k] = ART.person(who, who === "her" ? LOOK.her : LOOK.him, mood);
+    return cache[k];
+  }
+  var cur = { A: "", B: "", scene: "" };
+  function setPerson(slot, who, mood) {
+    if (cur[slot] === mood) return;
+    cur[slot] = mood;
+    document.getElementById("person" + slot).innerHTML = personSVG(who, mood);
+  }
+  document.getElementById("sceneB").innerHTML = ART.scene(T.bScene);
+
+  function render(t) {
+    var endOn = t >= TALK_END;
+    document.getElementById("end").style.display = endOn ? "flex" : "none";
+    if (endOn) return;
+    // who is speaking, and her latest mood
+    var active = null, herMood = "worried", herDone = 0;
+    line.forEach(function (l, i) {
+      if (t >= l.start && t < l.end) active = l;
+      if (l.who === "a" && t >= l.start) herMood = l.mood || "worried";
+    });
+    var lastA = line.filter(function (l) { return l.who === "a"; }).pop();
+    var himMood = t >= lastA.start ? "happy" : "calm";
+    // her scene (solar: dark until he points at the lights)
+    var lit = T.litFrom == null || t >= line[T.litFrom].start + 0.6;
+    var sk = LOOK.aScene + (lit ? "1" : "0");
+    if (cur.scene !== sk) {
+      cur.scene = sk;
+      var opts = topic === "solar" ? (lit ? { lit: true } : { dark: true }) : {};
+      document.getElementById("sceneA").innerHTML = ART.scene(LOOK.aScene, opts);
+    }
+    setPerson("A", "her", herMood);
+    setPerson("B", "him", himMood);
+    // animate both people
+    ["A", "B"].forEach(function (slot, si) {
+      var g = document.getElementById("person" + slot);
+      var speaking = active && active.who === (slot === "A" ? "a" : "b");
+      var head = g.querySelector(".head"), eyes = g.querySelector(".eyes");
+      var bob = speaking ? Math.sin(t * 9 + si) * 5 : Math.sin(t * 1.6 + si * 2) * 2;
+      var tilt = speaking ? Math.sin(t * 4.3 + si) * 2.2 : Math.sin(t * 0.9 + si) * 1;
+      head.setAttribute("transform", "translate(0 " + bob.toFixed(2) + ") rotate(" + tilt.toFixed(2) + " 500 400)");
+      // blink every ~3.3s, offset per person
+      var bp = (t + si * 1.4) % 3.3;
+      eyes.setAttribute("transform", bp < 0.12 ? "translate(0 322) scale(1 0.1) translate(0 -322)" : "");
+      var open = false;
+      if (speaking) {
+        var into = t - active.start, wl = (active.end - active.start - 0.3) / active.words.length;
+        var wi = Math.floor(into / wl), wp = (into % wl) / wl;
+        open = into < active.end - active.start - 0.3 && wp < 0.62 && Math.floor(into / 0.12) % 3 !== 2;
+      }
+      g.querySelector(".m-open").style.display = open ? "" : "none";
+      g.querySelector(".m-closed").style.display = open ? "none" : "";
+      document.getElementById("t" + slot).classList.toggle("on", !!speaking);
+      // captions, word by word
+      var cap = document.getElementById("cap" + slot);
+      if (speaking) {
+        var into2 = t - active.start, per = (active.end - active.start - 0.3) / active.words.length;
+        var n = Math.min(active.words.length, Math.floor(into2 / per) + 1);
+        cap.innerHTML = "<span>" + active.words.map(function (w, i) {
+          return '<b class="' + (i === n - 1 ? "now" : i >= n ? "later" : "") + '">' + w.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</b>";
+        }).join(" ") + "</span>";
+      } else cap.innerHTML = "";
+    });
+  }
+  window.render = render;
+  document.fonts.ready.then(function () {
+    var img = document.querySelector(".endcard img");
+    function go() { render(0); document.body.setAttribute("data-ready", "1"); }
+    if (img.complete) go(); else { img.onload = go; img.onerror = go; }
+  });
+</script>
+</body>
+</html>

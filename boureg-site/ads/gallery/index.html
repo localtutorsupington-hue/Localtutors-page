@@ -1,0 +1,194 @@
+<title>BouReg Ad Pack</title>
+<meta name="claude:search" content="A gallery of nine home-services ads in three themes: water leaks, solar savings and home security. Each theme shows a phone-notes style still, a chat screenshot meme and a captioned cartoon video call, with an Afrikaans and English switch, the research behind each ad, ready-to-paste ad copy and sources. Looks like a warm brand lookbook with phone-shaped previews.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a brand lookbook for a small home-services business
+   IDEA the ads themselves laid out like a print proof sheet, one row per idea
+   PICTURE the nine finished ads, shown big at their real shapes
+   COLOUR bone ground, ink text, BouReg rust leading, sun for highlights, olive for "good"
+   TYPE Archivo display + Public Sans text
+   LAYOUT top: title, summary, language switch, then three idea bands with media row + research and copy beside */
+:root{color-scheme:light dark;--bg:light-dark(#FFFBF4,#17130F);--sand:light-dark(#F3EADC,#231D17);--ink:light-dark(#1E2320,#F3EADC);--muted:light-dark(#5C5A52,#B9AE9C);--line:light-dark(#E0D3BF,#3A3128);--rust:light-dark(#B4472A,#E07A5F);--rustbg:#B4472A;--sun:#E2A03F;--olive:light-dark(#55613F,#A9B98A);--card:light-dark(#FFFFFF,#201A15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+a{color:var(--rust)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--rustbg);color:#FFFBF4;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 40px)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+.top h1{font-size:clamp(36px,6vw,64px);font-weight:900}
+.top p{margin:14px 0 0;font-size:18px;max-width:60ch;color:#FBE9DF}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.facts div{background:rgba(0,0,0,.18);border-radius:14px;padding:14px 16px}
+.facts b{display:block;font:900 34px/1 "Archivo",sans-serif}
+.facts span{font-size:14px;color:#FBE9DF}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.bar nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+.bar nav a{font-weight:600;text-decoration:none;color:var(--ink)}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:30px;overflow:hidden}
+.seg button{font:600 16px "Public Sans",sans-serif;border:0;background:transparent;color:var(--ink);padding:10px 18px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.warn{background:var(--sand);border-radius:16px;padding:16px 20px;display:flex;gap:14px;align-items:flex-start;max-width:1240px;margin:0 auto}
+.warn svg{flex:none;width:28px;height:28px;color:var(--rust);margin-top:2px}
+.warn p{margin:0}
+.idea{border-top:1px solid var(--line);scroll-margin-top:70px}
+.idea h2{font-size:clamp(30px,4.4vw,48px);font-weight:900}
+.idea .sub{margin:10px 0 0;color:var(--muted);font-size:18px;max-width:62ch}
+.media{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,2.7fr);gap:18px;margin-top:26px;align-items:start}
+.media figure{margin:0}
+.media img,.media video{display:block;width:100%;height:auto;border-radius:18px;background:#222;box-shadow:0 1px 0 var(--line),0 8px 24px rgba(30,35,32,.12)}
+.media figcaption{margin-top:10px;font-weight:700;display:flex;justify-content:space-between;gap:10px}
+.media figcaption a{font-weight:600;font-size:15px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:30px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.panel h3{font-size:22px;font-weight:800;margin-bottom:12px}
+.panel ul{margin:0;padding-left:20px}
+.panel li{margin:6px 0}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin-bottom:16px}
+.nums div{background:var(--sand);border-radius:12px;padding:12px 14px}
+.nums b{display:block;font:800 22px/1.15 "Archivo",sans-serif;color:var(--rust);white-space:normal}
+.nums span{font-size:14px;color:var(--muted)}
+.copy p.primary{white-space:pre-line;margin:0 0 14px}
+.copy dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px}
+.copy dt{font-weight:700}
+.copy dd{margin:0}
+.btn{font:600 15px "Public Sans",sans-serif;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:30px;padding:8px 16px;min-height:44px;cursor:pointer;margin-top:14px}
+.btn:hover{background:var(--sand)}
+.btn:focus-visible,.seg button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.src ol{columns:2;column-gap:40px;padding-left:22px;margin:16px 0 0}
+.src li{break-inside:avoid;margin:0 0 8px;overflow-wrap:anywhere}
+.foot{color:var(--muted);font-size:15px}
+@media(max-width:860px){.top .wrap{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.src ol{columns:1}
+.media{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:8px}
+.media figure{flex:none;width:min(78vw,380px);scroll-snap-align:start}.media figure.vid{width:min(56vw,260px)}}
+@media(max-width:480px){.facts b{font-size:26px}.copy dl{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <h1>BouReg ad pack</h1>
+      <p>Three ideas from your "Ad ideas" note, each made as a notes ad, a chat meme and a two-person video call. All in Afrikaans and English, set in Bloemfontein.</p>
+    </div>
+    <div class="facts">
+      <div><b>6</b><span>note ads</span></div>
+      <div><b>6</b><span>chat ads</span></div>
+      <div><b>6</b><span>videos</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="band bar">
+  <div class="wrap">
+    <nav aria-label="Ideas"><a href="#leak">Leaks</a><a href="#solar">Solar</a><a href="#security">Security</a><a href="#sources">Sources</a></nav>
+    <div class="seg" role="group" aria-label="Language">
+      <button type="button" data-lang="af" aria-pressed="true">Afrikaans</button>
+      <button type="button" data-lang="en" aria-pressed="false">English</button>
+    </div>
+  </div>
+</div>
+
+<div class="band" style="padding-bottom:0">
+  <div class="warn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
+    <p><b>The videos have captions and pop sounds, but no voices.</b> No text-to-speech tool could be installed here. Most people scroll with the sound off, so the captions carry the joke. For real voices, the README has a voiceover script, AI video prompts and a filming plan for each video.</p>
+  </div>
+</div>
+
+<main id="ideas"></main>
+
+<section class="band idea src" id="sources">
+  <div class="wrap">
+    <h2>Sources</h2>
+    <p class="sub">Every number in the ads is hedged ("tot", "omtrent") and comes from these. Ask one of your own Bloemfontein vakmanne to confirm the ranges before you spend on ads.</p>
+    <ol>
+      <li><a href="https://www.mangaung.co.za/2025/07/09/public-notice-increase-for-water-tariffs-1-july-2025-30-june-2026/">Mangaung water tariffs 2025/26</a></li>
+      <li><a href="https://www.capetown.gov.za/Media-and-news/How%20to%20find%20and%20fix%20leaks%20on%20your%20property%20to%20avoid%20excessive%20usage%20and%20warning%20letters">City of Cape Town: find and fix leaks</a></li>
+      <li><a href="https://www.dws.gov.za/events/WaterWeek/2008/material/Bookmark.pdf">Dept. of Water and Sanitation: water saving</a></li>
+      <li><a href="https://kandua.com/home-advice/why-you-shouldn-t-delay-fixing-a-leaking-toilet">Kandua: leaking toilets</a></li>
+      <li><a href="https://kandua.com/cost-guides/cost-of-fixing-a-burst-geyser-in-south-africa">Kandua: burst geyser cost</a></li>
+      <li><a href="https://www.privateproperty.co.za/advice/property/articles/burst-geysers-in-sectional-title/347">Private Property: burst geysers</a></li>
+      <li><a href="https://energybee.co.za/guides/5kw-solar-system-price-south-africa-2026">Energybee: 5 kW solar price</a></li>
+      <li><a href="https://energybee.co.za/guides/rooftop-solar-power-roi-payback-guide-south-africa-2026">Energybee: solar payback</a></li>
+      <li><a href="https://briefly.co.za/south-africa/252657-how-a-5kw-solar-system-cost-sa-homeowners-2026/">Briefly: 5 kW solar cost</a></li>
+      <li><a href="https://www.biznews.com/energy/solar-power-payback-south-africa">BizNews: solar payback</a></li>
+      <li><a href="https://www.eskom.co.za/eskom-to-implement-nersa-approved-financial-year-2026-tariffs-removing-unintended-subsidies-and-introducing-simplified-and-transparent-tariffs-effective-1-april-2025/">Eskom 2025/26 tariffs</a></li>
+      <li><a href="https://novanews.co.za/bloem-express/centlec-winter-tariffs-kick-in/">Bloem Express: Centlec tariffs</a></li>
+      <li><a href="https://www.procompare.co.za/prices/security-companies/alarm-system">ProCompare: alarm system prices</a></li>
+      <li><a href="https://kandua.com/-/cost/alarm-systems">Kandua: alarm systems</a></li>
+      <li><a href="https://mortgagecalculator-za.pages.dev/home-security-cost-calculator/">Home security cost calculator</a></li>
+      <li><a href="https://businesstech.co.za/news/property/819455/crime-warning-for-south-african-households/">BusinessTech: crime warning for households</a></li>
+      <li><a href="https://www.statssa.gov.za/?p=18715">Stats SA: Victims of Crime survey</a></li>
+      <li><a href="https://www.fin24.com/Money/is-your-home-insurance-really-covering-you-20181103">Fin24: is your home insurance covering you</a></li>
+    </ol>
+    <p class="foot">Files live in <code>boureg-site/ads/</code> on the branch. Change any wording in <code>src/ads-data.js</code> and re-render with the scripts described in the README.</p>
+  </div>
+</section>
+
+<script src="ads-data.js" charset="utf-8"></script>
+<script>
+{
+  const INFO = {
+    leak: {
+      title: "What a leak actually costs you",
+      sub: "A toilet that keeps running, a geyser that bursts at night: the cost is hidden until the bill comes.",
+      nums: [["13 000 L", "a leaking toilet can waste a month"], ["~R500", "a month at Mangaung water prices"], ["R5k to R12k", "to replace a burst geyser"]],
+      pains: ["The water bill suddenly doubled, and nobody knows why", "Leaks you can't see but pay for every month", "Damp walls, mould, lifting tiles, swollen cupboards", "A geyser that bursts at night or on a weekend", "Plumbers who don't pitch or don't answer", "Arguing at home about who uses all the water"]
+    },
+    solar: {
+      title: "How much people with solar actually save",
+      sub: "Power cuts and a bill that climbs every year. The question people really ask is: does it pay off?",
+      nums: [["R75k to R95k", "for a 5 kW system, installed"], ["R1.5k to R3k", "saved a month"], ["4 to 7 years", "to pay for itself"]],
+      pains: ["The electricity bill goes up every year", "Power cuts: spoiled food, homework by torchlight, no Wi-Fi", "Fly-by-night installers and systems that don't work", "A big upfront price and no idea if it pays off"]
+    },
+    security: {
+      title: "Security system vs. a break-in",
+      sub: "The fear is the real pain: a noise at night when he is away and she is alone with the kids.",
+      nums: [["~R400", "a month for an alarm with monitoring"], ["~R13", "a day, put another way"], ["R6k to R12.5k", "for a full alarm install"]],
+      pains: ["Fear at night, especially alone with the kids", "Hearing a noise and not knowing if it is real", "Police that take long to arrive", "After a break-in: lost things, broken windows, the insurance excess", "Weeks of not sleeping well"]
+    }
+  };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+  let lang = "af";
+  try { lang = localStorage.getItem("boureg-ads-lang") || "af"; } catch (e) {}
+  function render() {
+    document.getElementById("ideas").innerHTML = Object.keys(INFO).map(t => {
+      const I = INFO[t], C = window.ADS[t][lang].copy, L = lang === "af" ? "Afrikaans" : "English";
+      return `<section class="band idea" id="${t}"><div class="wrap">
+        <h2>${esc(I.title)}</h2><p class="sub">${esc(I.sub)}</p>
+        <div class="media">
+          <figure><img src="img/note-${t}-${lang}.png" alt="Notes-style ad: ${esc(window.ADS[t][lang].note.title)}" width="1080" height="1350" loading="lazy"><figcaption>Note ad <a href="img/note-${t}-${lang}.png">Open PNG</a></figcaption></figure>
+          <figure><img src="img/chat-${t}-${lang}.png" alt="Chat screenshot ad with ${esc(window.ADS[t][lang].chat.name)}" width="1080" height="1350" loading="lazy"><figcaption>Chat ad <a href="img/chat-${t}-${lang}.png">Open PNG</a></figcaption></figure>
+          <figure class="vid"><video src="vid/video-${t}-${lang}.mp4" controls playsinline muted preload="metadata" width="1080" height="1920"></video><figcaption>Video <a href="vid/video-${t}-${lang}.mp4">Open MP4</a></figcaption></figure>
+        </div>
+        <div class="cols">
+          <div class="panel"><h3>The research</h3>
+            <div class="nums">${I.nums.map(n => `<div><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join("")}</div>
+            <ul>${I.pains.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>
+          <div class="panel copy"><h3>Ad copy (${L})</h3>
+            <p class="primary">${esc(C.primary)}</p>
+            <dl><dt>Headline</dt><dd>${esc(C.headline)}</dd><dt>Post caption</dt><dd>${esc(C.caption)}</dd></dl>
+            <button class="btn" type="button" data-copy="${t}">Copy primary text</button></div>
+        </div></div></section>`;
+    }).join("");
+    document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  }
+  document.querySelector(".seg").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    lang = b.dataset.lang; try { localStorage.setItem("boureg-ads-lang", lang); } catch (er) {}
+    render();
+  });
+  document.getElementById("ideas").addEventListener("click", e => {
+    const b = e.target.closest("[data-copy]"); if (!b) return;
+    const text = window.ADS[b.dataset.copy][lang].copy.primary;
+    Promise.resolve().then(() => navigator.clipboard.writeText(text)).then(() => { b.textContent = "Copied"; }, () => { b.textContent = "Select the text above to copy"; });
+    setTimeout(() => { b.textContent = "Copy primary text"; }, 2500);
+  });
+  render();
+}
+</script>
